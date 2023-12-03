@@ -34,7 +34,7 @@ const Button: React.FC<ButtonProps> = ({
         'flex w-full flex-row items-center justify-center gap-3 rounded-full px-3 py-2 disabled:cursor-default',
         'first-letter:capitalize',
         {
-          'bg-primary text-white  ': variant === 'primary',
+          'bg-primary-Variant text-white  ': variant === 'primary',
           ' text-primary outline outline-[1.5px] outline-primary hover:shadow-md active:shadow-none':
             variant === 'secondary',
           'bg-white text-primary underline': variant === 'tertiary',

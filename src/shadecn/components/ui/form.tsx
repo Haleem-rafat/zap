@@ -9,6 +9,7 @@ import {
   FormProvider,
   useFormContext,
 } from 'react-hook-form';
+
 import { cn } from '@/shadecn/lib/utils';
 import { Label } from '@/shadecn/components/ui/label';
 
@@ -88,9 +89,8 @@ const FormLabel = React.forwardRef<
     <Label
       ref={ref}
       className={cn(
-        'text-base font-semibold text-black-darker',
-        'capitalize',
-        // error && 'text-red-500 dark:text-red-900',
+        error && 'text-red-500 dark:text-red-900',
+        ' font-bold  text-primary',
         className
       )}
       htmlFor={formItemId}

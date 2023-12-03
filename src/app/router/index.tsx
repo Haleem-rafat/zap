@@ -1,8 +1,13 @@
-import App from '@/App';
-import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
 import authService from '@services/auth.service';
 import { createBrowserRouter } from 'react-router-dom';
+import { ROUTES } from '@constants/routes';
 import { ProtectedRoute } from './protected-route';
+
+import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
+import App from '@/App';
+import SignIn from '@/modules/Auth/SignIn';
+import ForgotPassword from '@/modules/Auth/ForgotPassword';
+import ResetYourPassword from '@/modules/Auth/ResetYourPassword';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -10,7 +15,7 @@ type TLoginLoader = Promise<{
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: ROUTES.MAIN,
     loader: async (): TLoginLoader => ({ isLoggedIn: await authService.isLoggedIn() }),
     element: (
       <ProtectedRoute>
@@ -18,7 +23,19 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     errorElement: <ErrorBoundary isRoot />,
-    children: [
-    ],
+    children: [],
+  },
+
+  {
+    path: ROUTES.SIGNIN,
+    element: <SignIn />,
+  },
+  {
+    path: ROUTES.FORGOTPASSWORD,
+    element: <ForgotPassword />,
+  },
+  {
+    path: ROUTES.RESETPASSWORD,
+    element: <ResetYourPassword />,
   },
 ]);

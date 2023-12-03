@@ -17,8 +17,7 @@ module.exports = {
       },
     },
     extend: {
-      fontFamily: {
-      },
+      fontFamily: {},
       colors: {
         primary: {
           DEFAULT: '#10002E',
@@ -28,11 +27,14 @@ module.exports = {
           DEFAULT: '#5E5DEC',
           variant: '#CEDDEF',
         },
+        placeholder: {
+          DEFAULT: '#ACACAC',
+        },
         success: {
           DEFAULT: '#2BAC47',
         },
         error: {
-          DEFAULT: '#CE0700', 
+          DEFAULT: '#CE0700',
         },
       },
 

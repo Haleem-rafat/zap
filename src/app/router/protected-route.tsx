@@ -7,7 +7,7 @@ export const ProtectedRoute = ({ children }): React.ReactElement<React.ReactNode
   const { isLoggedIn } = useLoaderData() as { isLoggedIn: boolean };
   const auth = useAppSelector(selectAuth);
 
-  if (!isLoggedIn || !auth._id) return <Navigate to={ROUTES.LOGIN} />;
+  if (!isLoggedIn || !auth._id) return <Navigate to={ROUTES.SIGNIN} />;
 
   return children;
 };

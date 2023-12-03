@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .button {
+    &.primary {
+      background: theme(colors.primary.DEFAULT);
+      &:active {
+        background: linear-gradient(0deg, rgba(30, 30, 30, 0.16), rgba(30, 30, 30, 0.16)),
+          linear-gradient(0deg, #f25e3d, #f25e3d);
+      }
+    }
+  }
+}

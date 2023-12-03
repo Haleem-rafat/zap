@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAP | Admin</title>
+
+  <style>
+    body {
+      overflow: hidden;
+    }
+
+    .ZAP-loader {
+      position: absolute;
+      inset: 0;
+      max-height: 100vh;
+      max-width: 100vw;
+      background-color: white;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .ZAP-loader .loader--container {
+      height: 8rem;
+      width: 8rem;
+      animation: rotate 1s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <div id="loader" class="ZAP-loader">
+    <div class="loader--container">
+      <svg xmlns="http://www.w3.org/2000/svg" display="block" preserveAspectRatio="xMidYMid"
+        style="margin: auto; background: 0 0; max-height: 300px" viewBox="0 0 100 100">
+        <path fill="#F25E3D" d="M10 50A40 40 0 0 0 90 50A40 42 0 0 1 10 50"></path>
+      </svg>
+    </div>
+  </div>
+</body>
+
+</html>

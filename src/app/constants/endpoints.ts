@@ -1,16 +1,8 @@
 export enum EAPI {
-  AUTH = 'users/user/auth',
-
-  PROFILE_FORM = '/forms/user',
-  STARTUPS = '/startups/user/startups',
-  CONTACT = '/startups/user/startup-contacts',
-
-  FORM = '/forms/user',
-  USER = '/users/user/user',
-
-  FUNDING_ROUNDS = 'fundingrounds/user',
-
-  INVESTOR = '/startups/user/startup-investors',
-
-  TASKS = '/startups/user/startup-tasks',
+  // auth
+  REFRESH_TOKEN = '/admins/admin/auth/private-auth/refresh-token',
+  LOGIN = '/admins/admin/auth/public/login-email',
+  FORGET_PASSWORD = '/admins/admin/auth/public/forget-password',
+  VERIFY_FORGET_PASSWORD_EMAIl = '/admins/admin/auth/public/verify-forget-password-email',
+  RESET_PASSWORD = '/admins/admin/auth/private-auth/reset-password',
 }

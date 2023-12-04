@@ -1,13 +1,17 @@
+import { ROUTES } from '@constants/routes';
 import authService from '@services/auth.service';
 import { createBrowserRouter } from 'react-router-dom';
-import { ROUTES } from '@constants/routes';
-import { ProtectedRoute } from './protected-route';
 
-import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
+import { ProtectedRoute } from './protected-route';
 import App from '@/App';
-import SignIn from '@/modules/Auth/SignIn';
 import ForgotPassword from '@/modules/Auth/ForgotPassword';
 import ResetYourPassword from '@/modules/Auth/ResetYourPassword';
+import SignIn from '@/modules/Auth/SignIn';
+import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
+
+import Admins from '@/modules/Admins/Admins';
+import Roles from '@/modules/Roles/Roles';
+import Users from '@/modules/Users/Users';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -18,12 +22,25 @@ export const router = createBrowserRouter([
     path: ROUTES.MAIN,
     loader: async (): TLoginLoader => ({ isLoggedIn: await authService.isLoggedIn() }),
     element: (
-      <ProtectedRoute>
-        <App />
-      </ProtectedRoute>
+      // <ProtectedRoute>
+      <App />
+      // </ProtectedRoute>
     ),
     errorElement: <ErrorBoundary isRoot />,
-    children: [],
+    children: [
+      {
+        path: ROUTES.USERS,
+        element: <Users />,
+      },
+      {
+        path: ROUTES.ROLES,
+        element: <Roles />,
+      },
+      {
+        path: ROUTES.ADMINS,
+        element: <Admins />,
+      },
+    ],
   },
 
   {

@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button } from '@UI/index';
 import { ROUTES } from '@constants/routes';
+import { yupResolver } from '@hookform/resolvers/yup';
+import authService from '@services/auth.service';
+import { useState } from 'react';
 import AuthLayout from './_Components/AuthLayout';
 
 import {
@@ -17,11 +20,22 @@ import { Input } from '@/shadecn/components/ui/input';
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
-
-  const form = useForm();
+  const form = useForm({ resolver: yupResolver(authService.forgotPasswordSchema) });
+  const [isloading, setIsLoading] = useState(false);
 
   const handelOnSubmit = (values) => {
-    console.log(values);
+    setIsLoading(true);
+    authService
+      .forgetPassword(values)
+      .then((data) => {
+        console.log(data);
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
   return (
     <>
@@ -52,10 +66,7 @@ export default function ForgotPassword() {
                       </FormItem>
                     )}
                   />
-                  <Button
-                    onClick={() => navigate(ROUTES.RESETPASSWORD)}
-                    type="submit"
-                    className="mt-8 h-[48px]">
+                  <Button type="submit" className="mt-8 h-[48px]" loading={isloading}>
                     Send
                   </Button>
                 </form>

@@ -2,23 +2,27 @@ import { useAppSelector } from '@hooks';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Navigate, useLoaderData } from 'react-router-dom';
+import { Navigate, Outlet, useLoaderData } from 'react-router-dom';
 import { ROUTES } from '@constants/routes';
 import { selectAuth } from './store/slices/auth.slice';
+import SidebarLayouts from './shared/Layouts/SidebarLayouts';
 
 const App = (): React.ReactElement => {
   const { i18n } = useTranslation();
   const auth = useAppSelector(selectAuth);
 
-  const { isLoggedIn } = useLoaderData() as { isLoggedIn: boolean };
-
   useEffect(() => {
     document.documentElement.dir = i18n.dir();
   }, [i18n.language]);
 
-  if (!isLoggedIn) return <Navigate to={ROUTES.SIGNIN} />;
-
-  return <div>blaaa</div>;
+  return (
+    <div>
+      <SidebarLayouts />
+      <div className="ml-[270px] flex h-[100vh] grow flex-col gap-3 px-12">
+        <Outlet />
+      </div>
+    </div>
+  );
 };
 
 export default App;

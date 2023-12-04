@@ -2,6 +2,7 @@ import { ELocalStorageKeys } from '@constants/keys';
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { envConfig } from '@app/config';
 import { router } from '@app/router';
+import { ROUTES } from '@constants/routes';
 import authService from './auth.service';
 
 interface AxiosRequestConfigWithRetry extends AxiosRequestConfig {
@@ -15,6 +16,7 @@ const instance: AxiosInstance = axios.create({
   baseURL: envConfig.base_url,
   headers: {
     Authorization: `Bearer ${getLocalAccessToken()}`,
+    'x-api-version': '1',
     'Content-Type': 'application/json',
   },
 });
@@ -25,7 +27,7 @@ instance.interceptors.request.use(
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
-    } else router.navigate('/login');
+    } else router.navigate(ROUTES.SIGNIN);
 
     return config;
   },

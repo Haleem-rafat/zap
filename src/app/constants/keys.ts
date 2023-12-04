@@ -3,5 +3,7 @@ export enum ELocalStorageKeys {
   ACCESS_TOKEN = 'access-token',
   REFRESH_TOKEN = 'refresh-token',
 
+  ZAD_USER="zap-user"
+
 
 }

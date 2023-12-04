@@ -5,4 +5,7 @@ export enum EAPI {
   FORGET_PASSWORD = '/admins/admin/auth/public/forget-password',
   VERIFY_FORGET_PASSWORD_EMAIl = '/admins/admin/auth/public/verify-forget-password-email',
   RESET_PASSWORD = '/admins/admin/auth/private-auth/reset-password',
+
+  // admin
+  ADMIN = '/admins/admin/admin',
 }

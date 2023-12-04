@@ -19,12 +19,24 @@ type TLoginLoader = Promise<{
 
 export const router = createBrowserRouter([
   {
+    path: ROUTES.SIGNIN,
+    element: <SignIn />,
+  },
+  {
+    path: ROUTES.FORGOTPASSWORD,
+    element: <ForgotPassword />,
+  },
+  {
+    path: ROUTES.RESETPASSWORD,
+    element: <ResetYourPassword />,
+  },
+  {
     path: ROUTES.MAIN,
     loader: async (): TLoginLoader => ({ isLoggedIn: await authService.isLoggedIn() }),
     element: (
-      // <ProtectedRoute>
-      <App />
-      // </ProtectedRoute>
+      <ProtectedRoute>
+        <App />
+      </ProtectedRoute>
     ),
     errorElement: <ErrorBoundary isRoot />,
     children: [
@@ -41,18 +53,5 @@ export const router = createBrowserRouter([
         element: <Admins />,
       },
     ],
-  },
-
-  {
-    path: ROUTES.SIGNIN,
-    element: <SignIn />,
-  },
-  {
-    path: ROUTES.FORGOTPASSWORD,
-    element: <ForgotPassword />,
-  },
-  {
-    path: ROUTES.RESETPASSWORD,
-    element: <ResetYourPassword />,
   },
 ]);

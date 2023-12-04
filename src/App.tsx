@@ -15,6 +15,9 @@ const App = (): React.ReactElement => {
     document.documentElement.dir = i18n.dir();
   }, [i18n.language]);
 
+  const { isLoggedIn } = useLoaderData() as { isLoggedIn: boolean };
+  if (!isLoggedIn) return <Navigate to={ROUTES.SIGNIN} />;
+
   return (
     <div>
       <SidebarLayouts />

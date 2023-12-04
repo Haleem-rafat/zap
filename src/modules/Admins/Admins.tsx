@@ -1,7 +1,12 @@
 import { Button } from '@UI/index';
 import { useState } from 'react';
+import useSWR from 'swr';
+import adminService from '@services/admin.service';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { IadminList } from '@servicesTypes/admin.types';
 import AdminsForm from './_Components/AdminsForm';
 import PopOverMenuAdmins from './_Components/PopOverMenuAdmins';
+import AdminListSkeleton from './_Components/AdminListSkeleton';
 import {
   Table,
   TableBody,
@@ -11,9 +16,28 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function Admins() {
   const [openAdminsSheet, setOpenAdminsSheet] = useState(false);
+  const [indexPage, setIndexPage] = useState<number>(1);
+
+  const fetchAdminList = () => {
+    return adminService.adminList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
+  };
+
+  const {
+    data: adminDataList,
+    isLoading: adminIsloading,
+    mutate: adminMutate,
+  } = useSWR(['admin-list', indexPage], fetchAdminList);
+
+  const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
+    adminDataList,
+    adminMutate,
+    setIndexPage,
+    adminIsloading
+  );
 
   return (
     <div>
@@ -23,28 +47,40 @@ export default function Admins() {
           <Button onClick={() => setOpenAdminsSheet(true)}>+ Add new Admins</Button>
         </div>
       </div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name </TableHead>
-            <TableHead>Email </TableHead>
-            <TableHead>Role </TableHead>
-            <TableHead>State </TableHead>
-            <TableHead>Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>Paid</TableCell>
-            <TableCell>Credit Card</TableCell>
-            <TableCell>Paid</TableCell>
-            <TableCell>Credit Card</TableCell>
-            <TableCell>
-              <PopOverMenuAdmins setOpenAdminsSheet={setOpenAdminsSheet} />
-            </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+        <InfiniteScroll
+          dataLength={dataList?.length || 0}
+          next={handleLoadMore}
+          hasMore={hasMore}
+          loader={<AdminListSkeleton />}
+          scrollableTarget="scrollableDiv">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name </TableHead>
+                <TableHead>Email </TableHead>
+                <TableHead>Role </TableHead>
+                <TableHead>State </TableHead>
+                <TableHead>Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {(dataList as IadminList[]).map((admin) => (
+                <TableRow key={admin._id}>
+                  <TableCell>{`${admin.firstName} ${admin.lastName}`}</TableCell>
+                  <TableCell>{admin.email}</TableCell>
+                  <TableCell>{admin.role}</TableCell>
+                  <TableCell>{admin.status}</TableCell>
+                  <TableCell>
+                    <PopOverMenuAdmins setOpenAdminsSheet={setOpenAdminsSheet} />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          {adminIsloading && <AdminListSkeleton />}
+        </InfiniteScroll>
+      </div>
 
       <Sheet open={openAdminsSheet} onOpenChange={() => setOpenAdminsSheet(false)}>
         <SheetContent>

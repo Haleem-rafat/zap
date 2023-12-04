@@ -9,8 +9,10 @@ import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
 import { SWRConfig } from 'swr';
 import { registerSW } from 'virtual:pwa-register';
+import { ToastContainer } from 'react-toastify';
 import store from './store/store';
 
+import 'react-toastify/dist/ReactToastify.css';
 import './index.css';
 
 document.querySelector('#loader.ZAP-loader')?.remove();
@@ -45,6 +47,7 @@ async function main() {
             <Suspense fallback={<SuspenseLoader />}>
               <RouterProvider router={router} />
             </Suspense>
+            <ToastContainer />
           </SWRConfig>
         </HelmetProvider>
       </Provider>

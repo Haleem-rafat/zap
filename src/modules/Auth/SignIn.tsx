@@ -5,10 +5,16 @@ import { useNavigate } from 'react-router-dom';
 
 import main_zap_icon from '@assets/icons/main_zap_icon.svg';
 
-import { Button } from '@UI/index';
+import { Button, TostMessage } from '@UI/index';
 import { ROUTES } from '@constants/routes';
 import authService from '@services/auth.service';
 import { useState } from 'react';
+import { toast } from 'react-toastify';
+import { ICustomError } from '@app/api/api-types';
+import { AxiosError } from 'axios';
+import { useTranslation } from 'react-i18next';
+import { loginAction } from '@store/slices/auth.slice';
+import { useAppDispatch } from '@hooks';
 import AuthLayout from './_Components/AuthLayout';
 
 import {
@@ -23,19 +29,30 @@ import { Input } from '@/shadecn/components/ui/input';
 import { Checkbox } from '@/shadecn/components/ui/checkbox';
 
 export default function SignIn() {
-  const navigate = useNavigate();
-  const form = useForm({ resolver: yupResolver(authService.loginSchema) });
   const [isloading, setIsLoading] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+
+  const form = useForm({ resolver: yupResolver(authService.loginSchema) });
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);
     authService
       .login(values)
       .then((data) => {
-        console.log(data);
+        dispatch(loginAction(data));
+        toast.success(`Welcome ${data.firstName + data.lastName} to Zap Admin`);
+        navigate(ROUTES.USERS);
       })
-      .catch((err) => {
-        console.log(err);
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
       })
       .finally(() => {
         setIsLoading(false);

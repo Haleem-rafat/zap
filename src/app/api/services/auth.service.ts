@@ -109,7 +109,10 @@ class AuthService {
     return loginData;
   }
 
-  public async restPassword(obj: { email: string; code: string }): Promise<ILoginResponseData> {
+  public async restPassword(obj: {
+    newPassword: string;
+    accessToken: string;
+  }): Promise<ILoginResponseData> {
     const { data } = await this._guestAxios.post<string, TAxiosLoginResponse, unknown>(
       EAPI.RESET_PASSWORD,
       obj
@@ -180,11 +183,11 @@ class AuthService {
   });
 
   public resetPasswordSchema = Yup.object().shape({
-    password: Yup.string()
+    newPassword: Yup.string()
       .trim()
-      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/)
-      .required('Password is required'),
-    confirmPassword: Yup.string().oneOf([Yup.ref('password')], 'Passwords must match'),
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/, '.')
+      .required(''),
+    confirmPassword: Yup.string().oneOf([Yup.ref('newPassword')], 'Passwords must match'),
   });
 
   public forgotPasswordSchema = Yup.object().shape({

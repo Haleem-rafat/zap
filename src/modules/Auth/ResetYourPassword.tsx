@@ -1,6 +1,15 @@
 import { useForm } from 'react-hook-form';
 
-import { Button } from '@UI/index';
+import { Button, TostMessage } from '@UI/index';
+import { useLocation, useNavigate } from 'react-router-dom';
+import authService from '@services/auth.service';
+import { useState } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
+import { ROUTES } from '@constants/routes';
 import AuthLayout from './_Components/AuthLayout';
 import PasswordHints from './_Components/PasswordHints';
 import {
@@ -15,9 +24,17 @@ import {
 import { Input } from '@/shadecn/components/ui/input';
 
 export default function ResetYourPassword() {
-  const form = useForm();
+  const [isloading, setIsLoading] = useState(false);
 
-  const passwordValue = form.watch('password');
+  const navigate = useNavigate();
+
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+
+  const form = useForm({ resolver: yupResolver(authService.resetPasswordSchema) });
+  const { state } = useLocation();
+
+  const passwordValue = form.watch('newPassword');
 
   const minCharRegex = /.{8,}/;
   const upperCaseRegex = /(?=.*[A-Z])/;
@@ -42,7 +59,26 @@ export default function ResetYourPassword() {
   };
 
   const handelOnSubmit = (values) => {
-    console.log(values);
+    setIsLoading(true);
+    const body = {
+      newPassword: values.newPassword,
+      accessToken: state.accessToken?.accessToken,
+    };
+    authService
+      .restPassword(body)
+      .then((data) => {
+        navigate(ROUTES.SIGNIN);
+        toast.success(`password Change success`);
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
   return (
     <>
@@ -61,7 +97,7 @@ export default function ResetYourPassword() {
                   <div className="flex flex-col gap-4">
                     <FormField
                       control={form.control}
-                      name="password"
+                      name="newPassword"
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>New password</FormLabel>
@@ -78,7 +114,7 @@ export default function ResetYourPassword() {
 
                     <FormField
                       control={form.control}
-                      name="ConfirmPassword"
+                      name="confirmPassword"
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Confirm password</FormLabel>
@@ -91,7 +127,7 @@ export default function ResetYourPassword() {
                     />
                   </div>
 
-                  <Button type="submit" className="mt-8 h-[48px]">
+                  <Button type="submit" className="mt-8 h-[48px]" loading={isloading}>
                     Reset password
                   </Button>
                 </form>

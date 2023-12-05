@@ -32,8 +32,8 @@ export default function Verification() {
     setIsLoading(true);
     authService
       .verifyEmail({ email: email, code: pinCode })
-      .then(() => {
-        navigate(ROUTES.RESETPASSWORD);
+      .then((data) => {
+        navigate(ROUTES.RESETPASSWORD, { state: { accessToken: data } });
       })
       .catch((error: AxiosError<ICustomError>) => {
         setIsInvalid(true);

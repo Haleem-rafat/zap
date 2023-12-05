@@ -165,8 +165,12 @@ class AuthService {
 
   /* API SCHEMAS */
   public loginSchema = Yup.object().shape({
-    email: Yup.string().email('Please enter a valid email').required('Email cannot be empty'),
+    email: Yup.string()
+      .trim()
+      .email('Please enter a valid email')
+      .required('Email cannot be empty'),
     password: Yup.string()
+      .trim()
       .matches(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/,
         'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character'
@@ -177,13 +181,14 @@ class AuthService {
 
   public resetPasswordSchema = Yup.object().shape({
     password: Yup.string()
+      .trim()
       .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/)
       .required('Password is required'),
     confirmPassword: Yup.string().oneOf([Yup.ref('password')], 'Passwords must match'),
   });
 
   public forgotPasswordSchema = Yup.object().shape({
-    email: Yup.string().email().nonNullable().required('Email is required'),
+    email: Yup.string().trim().email().nonNullable().required('Email is required'),
   });
 
   /* API FIELDS */

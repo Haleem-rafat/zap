@@ -1,12 +1,13 @@
-import { useState } from 'react';
 import { Button } from '@UI/index';
-import { useForm } from 'react-hook-form';
 import rolesService from '@services/roles.service';
-import useSWR from 'swr';
-import InfiniteScroll from 'react-infinite-scroll-component';
 import { IRoleList } from '@servicesTypes/role.types';
+import { useEffect, useState } from 'react';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { useSearchParams } from 'react-router-dom';
+import useSWR from 'swr';
 import PopOverMenuRoles from './_Components/PopOverMenuRoles';
 import RoleListSkeleton from './_Components/RoleListSkeleton';
+import RolesForm from './_Components/RolesForm';
 import {
   Table,
   TableBody,
@@ -15,30 +16,16 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '@/shadecn/components/ui/sheet';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shadecn/components/ui/form';
-import { Input } from '@/shadecn/components/ui/input';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function Roles() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [openRolesSheet, setOpenRolesSheet] = useState(false);
   const [indexPage, setIndexPage] = useState<number>(1);
-  const [isloading, setIsLoading] = useState(false);
 
-  const form = useForm();
+  const roleId = searchParams.get('roleId');
 
   const fetchRolesList = () => {
     return rolesService.rolesList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
@@ -57,13 +44,10 @@ export default function Roles() {
     roleIsloading
   );
 
-  console.log({ roleDataList });
-  console.log({ dataList });
+  useEffect(() => {
+    !openRolesSheet && setSearchParams({});
+  }, [openRolesSheet]);
 
-  const handelOnSubmit = (values) => {
-    setIsLoading(true);
-    console.log(values);
-  };
   return (
     <div>
       <div className="my-10 flex items-center justify-between">
@@ -91,7 +75,7 @@ export default function Roles() {
                 <TableRow key={role._id}>
                   <TableCell>{role.name}</TableCell>
                   <TableCell>
-                    <PopOverMenuRoles setOpenRolesSheet={setOpenRolesSheet} />
+                    <PopOverMenuRoles roleId={role._id} setOpenRolesSheet={setOpenRolesSheet} />
                   </TableCell>
                 </TableRow>
               ))}
@@ -104,32 +88,8 @@ export default function Roles() {
       <Sheet open={openRolesSheet} onOpenChange={() => setOpenRolesSheet(false)}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Add new role</SheetTitle>
-            <div className="relative h-[calc(100vh-100px)] pt-5">
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(handelOnSubmit)}>
-                  <FormField
-                    key="name"
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Name of role</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter name of role" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="absolute bottom-0 w-full  ">
-                    <Button type="submit" className="h-[48px]">
-                      + Add
-                    </Button>
-                  </div>
-                </form>
-              </Form>
-            </div>
+            <SheetTitle>{roleId ? 'Edit role' : 'Add new role'}</SheetTitle>
+            <RolesForm setOpenRolesSheet={setOpenRolesSheet} roleMutate={roleMutate} />
           </SheetHeader>
         </SheetContent>
       </Sheet>

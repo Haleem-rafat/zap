@@ -1,5 +1,5 @@
 import * as Popover from '@radix-ui/react-popover';
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BiDotsVerticalRounded, BiSolidError } from 'react-icons/bi';
 import { useDispatch } from 'react-redux';
@@ -11,7 +11,15 @@ import { BsFillTrash3Fill } from 'react-icons/bs';
 import { Button, MainModal } from '@UI/index';
 import { useToast } from '@/shadecn/components/ui/use-toast';
 
-export default function PopOverMenuRoles({ setOpenRolesSheet }) {
+interface IPopOverMenuRolesProps {
+  roleId: string;
+  setOpenRolesSheet: Dispatch<SetStateAction<boolean>>;
+}
+
+export default function PopOverMenuRoles({
+  roleId,
+  setOpenRolesSheet,
+}: IPopOverMenuRolesProps): JSX.Element {
   const dispatch = useDispatch();
   const [showDeletModal, setShowDeleteModal] = useState(false);
   const [isLoading, setLoading] = useState(false);
@@ -37,6 +45,7 @@ export default function PopOverMenuRoles({ setOpenRolesSheet }) {
           <button
             type="button"
             onClick={() => {
+              setSearchParams({ roleId });
               setOpenRolesSheet(true);
             }}
             className="flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ">

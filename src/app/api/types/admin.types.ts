@@ -1,6 +1,8 @@
+import { IRoleList } from './role.types';
+
 export interface IadminList {
   _id: string;
-  role: string;
+  role: IRoleList;
   email: string;
   firstName: string;
   lastName: string;

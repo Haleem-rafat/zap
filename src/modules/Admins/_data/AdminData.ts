@@ -1,3 +1,12 @@
+// Define a type for actions
+export type PermissionAction = 'create' | 'read' | 'update' | 'delete';
+
+// Define a type for a category with its available actions
+export type PermissionCategory = {
+  name: string;
+  actions: PermissionAction[];
+};
+
 export const formFields = [
   {
     key: 'firstName',
@@ -29,60 +38,45 @@ export const formFields = [
   },
 ];
 
-export const permissions = [
+export const permissions: PermissionCategory[] = [
   {
     name: 'admins',
-    label: 'Admins',
+    actions: ['create', 'read', 'update', 'delete'],
   },
   {
     name: 'adminRoles',
-    label: 'Admin Roles',
+    actions: ['create', 'read', 'update', 'delete'],
+  },
+  {
+    name: 'appVersions',
+    actions: ['create', 'read', 'update', 'delete'],
   },
   {
     name: 'users',
-    label: 'Users',
+    actions: ['read', 'update', 'delete'],
   },
   {
     name: 'clinics',
-    label: 'Clinics',
+    actions: ['read', 'update', 'delete'],
   },
   {
     name: 'products',
-    label: 'Products',
+    actions: ['create', 'read', 'update', 'delete'],
   },
   {
     name: 'categories',
-    label: 'Categories',
+    actions: ['create', 'read', 'update', 'delete'],
   },
   {
     name: 'orders',
-    label: 'Orders',
+    actions: ['read', 'update'],
   },
   {
     name: 'cities',
-    label: 'Cities',
+    actions: ['create', 'read', 'update', 'delete'],
   },
   {
     name: 'countries',
-    label: 'Countries',
-  },
-];
-
-export const permissionActions = [
-  {
-    name: 'create',
-    label: 'Create',
-  },
-  {
-    name: 'read',
-    label: 'Read',
-  },
-  {
-    name: 'update',
-    label: 'Update',
-  },
-  {
-    name: 'delete',
-    label: 'Delete',
+    actions: ['create', 'read', 'update', 'delete'],
   },
 ];

@@ -1,7 +1,17 @@
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Button } from '@UI/index';
-import { formFields, permissionActions, permissions } from '../_data/AdminData';
+import { Button, MinaSelect, TostMessage } from '@UI/index';
+import adminService from '@services/admin.service';
+import { AxiosError } from 'axios';
+import { ICustomError, IResponsePayload } from '@app/api/api-types';
+import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
+import useSWR, { KeyedMutator } from 'swr';
+import { IadminList } from '@servicesTypes/admin.types';
+import { yupResolver } from '@hookform/resolvers/yup';
+import rolesService from '@services/roles.service';
+import { IRoleList } from '@servicesTypes/role.types';
+import { PermissionCategory, formFields, permissions } from '../_data/AdminData';
 import {
   Form,
   FormControl,
@@ -21,98 +31,98 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 
-export default function AdminsForm() {
+interface IAdminsFormProps {
+  setOpenAdminsSheet: Dispatch<SetStateAction<boolean>>;
+  adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
+}
+
+export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsFormProps) {
   const [isloading, setIsLoading] = useState(false);
+
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+
+  const { data: roleDataList, isLoading: roleIsloading } = useSWR(['roles-list'], () =>
+    rolesService.rolesList({ page: 1, limit: 20 }).then((data) => data?.payload.data as IRoleList[])
+  );
+
+  const roleOptions =
+    roleDataList &&
+    roleDataList?.map((role) => ({
+      label: role?.name,
+      value: role?._id,
+    }));
+
   const form = useForm({
+    resolver: yupResolver(adminService.addAdminSchema),
     defaultValues: {
+      roleId: '',
       firstName: '',
       lastName: '',
       email: '',
       password: '',
-      permissions: {
-        admins: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        adminRoles: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        users: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        clinics: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        products: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        categories: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        orders: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        cities: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-        countries: {
-          create: false,
-          read: false,
-          update: false,
-          delete: false,
-        },
-      },
+      permissions: getDefaultPermissions(),
     },
   });
 
+  function getDefaultPermissions() {
+    const defaultPermissions = {};
+    permissions.forEach((permission) => {
+      defaultPermissions[permission.name] = {};
+      permission.actions.forEach((action) => {
+        // Set default value to false for all actions
+        defaultPermissions[permission.name][action] = false;
+      });
+    });
+    return defaultPermissions;
+  }
+
   const handelOnSubmit = (values) => {
     setIsLoading(true);
-
-    console.log({ values });
+    adminService
+      .addNewAdmin(values)
+      .then(() => {
+        setOpenAdminsSheet(false);
+        adminMutate();
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
-  const renderPermissionFields = (permission) => {
-    return permissionActions.map((action) => (
-      <TableCell key={action.name}>
-        <FormField
-          control={form.control}
-          name={`permissions.${permission.name}.${action.name}` as any}
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <Switch checked={field.value as boolean} onCheckedChange={field.onChange} />
-              </FormControl>
-            </FormItem>
-          )}
-        />
-      </TableCell>
-    ));
+  const renderPermissionFields = (permission: PermissionCategory) => {
+    const orderedActions = ['create', 'read', 'update', 'delete'];
+
+    return (
+      <>
+        {orderedActions.map((action) => (
+          <TableCell key={action}>
+            {permission.actions.includes(action as any) && (
+              <FormField
+                control={form.control}
+                name={`permissions.${permission.name}.${action}` as any}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Switch checked={field.value as boolean} onCheckedChange={field.onChange} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+            )}
+          </TableCell>
+        ))}
+      </>
+    );
   };
   return (
-    <div className=" h-[calc(100vh-140px)] overflow-y-scroll pb-10 pt-5">
+    <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-10 pt-5">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handelOnSubmit)}>
           <div className="flex flex-col gap-4">
@@ -132,23 +142,38 @@ export default function AdminsForm() {
                 )}
               />
             ))}
+            <FormField
+              control={form.control}
+              name="roleId"
+              render={({ field }) => (
+                <MinaSelect
+                  field={field as any}
+                  label="Select role"
+                  placeholder="Select role"
+                  options={roleOptions}
+                  isLoading={roleIsloading}
+                />
+              )}
+            />
           </div>
           <div className="pt-4">
-            <p>Authorization</p>
+            <p>Permission and authorization </p>
             <div>
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead></TableHead>
-                    {permissionActions.map((action) => (
-                      <TableHead key={action.name}>{action.label}</TableHead>
+                    {permissions[0].actions.map((action) => (
+                      <TableHead className="capitalize" key={action}>
+                        {action}
+                      </TableHead>
                     ))}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {permissions.map((permission) => (
                     <TableRow key={permission.name}>
-                      <TableCell>{permission.label}</TableCell>
+                      <TableCell className="capitalize">{permission.name}</TableCell>
                       {renderPermissionFields(permission)}
                     </TableRow>
                   ))}
@@ -156,7 +181,7 @@ export default function AdminsForm() {
               </Table>
             </div>
             <div className="absolute bottom-0 left-0 w-full border-t bg-white px-6 py-4">
-              <Button type="submit" className="h-[48px]">
+              <Button type="submit" className="h-[48px]" loading={isloading}>
                 + Add
               </Button>
             </div>

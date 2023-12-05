@@ -66,11 +66,11 @@ export default function Admins() {
             </TableHeader>
             <TableBody>
               {(dataList as IadminList[]).map((admin) => (
-                <TableRow key={admin._id}>
-                  <TableCell>{`${admin.firstName} ${admin.lastName}`}</TableCell>
-                  <TableCell>{admin.email}</TableCell>
-                  <TableCell>{admin.role}</TableCell>
-                  <TableCell>{admin.status}</TableCell>
+                <TableRow key={admin?._id}>
+                  <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
+                  <TableCell>{admin?.email}</TableCell>
+                  <TableCell>{admin?.role?.name}</TableCell>
+                  <TableCell>{admin?.status}</TableCell>
                   <TableCell>
                     <PopOverMenuAdmins setOpenAdminsSheet={setOpenAdminsSheet} />
                   </TableCell>
@@ -86,7 +86,7 @@ export default function Admins() {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>Add new admin</SheetTitle>
-            <AdminsForm />
+            <AdminsForm adminMutate={adminMutate} setOpenAdminsSheet={setOpenAdminsSheet} />
           </SheetHeader>
         </SheetContent>
       </Sheet>

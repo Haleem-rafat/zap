@@ -1,5 +1,4 @@
 import { useForm } from 'react-hook-form';
-
 import { Button, TostMessage } from '@UI/index';
 import { useLocation, useNavigate } from 'react-router-dom';
 import authService from '@services/auth.service';
@@ -66,7 +65,7 @@ export default function ResetYourPassword() {
     };
     authService
       .restPassword(body)
-      .then((data) => {
+      .then(() => {
         navigate(ROUTES.SIGNIN);
         toast.success(`password Change success`);
       })
@@ -74,7 +73,7 @@ export default function ResetYourPassword() {
         if (error.response?.data) {
           const errorList = [error.response?.data?.localizedMessage[lang]];
           toast.error(<TostMessage errorList={errorList} />);
-        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+        }
       })
       .finally(() => {
         setIsLoading(false);

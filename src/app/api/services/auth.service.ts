@@ -109,22 +109,12 @@ class AuthService {
     return loginData;
   }
 
-  public async restPassword(obj: {
-    newPassword: string;
-    accessToken: string;
-  }): Promise<ILoginResponseData> {
+  public async restPassword(obj: { newPassword: string; accessToken: string }) {
     const { data } = await this._guestAxios.post<string, TAxiosLoginResponse, unknown>(
       EAPI.RESET_PASSWORD,
       obj
     );
-
-    const loginData = data.payload?.data as ILoginResponseData;
-
-    this.setToken({
-      newAccessToken: loginData.accessToken,
-      newRefreshToken: loginData.refreshToken,
-    });
-    return loginData;
+    return data;
   }
 
   public async forgetPassword(obj: { email: string }): Promise<any> {

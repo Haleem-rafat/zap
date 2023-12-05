@@ -8,4 +8,7 @@ export enum EAPI {
 
   // admin
   ADMIN = '/admins/admin/admin',
+
+  // roles
+  ROLES = '/admins/admin/roles',
 }

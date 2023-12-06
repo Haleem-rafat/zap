@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Navigate, Outlet, useLoaderData } from 'react-router-dom';
 import { ROUTES } from '@constants/routes';
+import { UserLoginDropDowen } from '@UI/index';
 import { selectAuth } from './store/slices/auth.slice';
 import SidebarLayouts from './shared/Layouts/SidebarLayouts';
 
@@ -21,7 +22,16 @@ const App = (): React.ReactElement => {
   return (
     <div>
       <SidebarLayouts />
-      <div className="ml-[270px] flex h-[100vh] grow flex-col gap-3 px-12">
+      <div className="ml-[270px] flex justify-end bg-white py-6">
+        <div>
+          <UserLoginDropDowen
+            name={`${auth?.firstName} ${auth?.lastName}`}
+            imag=""
+            email={auth?.email}
+          />
+        </div>
+      </div>
+      <div className="ml-[270px] flex h-[100vh] grow flex-col gap-3 bg-background px-12">
         <Outlet />
       </div>
     </div>

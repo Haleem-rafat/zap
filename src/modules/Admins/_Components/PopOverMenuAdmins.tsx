@@ -1,6 +1,5 @@
-
 import * as Popover from '@radix-ui/react-popover';
-import { useState } from 'react';
+import { SetStateAction, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BiDotsVerticalRounded, BiSolidError } from 'react-icons/bi';
 import { useDispatch } from 'react-redux';
@@ -8,11 +7,18 @@ import { useSearchParams } from 'react-router-dom';
 import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import { HiOutlinePencil } from 'react-icons/hi2';
+import { IadminList } from '@servicesTypes/admin.types';
 import { BsFillTrash3Fill } from 'react-icons/bs';
 import { Button, MainModal } from '@UI/index';
 import { useToast } from '@/shadecn/components/ui/use-toast';
 
-export default function PopOverMenuAdmins({ setOpenAdminsSheet }) {
+export default function PopOverMenuAdmins({
+  setOpenAdminsSheet,
+  admin,
+}: {
+  admin: IadminList;
+  setOpenAdminsSheet: React.Dispatch<SetStateAction<boolean>>;
+}) {
   const dispatch = useDispatch();
   const [showDeletModal, setShowDeleteModal] = useState(false);
   const [isLoading, setLoading] = useState(false);
@@ -39,6 +45,7 @@ export default function PopOverMenuAdmins({ setOpenAdminsSheet }) {
             type="button"
             onClick={() => {
               setOpenAdminsSheet(true);
+              setSearchParams({ adminId: admin._id });
             }}
             className="flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ">
             <HiOutlinePencil size={20} />

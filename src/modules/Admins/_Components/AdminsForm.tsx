@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button, MinaSelect, TostMessage } from '@UI/index';
 import adminService from '@services/admin.service';
@@ -11,6 +11,7 @@ import { IadminList } from '@servicesTypes/admin.types';
 import { yupResolver } from '@hookform/resolvers/yup';
 import rolesService from '@services/roles.service';
 import { IRoleList } from '@servicesTypes/role.types';
+import { useSearchParams } from 'react-router-dom';
 import { PermissionCategory, formFields, permissions } from '../_data/AdminData';
 import {
   Form,
@@ -38,8 +39,8 @@ interface IAdminsFormProps {
 
 export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsFormProps) {
   const [isloading, setIsLoading] = useState(false);
-
   const { i18n } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const lang = i18n.language as 'en' | 'ar';
 
   const { data: roleDataList, isLoading: roleIsloading } = useSWR(['roles-list'], () =>
@@ -52,14 +53,26 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       label: role?.name,
       value: role?._id,
     }));
+  const adminId = searchParams.get('adminId');
+  const fetchAdmin = () => {
+    return adminService.getAdminById(adminId).then(({ payload }) => {
+      payload.data;
+      console.log(payload.data);
+    });
+  };
+  const {
+    data: adminData,
+    isLoading: adminIsloading,
+    mutate: adminDataMutate,
+  } = useSWR(fetchAdmin);
 
   const form = useForm({
     resolver: yupResolver(adminService.addAdminSchema),
     defaultValues: {
-      roleId: '',
-      firstName: '',
-      lastName: '',
-      email: '',
+      roleId: adminData?._id || '',
+      firstName: adminData?.firstName ?? '',
+      lastName: adminData?.lastName || '',
+      email: adminData?.email || '',
       password: '',
       permissions: getDefaultPermissions(),
     },
@@ -95,7 +108,6 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
         setIsLoading(false);
       });
   };
-
   const renderPermissionFields = (permission: PermissionCategory) => {
     const orderedActions = ['create', 'read', 'update', 'delete'];
 
@@ -135,7 +147,12 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
                   <FormItem>
                     <FormLabel>{formField.label}</FormLabel>
                     <FormControl>
-                      <Input type={formField.type} placeholder={formField.placeholder} {...field} />
+                      <Input
+                        type={formField.type}
+                        placeholder={formField.placeholder}
+                        {...field}
+                        defaultValue={adminData?.firstName}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -182,7 +199,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
             </div>
             <div className="absolute bottom-0 left-0 w-full border-t bg-white px-6 py-4">
               <Button type="submit" className="h-[48px]" loading={isloading}>
-                + Add
+                {adminId ? 'Edit' : '+ Add'}
               </Button>
             </div>
           </div>

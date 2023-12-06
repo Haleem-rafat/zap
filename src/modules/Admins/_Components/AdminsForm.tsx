@@ -7,7 +7,7 @@ import { ICustomError, IResponsePayload } from '@app/api/api-types';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import useSWR, { KeyedMutator } from 'swr';
-import { IadminList } from '@servicesTypes/admin.types';
+import { IAdminPermissions, IadminList } from '@servicesTypes/admin.types';
 import { yupResolver } from '@hookform/resolvers/yup';
 import rolesService from '@services/roles.service';
 import { IRoleList } from '@servicesTypes/role.types';
@@ -36,6 +36,15 @@ interface IAdminsFormProps {
   setOpenAdminsSheet: Dispatch<SetStateAction<boolean>>;
   adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
 }
+interface IAdmin {
+  email: string;
+  firstName: string;
+  lastName: string;
+  permissions: IAdminPermissions;
+  role: IRoleList;
+  status: string;
+  _id: string;
+}
 
 export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsFormProps) {
   const [isloading, setIsLoading] = useState(false);
@@ -59,7 +68,8 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
     mutate: adminDataMutate,
   } = useSWR(
     ['/admins/admin/admin', adminId],
-    () => adminId && adminService.getAdminById(adminId).then(({ payload }) => payload.data)
+    () =>
+      adminId && adminService.getAdminById(adminId).then(({ payload }) => payload.data as IAdmin)
   );
 
   const form = useForm({
@@ -83,7 +93,19 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
         defaultPermissions[permission.name][action] = false;
       });
     });
+
     return defaultPermissions;
+  }
+  function getAdminPermissions() {
+    const defaultPermissions = {};
+    permissions.forEach((permission) => {
+      defaultPermissions[permission.name] = {};
+      permission.actions.forEach((action) => {
+        // Set default value to false for all actions
+        defaultPermissions[permission.name][action] = false;
+      });
+    });
+    return adminData?.permissions;
   }
 
   const handelOnSubmit = (values) => {
@@ -110,6 +132,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       form.setValue('lastName', adminData?.firstName),
       form.setValue('roleId', adminData?.role?._id),
       form.setValue('email', adminData?.email);
+    form.setValue('permissions', getAdminPermissions());
   }, [adminData]);
 
   const renderPermissionFields = (permission: PermissionCategory) => {

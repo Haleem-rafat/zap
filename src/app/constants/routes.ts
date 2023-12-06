@@ -10,4 +10,5 @@ export enum ROUTES {
   ROLES = '/dashboard/roles',
   ADMINS = '/dashboard/admins',
   USERS = '/dashboard/users',
+  CATEGORY = '/dashboard/category',
 }

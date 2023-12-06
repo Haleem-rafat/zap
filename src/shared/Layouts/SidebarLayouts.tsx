@@ -1,6 +1,6 @@
 import { ReactComponent as MainZapicon } from '@assets/icons/main_zap_icon.svg';
 import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
-import { TbLogout2 } from 'react-icons/tb';
+import { TbCategory, TbLogout2 } from 'react-icons/tb';
 import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { NavLink } from 'react-router-dom';
@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Roles', link: ROUTES.ROLES, icon: <FaUserCheck size={20} /> },
   { label: 'Admins', link: ROUTES.ADMINS, icon: <FaUserShield size={20} /> },
   { label: 'Users', link: ROUTES.USERS, icon: <FaUsers size={20} /> },
+  { label: 'Category', link: ROUTES.CATEGORY, icon: <TbCategory size={20} /> },
 ];
 
 export default function SidebarLayouts() {

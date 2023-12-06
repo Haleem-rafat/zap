@@ -13,6 +13,7 @@ import Admins from '@/modules/Admins/Admins';
 import Roles from '@/modules/Roles/Roles';
 import Users from '@/modules/Users/Users';
 import Verification from '@/modules/Auth/Verification';
+import Category from '@/modules/Category/Category';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
     ),
     errorElement: <ErrorBoundary isRoot />,
     children: [
+      {
+        path: ROUTES.CATEGORY,
+        element: <Category />,
+      },
       {
         path: ROUTES.USERS,
         element: <Users />,

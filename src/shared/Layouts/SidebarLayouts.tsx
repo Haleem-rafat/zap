@@ -1,17 +1,24 @@
 import { ReactComponent as MainZapicon } from '@assets/icons/main_zap_icon.svg';
-import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
-import { TbCategory, TbLogout2 } from 'react-icons/tb';
 import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
+import { BiSolidOffer } from 'react-icons/bi';
+import { BsBoxSeam } from 'react-icons/bs';
+import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
+import { IoAnalyticsSharp } from 'react-icons/io5';
+import { TbCategory, TbClipboardList } from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 
+const navItems = [
+  { label: 'Dashboard', link: ROUTES.DASHBOARD, icon: <IoAnalyticsSharp size={20} /> },
+  { label: 'Users', link: ROUTES.USERS, icon: <FaUsers size={20} /> },
+  { label: 'Orders', link: ROUTES.ORDERS, icon: <TbClipboardList size={20} /> },
+  { label: 'Category', link: ROUTES.CATEGORY, icon: <TbCategory size={20} /> },
+  { label: 'Products', link: ROUTES.PRODUCT, icon: <BsBoxSeam size={20} /> },
+  { label: 'Offers', link: ROUTES.OFFERS, icon: <BiSolidOffer size={20} /> },
+];
 const navItemsManagment = [
   { label: 'Roles', link: ROUTES.ROLES, icon: <FaUserCheck size={20} /> },
   { label: 'Admins', link: ROUTES.ADMINS, icon: <FaUserShield size={20} /> },
-];
-const navItems = [
-  { label: 'Category', link: ROUTES.CATEGORY, icon: <TbCategory size={20} /> },
-  { label: 'Users', link: ROUTES.USERS, icon: <FaUsers size={20} /> },
 ];
 
 export default function SidebarLayouts() {

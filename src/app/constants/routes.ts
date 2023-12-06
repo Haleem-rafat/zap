@@ -7,8 +7,13 @@ export enum ROUTES {
   RESETPASSWORD = '/auth/Reset-password',
 
   // dashboard
-  ROLES = '/dashboard/roles',
-  ADMINS = '/dashboard/admins',
-  USERS = '/dashboard/users',
-  CATEGORY = '/dashboard/category',
+  DASHBOARD = '/dashboard',
+  USERS = '/users',
+  ORDERS = '/orders',
+  CATEGORY = '/category',
+  PRODUCT = '/product',
+  OFFERS = '/offers',
+
+  ROLES = '/roles',
+  ADMINS = '/admins',
 }

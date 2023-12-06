@@ -53,13 +53,6 @@ export default function PopOverMenuCategory({
             <HiOutlinePencil size={20} />
             <p>Edit category</p>
           </button>
-          {/* <button
-            onClick={() => setShowDeleteModal(true)}
-            type="button"
-            className="flex cursor-pointer items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold text-red-500 hover:bg-slate-100">
-            <BsFillTrash3Fill size={20} />
-            <p>Delete category</p>
-          </button> */}
         </Popover.Content>
       </Popover.Root>
 

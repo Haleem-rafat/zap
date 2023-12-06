@@ -84,7 +84,12 @@ export default function Admins() {
           {adminIsloading && <AdminListSkeleton />}
         </InfiniteScroll>
       </div>
-      <Sheet open={openAdminsSheet} onOpenChange={() => setOpenAdminsSheet(false)}>
+      <Sheet
+        open={openAdminsSheet}
+        onOpenChange={() => {
+          setOpenAdminsSheet(false);
+          setSearchParams({});
+        }}>
         <SheetContent>
           <SheetHeader>
             <SheetTitle>{adminId ? 'Edit Admin' : 'Add new Admin'}</SheetTitle>

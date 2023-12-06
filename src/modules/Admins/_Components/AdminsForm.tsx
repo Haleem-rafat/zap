@@ -42,7 +42,6 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
   const { i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const lang = i18n.language as 'en' | 'ar';
-
   const { data: roleDataList, isLoading: roleIsloading } = useSWR(['roles-list'], () =>
     rolesService.rolesList({ page: 1, limit: 20 }).then((data) => data?.payload.data as IRoleList[])
   );
@@ -54,25 +53,22 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       value: role?._id,
     }));
   const adminId = searchParams.get('adminId');
-  const fetchAdmin = () => {
-    return adminService.getAdminById(adminId).then(({ payload }) => {
-      payload.data;
-      console.log(payload.data);
-    });
-  };
   const {
     data: adminData,
     isLoading: adminIsloading,
     mutate: adminDataMutate,
-  } = useSWR(fetchAdmin);
+  } = useSWR(
+    ['/admins/admin/admin', adminId],
+    () => adminId && adminService.getAdminById(adminId).then(({ payload }) => payload.data)
+  );
 
   const form = useForm({
     resolver: yupResolver(adminService.addAdminSchema),
     defaultValues: {
-      roleId: adminData?._id || '',
-      firstName: adminData?.firstName ?? '',
-      lastName: adminData?.lastName || '',
-      email: adminData?.email || '',
+      roleId: '',
+      firstName: '',
+      lastName: '',
+      email: '',
       password: '',
       permissions: getDefaultPermissions(),
     },
@@ -108,6 +104,14 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
         setIsLoading(false);
       });
   };
+
+  useEffect(() => {
+    form.setValue('firstName', adminData?.firstName),
+      form.setValue('lastName', adminData?.firstName),
+      form.setValue('roleId', adminData?.role?._id),
+      form.setValue('email', adminData?.email);
+  }, [adminData]);
+
   const renderPermissionFields = (permission: PermissionCategory) => {
     const orderedActions = ['create', 'read', 'update', 'delete'];
 

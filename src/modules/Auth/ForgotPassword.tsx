@@ -1,11 +1,15 @@
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
-import { Button } from '@UI/index';
+import { Button, TostMessage } from '@UI/index';
 import { ROUTES } from '@constants/routes';
 import { yupResolver } from '@hookform/resolvers/yup';
 import authService from '@services/auth.service';
 import { useState } from 'react';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import { useTranslation } from 'react-i18next';
 import AuthLayout from './_Components/AuthLayout';
 
 import {
@@ -19,19 +23,28 @@ import {
 import { Input } from '@/shadecn/components/ui/input';
 
 export default function ForgotPassword() {
-  const navigate = useNavigate();
-  const form = useForm({ resolver: yupResolver(authService.forgotPasswordSchema) });
   const [isloading, setIsLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const form = useForm({ resolver: yupResolver(authService.forgotPasswordSchema) });
+
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);
     authService
       .forgetPassword(values)
       .then((data) => {
-        console.log(data);
+        toast.success('Search your email for the verification code ');
+        navigate(ROUTES.VERIFICATION, { state: { values } });
       })
-      .catch((err) => {
-        console.log(err);
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
       })
       .finally(() => {
         setIsLoading(false);

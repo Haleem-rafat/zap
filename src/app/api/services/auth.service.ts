@@ -109,19 +109,12 @@ class AuthService {
     return loginData;
   }
 
-  public async restPassword(obj: { email: string; code: string }): Promise<ILoginResponseData> {
+  public async restPassword(obj: { newPassword: string; accessToken: string }) {
     const { data } = await this._guestAxios.post<string, TAxiosLoginResponse, unknown>(
       EAPI.RESET_PASSWORD,
       obj
     );
-
-    const loginData = data.payload?.data as ILoginResponseData;
-
-    this.setToken({
-      newAccessToken: loginData.accessToken,
-      newRefreshToken: loginData.refreshToken,
-    });
-    return loginData;
+    return data;
   }
 
   public async forgetPassword(obj: { email: string }): Promise<any> {
@@ -165,8 +158,12 @@ class AuthService {
 
   /* API SCHEMAS */
   public loginSchema = Yup.object().shape({
-    email: Yup.string().email('Please enter a valid email').required('Email cannot be empty'),
+    email: Yup.string()
+      .trim()
+      .email('Please enter a valid email')
+      .required('Email cannot be empty'),
     password: Yup.string()
+      .trim()
       .matches(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/,
         'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character'
@@ -176,14 +173,15 @@ class AuthService {
   });
 
   public resetPasswordSchema = Yup.object().shape({
-    password: Yup.string()
-      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/)
-      .required('Password is required'),
-    confirmPassword: Yup.string().oneOf([Yup.ref('password')], 'Passwords must match'),
+    newPassword: Yup.string()
+      .trim()
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$/, '.')
+      .required(''),
+    confirmPassword: Yup.string().oneOf([Yup.ref('newPassword')], 'Passwords must match'),
   });
 
   public forgotPasswordSchema = Yup.object().shape({
-    email: Yup.string().email().nonNullable().required('Email is required'),
+    email: Yup.string().trim().email().nonNullable().required('Email is required'),
   });
 
   /* API FIELDS */

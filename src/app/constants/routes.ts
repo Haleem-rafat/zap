@@ -3,6 +3,7 @@ export enum ROUTES {
   // auth
   SIGNIN = '/auth/sign-in',
   FORGOTPASSWORD = '/auth/forget-password',
+  VERIFICATION = '/auth/Verification',
   RESETPASSWORD = '/auth/Reset-password',
 
   // dashboard

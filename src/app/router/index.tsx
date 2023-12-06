@@ -12,6 +12,7 @@ import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
 import Admins from '@/modules/Admins/Admins';
 import Roles from '@/modules/Roles/Roles';
 import Users from '@/modules/Users/Users';
+import Verification from '@/modules/Auth/Verification';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.FORGOTPASSWORD,
     element: <ForgotPassword />,
+  },
+  {
+    path: ROUTES.VERIFICATION,
+    element: <Verification />,
   },
   {
     path: ROUTES.RESETPASSWORD,

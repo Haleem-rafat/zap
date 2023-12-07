@@ -58,7 +58,7 @@ export default function PopOverMenuAdmins({
             <BiDotsVerticalRounded size={30} />
           </button>
         </Popover.Trigger>
-        <Popover.Content className="z-[99] flex w-fit flex-col gap-y-2 rounded-2xl bg-white p-2 shadow">
+        <Popover.Content className="z-[99] flex w-fit flex-col gap-y-2 rounded-2xl bg-white p-2 shadow ">
           <button
             type="button"
             onClick={() => {
@@ -80,7 +80,7 @@ export default function PopOverMenuAdmins({
       </Popover.Root>
 
       <MainModal open={showDeletModal} onClose={() => setShowDeleteModal(false)}>
-        <div className=" text-center">
+        <div className=" text-center ">
           <BiSolidError className="mx-auto text-red-500" size={80} />
           <div className="text-center">
             <h1 className="pb-2 pt-6 text-xl font-semibold">Delete admin?</h1>

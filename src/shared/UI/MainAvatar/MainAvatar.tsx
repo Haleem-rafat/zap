@@ -5,7 +5,7 @@ interface IProps {
   src: string;
   withImagePlaceholder?: boolean;
   name?: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
   className?: string;
 }
 
@@ -41,6 +41,7 @@ export default function MainAvatar({
         'h-12 w-12': size === 'xl',
         'h-14 w-14 ': size === '2xl',
         'h-16 w-16 ': size === '3xl',
+        'h-40 w-40 ': size === '4xl',
       })}>
       <AvatarImage src={src} className=" object-cover" />
       <AvatarFallback className="from-gray/10 via-gray/5 to-gray/10 bg-gradient-to-br text-sm font-semibold text-slate-700">

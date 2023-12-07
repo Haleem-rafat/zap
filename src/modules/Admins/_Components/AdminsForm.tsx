@@ -96,17 +96,6 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
 
     return defaultPermissions;
   }
-  function getAdminPermissions() {
-    const defaultPermissions = {};
-    permissions.forEach((permission) => {
-      defaultPermissions[permission.name] = {};
-      permission.actions.forEach((action) => {
-        // Set default value to false for all actions
-        defaultPermissions[permission.name][action] = false;
-      });
-    });
-    return adminData?.permissions;
-  }
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);
@@ -132,7 +121,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       form.setValue('lastName', adminData?.firstName),
       form.setValue('roleId', adminData?.role?._id),
       form.setValue('email', adminData?.email);
-    form.setValue('permissions', getAdminPermissions());
+    form.setValue('permissions', adminData?.permissions);
   }, [adminData]);
 
   const renderPermissionFields = (permission: PermissionCategory) => {
@@ -161,7 +150,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
     );
   };
   return (
-    <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-10 pt-5">
+    <div className="no-scrollbar h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-10 pt-5">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handelOnSubmit)}>
           <div className="flex flex-col gap-4">
@@ -174,12 +163,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
                   <FormItem>
                     <FormLabel>{formField.label}</FormLabel>
                     <FormControl>
-                      <Input
-                        type={formField.type}
-                        placeholder={formField.placeholder}
-                        {...field}
-                        defaultValue={adminData?.firstName}
-                      />
+                      <Input type={formField.type} placeholder={formField.placeholder} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

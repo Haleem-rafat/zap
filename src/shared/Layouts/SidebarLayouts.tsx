@@ -6,6 +6,7 @@ import { BsBoxSeam } from 'react-icons/bs';
 import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
 import { IoAnalyticsSharp } from 'react-icons/io5';
 import { TbCategory, TbClipboardList } from 'react-icons/tb';
+import { CgProfile } from 'react-icons/cg';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
@@ -19,6 +20,7 @@ const navItems = [
 const navItemsManagment = [
   { label: 'Roles', link: ROUTES.ROLES, icon: <FaUserCheck size={20} /> },
   { label: 'Admins', link: ROUTES.ADMINS, icon: <FaUserShield size={20} /> },
+  { label: 'Profile', link: ROUTES.PROFILE, icon: <CgProfile size={20} /> },
 ];
 
 export default function SidebarLayouts() {

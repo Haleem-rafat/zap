@@ -49,8 +49,8 @@ export default function UserLoginDropDowen({
             <DropdownMenuContent className="">
               <DropdownMenuItem key="Settings">
                 <div
-                  // onClick={() => navigate(ROUTES.SETTINGS)}
-                  className="flex items-center justify-start gap-4 text-base ">
+                  onClick={() => navigate(ROUTES.PROFILE)}
+                  className="flex  items-center justify-start gap-4 text-base">
                   <IoMdSettings size={20} />
                   <p>Profile</p>
                 </div>

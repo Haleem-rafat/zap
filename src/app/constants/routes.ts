@@ -16,4 +16,5 @@ export enum ROUTES {
 
   ROLES = '/roles',
   ADMINS = '/admins',
+  PROFILE = '/profile',
 }

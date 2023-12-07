@@ -16,6 +16,7 @@ import Verification from '@/modules/Auth/Verification';
 import Category from '@/modules/Category/Category';
 import Products from '@/modules/Products/Products';
 import ErrorComponent from '@/shared/Layouts/ErrorComponent';
+import Profile from '@/modules/Profile/Profile';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -79,6 +80,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.ADMINS,
         element: <Admins />,
+      },
+      {
+        path: ROUTES.PROFILE,
+        element: <Profile />,
       },
     ],
   },

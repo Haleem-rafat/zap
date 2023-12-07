@@ -1,0 +1,173 @@
+import categoryService from '@services/category.service';
+import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import useSWR, { KeyedMutator } from 'swr';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { ICategoryList } from '@servicesTypes/category.types';
+import { Button, MainAvatar, TostMessage } from '@UI/index';
+import { IProductList, IProductStoredData } from '@servicesTypes/product.type';
+import classNames from 'classnames';
+import productService from '@services/product.service';
+import { AxiosError } from 'axios';
+import { ICustomError, IResponsePayload } from '@app/api/api-types';
+import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+
+interface ICategoryProductProps {
+  prevStep: () => void;
+  productsData: IProductStoredData;
+  setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
+  setProductsData: Dispatch<SetStateAction<IProductStoredData>>;
+  productMutate: KeyedMutator<IResponsePayload<IProductList>>;
+}
+
+export default function CategoryProduct({
+  prevStep,
+  productsData,
+  productMutate,
+  setProductsData,
+  setOpenProductSheet,
+}: ICategoryProductProps) {
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+
+  const [isloading, setIsloading] = useState(false);
+  const [categoryId, setCategoryId] = useState<string>();
+  const [indexPage, setIndexPage] = useState<number>(1);
+
+  const fetchRolesList = () => {
+    return categoryService
+      .categoryList({ page: indexPage, limit: 20 })
+      .then(({ payload }) => payload);
+  };
+
+  const {
+    data: categoryDataList,
+    isLoading: categoryloading,
+    mutate: categoryMutate,
+  } = useSWR(['category-list', indexPage], fetchRolesList);
+
+  const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
+    categoryDataList,
+    categoryMutate,
+    setIndexPage,
+    categoryloading
+  );
+
+  const handelOnSelect = () => {
+    setIsloading(true);
+    setProductsData({ ...productsData, categoryId: categoryId });
+    const body = {
+      applicationSiteId: productsData?.applicationSite?.value,
+      brandId: productsData?.brand?.value,
+      categoryId: categoryId,
+      degreeOfPenetrationId: productsData?.degreeOfPenetration?.value,
+      ingredientsIds: productsData?.ingredients?.map((e) => e?.value),
+      title: {
+        en: productsData?.titleEn,
+        ar: productsData?.titleAr,
+      },
+      description: {
+        en: productsData?.descriptionEn,
+        ar: productsData?.descriptionAr,
+      },
+      images: productsData?.images?.map((e) => e),
+      video: productsData?.video,
+      price: productsData?.price,
+      quantityInStock: productsData?.quantityInStock,
+      weight: productsData?.weight,
+      weightUnit: productsData?.weightUnit,
+      currency: productsData?.currency,
+    };
+    productService
+      .addNewproduct(body)
+      .then(() => {
+        productMutate();
+        setProductsData(null);
+        setOpenProductSheet(false);
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => {
+        setIsloading(false);
+      });
+  };
+
+  useEffect(() => {
+    setCategoryId(productsData?.categoryId);
+  }, []);
+
+  return (
+    <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+      <InfiniteScroll
+        dataLength={dataList?.length || 0}
+        next={handleLoadMore}
+        hasMore={hasMore}
+        loader={<div></div>}
+        scrollableTarget="scrollableDiv">
+        {(dataList as ICategoryList[]).map((Category) => (
+          <div
+            className={classNames(
+              { 'border-primary-Variant': categoryId === Category?._id },
+              'my-4 rounded-2xl border-2 p-4'
+            )}
+            key={Category?._id}
+            onClick={() => {
+              setCategoryId(Category?._id);
+            }}>
+            <div className="flex cursor-pointer items-center gap-5">
+              <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="2xl" />
+              <div className="">
+                <div className="flex gap-5">
+                  <p className="text-sm text-Grey-500">English name:</p>
+                  <p className="text-sm text-Grey-900">{Category?.name?.en}</p>
+                </div>
+                <div className="flex gap-5">
+                  <p className="text-sm text-Grey-500">Arabic name:</p>
+                  <p className="text-sm text-Grey-900">{Category?.name?.ar}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {categoryloading && <div></div>}
+      </InfiniteScroll>
+      <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
+        <div>
+          <Button
+            variant="tertiary"
+            type="button"
+            className="h-[48px]"
+            onClick={() => {
+              setOpenProductSheet(false);
+              setProductsData(null);
+            }}>
+            Cancel
+          </Button>
+        </div>
+        <div className="flex gap-5 ">
+          <Button
+            variant="secondary"
+            className="h-[48px]"
+            onClick={() => {
+              prevStep();
+            }}>
+            Back to measure
+          </Button>
+          <Button
+            loading={isloading}
+            type="submit"
+            className="h-[48px]"
+            onClick={() => handelOnSelect()}>
+            submit
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

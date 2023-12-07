@@ -8,12 +8,12 @@ import { selectStyles } from './MinaSelect.styles';
 import { cn } from '@/shadecn/lib/utils';
 import { FormControl, FormItem, FormLabel, FormMessage } from '@/shadecn/components/ui/form';
 
-interface IOption {
+export interface IOption {
   label: string | JSX.Element;
   value: string;
 }
 interface IMinaSelectProps {
-  label: string;
+  label?: string;
   placeholder: string;
   field?: ControllerRenderProps<FieldValues, string>;
   options?: string[] | IOption[];
@@ -43,7 +43,7 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
   disabled,
   ...inputProps
 }) => {
-  const [value, setValue] = useState<string | string[]>(field?.value?.value ?? null);
+  const [value, setValue] = useState<IOption | IOption[]>(field?.value ?? null);
 
   const isMaxSelected = (): boolean =>
     Array.isArray(field?.value) &&
@@ -83,13 +83,13 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
             menu: () => isMaxSelected() && '[&_*]:opacity-70 pointer-events-none',
           }}
           onChange={(value: IOption): void => {
-            setValue(value?.value);
+            setValue(value);
           }}
           closeMenuOnSelect={!isMulti}
           {...inputProps}
         />
       </FormControl>
-      <FormMessage />
+      {/* <FormMessage /> */}
     </FormItem>
   );
 };

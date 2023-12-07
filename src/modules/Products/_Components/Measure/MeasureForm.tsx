@@ -1,0 +1,197 @@
+import { Button, MinaSelect } from '@UI/index';
+import productService from '@services/product.service';
+import { IProductStoredData } from '@servicesTypes/product.type';
+import { Dispatch, SetStateAction } from 'react';
+import { useTranslation } from 'react-i18next';
+import useSWR from 'swr';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/shadecn/components/ui/form';
+import { Input } from '@/shadecn/components/ui/input';
+
+interface IMeasureFormProps {
+  nextStep: () => void;
+  prevStep: () => void;
+  productsData: IProductStoredData;
+  setProductsData: Dispatch<SetStateAction<IProductStoredData>>;
+  setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
+}
+
+export default function MeasureForm({
+  nextStep,
+  prevStep,
+  productsData,
+  setProductsData,
+  setOpenProductSheet,
+}: IMeasureFormProps) {
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+
+  const { data: brandDataList, isLoading: brandIsloading } = useSWR(['brand-list'], () =>
+    productService.brandList().then((data) => data?.payload.data)
+  );
+  const { data: degreeOfPentrationDataList, isLoading: degreeOfPentrationIsloading } = useSWR(
+    ['degree-of-pentration-list'],
+    () => productService.degreeOfPentrationList().then((data) => data?.payload.data)
+  );
+  const { data: ingredientDataList, isLoading: ingredientIsloading } = useSWR(
+    ['ingredient-list'],
+    () => productService.ingredientList().then((data) => data?.payload.data)
+  );
+  const { data: applicationSiteDataList, isLoading: applicationSiteListIsloading } = useSWR(
+    ['application-site-list'],
+    () => productService.applicationSiteList().then((data) => data?.payload.data)
+  );
+
+  const brandOptions =
+    brandDataList &&
+    brandDataList?.map((brand) => ({
+      label: brand?.name?.[lang],
+      value: brand?._id,
+    }));
+
+  const degreeOptions =
+    degreeOfPentrationDataList &&
+    degreeOfPentrationDataList?.map((degree) => ({
+      label: degree?.name?.[lang],
+      value: degree?._id,
+    }));
+
+  const ingredientOptions =
+    ingredientDataList &&
+    ingredientDataList?.map((ingredient) => ({
+      label: ingredient?.name?.[lang],
+      value: ingredient?._id,
+    }));
+
+  const applicationSiteOptions =
+    applicationSiteDataList &&
+    applicationSiteDataList?.map((app) => ({
+      label: app?.name?.[lang],
+      value: app?._id,
+    }));
+
+  const fromField = [
+    ...productService.measureFormFields,
+    {
+      key: 'brand',
+      label: 'Select brand',
+      type: 'select',
+      options: brandOptions,
+      isLoading: brandIsloading,
+    },
+    {
+      key: 'degreeOfPenetration',
+      label: 'Select degree of pentration',
+      type: 'select',
+      options: degreeOptions,
+      isLoading: degreeOfPentrationIsloading,
+    },
+    {
+      key: 'ingredients',
+      label: 'Select ingredients',
+      type: 'select',
+      isMulti: true,
+      options: ingredientOptions,
+      isLoading: ingredientIsloading,
+    },
+    {
+      key: 'applicationSite',
+      label: 'Select application site',
+      type: 'select',
+      options: applicationSiteOptions,
+      isLoading: applicationSiteListIsloading,
+    },
+  ];
+
+  const handelOnSubmit = (values) => {
+    setProductsData({ ...values, ...productsData });
+    nextStep();
+  };
+
+  const form = useForm({
+    resolver: yupResolver(productService.addMeasureProductSchemas),
+    defaultValues: {
+      quantityInStock: productsData?.quantityInStock || undefined,
+      weight: productsData?.weight || undefined,
+      weightUnit: productsData?.weightUnit || undefined,
+      brand: productsData?.brand || undefined,
+      applicationSite: productsData?.applicationSite || undefined,
+      degreeOfPenetration: productsData?.degreeOfPenetration || undefined,
+      ingredients:
+        productsData?.ingredients?.map((e) => ({ label: e?.label, value: e?.value })) || undefined,
+    },
+  });
+
+  return (
+    <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-28 pt-5">
+      <Form {...form}>
+        <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
+          {fromField.map(
+            ({ key, label, type, placeholder, min, options, isLoading, isMulti }: any) => (
+              <FormField
+                key={key}
+                control={form.control}
+                name={key as any}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{label}</FormLabel>
+                    <FormControl>
+                      {type === 'select' ? (
+                        <MinaSelect
+                          field={field}
+                          placeholder={placeholder}
+                          options={options}
+                          isLoading={isLoading}
+                          isMulti={isMulti}
+                        />
+                      ) : (
+                        <Input type={type} min={min} placeholder={placeholder} {...field} />
+                      )}
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )
+          )}
+
+          <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
+            <div>
+              <Button
+                variant="tertiary"
+                type="button"
+                className="h-[48px]"
+                onClick={() => {
+                  setOpenProductSheet(false);
+                  setProductsData(null);
+                }}>
+                Cancel
+              </Button>
+            </div>
+            <div className="flex gap-5 ">
+              <Button
+                variant="secondary"
+                className="h-[48px]"
+                onClick={() => {
+                  prevStep();
+                }}>
+                Back to Info
+              </Button>
+              <Button type="submit" className="h-[48px] ">
+                Next
+              </Button>
+            </div>
+          </div>
+        </form>
+      </Form>
+    </div>
+  );
+}

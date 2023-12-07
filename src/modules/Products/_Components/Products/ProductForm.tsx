@@ -1,22 +1,12 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'react-toastify';
-
-import { Button, MainImageUpload, TostMessage } from '@UI/index';
-
-import { ICustomError, IResponsePayload } from '@app/api/api-types';
-
-import { AxiosError } from 'axios';
-import useSWR, { KeyedMutator } from 'swr';
-import rolesService from '@services/roles.service';
-import { IRoleList } from '@servicesTypes/role.types';
+import { useForm } from 'react-hook-form';
 
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useSearchParams } from 'react-router-dom';
-import categoryService from '@services/category.service';
-import { ICategoryList } from '@servicesTypes/category.types';
-import { Input } from '@/shadecn/components/ui/input';
+import productService from '@services/product.service';
+import { IProductStoredData } from '@servicesTypes/product.type';
+
+import { Button, MainImagesListUpload, MainVideoUpload } from '@UI/index';
 import {
   Form,
   FormControl,
@@ -25,40 +15,103 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
-import { Skeleton } from '@/shadecn/components/ui/skeleton';
+import { Input } from '@/shadecn/components/ui/input';
+import { Textarea } from '@/shadecn/components/ui/textarea';
 
 interface IProductFormProps {
+  nextStep: () => void;
+  productsData: IProductStoredData;
+  setProductsData: Dispatch<SetStateAction<IProductStoredData>>;
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
-  productMutate: KeyedMutator<IResponsePayload<any>>;
 }
 
 export default function ProductForm({
+  nextStep,
+  productsData,
+  setProductsData,
   setOpenProductSheet,
-  productMutate,
 }: IProductFormProps): JSX.Element {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const productId = searchParams.get('productId');
-  const [isloading, setIsLoading] = useState(false);
-
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
-  const form = useForm({});
+  const form = useForm({
+    resolver: yupResolver(productService.addInfoProductSchemas),
+    defaultValues: {
+      titleEn: productsData?.titleEn || '',
+      titleAr: productsData?.titleAr || '',
+      descriptionEn: productsData?.descriptionEn || '',
+      descriptionAr: productsData?.descriptionAr || '',
+      currency: productsData?.currency || '',
+      price: productsData?.price || undefined,
+    },
+  });
 
   const handelOnSubmit = (values) => {
-    setIsLoading(true);
+    setProductsData({ ...values, ...productsData });
+    nextStep();
   };
 
   return (
-    <div className="relative h-[calc(100vh-100px)] pt-5">
+    <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-28 pt-5">
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
-          <div className="absolute bottom-10 flex w-full gap-5  ">
-            <Button variant="secondary" type="button" className="h-[48px]" loading={isloading}>
+          {productService.productInfoformFields.map(({ key, label, type, placeholder, min }) => (
+            <FormField
+              key={key}
+              control={form.control}
+              name={key as any}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{label}</FormLabel>
+                  <FormControl>
+                    {type === 'textarea' ? (
+                      <Textarea placeholder={placeholder} {...field} />
+                    ) : (
+                      <Input type={type} min={min} placeholder={placeholder} {...field} />
+                    )}
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          ))}
+          <FormField
+            control={form.control}
+            name="images"
+            render={({ field }) => (
+              <MainImagesListUpload
+                api={productService.uploadImage}
+                field={field as any}
+                title="images"
+                textButton="+ Add more"
+              />
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="video"
+            render={({ field }) => (
+              <MainVideoUpload
+                api={productService.uploadImage}
+                field={field as any}
+                title="video"
+              />
+            )}
+          />
+
+          <div className="absolute bottom-0 left-0 flex w-full gap-10 border-t bg-white px-6 py-4">
+            <Button
+              variant="secondary"
+              type="button"
+              className="h-[48px]"
+              onClick={() => {
+                setOpenProductSheet(false);
+                setProductsData(null);
+              }}>
               Cancel
             </Button>
-            <Button type="submit" className="h-[48px]" loading={isloading}>
+            <Button type="submit" className="h-[48px]">
               Next
             </Button>
           </div>

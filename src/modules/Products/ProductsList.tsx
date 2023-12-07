@@ -7,7 +7,6 @@ import productService from '@services/product.service';
 import { IProductList } from '@servicesTypes/product.type';
 import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
 import PopOverMenuProducts from './_Components/Products/PopOverMenuProducts';
-import ProductForm from './_Components/Products/ProductForm';
 import ProductsSheerContent from './_Components/Products/ProductsSheerContent';
 import {
   Table,
@@ -46,10 +45,6 @@ export default function Products() {
     productloading
   );
 
-  console.log('====================================');
-  console.log(dataList);
-  console.log('====================================');
-
   return (
     <div>
       <div className="my-10 flex items-center justify-between">
@@ -71,6 +66,8 @@ export default function Products() {
                 <TableHead>Picture</TableHead>
                 <TableHead>Title</TableHead>
                 <TableHead>Category</TableHead>
+                <TableHead>Brand</TableHead>
+                <TableHead>Price</TableHead>
                 <TableHead>Stoke</TableHead>
                 <TableHead>Actions</TableHead>
               </TableRow>
@@ -87,6 +84,8 @@ export default function Products() {
                   </TableCell>
                   <TableCell>{product?.title?.en}</TableCell>
                   <TableCell>{product?.category.name.en}</TableCell>
+                  <TableCell>{product?.brand.name?.en}</TableCell>
+                  <TableCell>{product?.price + product?.currency}</TableCell>
                   <TableCell>{product?.quantityInStock}</TableCell>
                   <TableCell>
                     <PopOverMenuProducts

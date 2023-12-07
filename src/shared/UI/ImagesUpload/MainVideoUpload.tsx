@@ -1,0 +1,170 @@
+import { Button } from '@UI/index';
+import classNames from 'classnames';
+import { useEffect, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { ControllerRenderProps, FieldValues } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { BiCloudUpload } from 'react-icons/bi';
+import { BsFillTrash3Fill } from 'react-icons/bs';
+import TostMessage from '@UI/Toast/TostMessage';
+import { toast } from 'react-toastify';
+import { cn } from '@/shadecn/lib/utils';
+import { Progress } from '@/shadecn/components/ui/progress';
+import { FormItem, FormLabel, FormMessage } from '@/shadecn/components/ui/form';
+
+interface IMainVideoUploadProps {
+  title: string;
+  hint?: string;
+  textButton?: string;
+  field?: ControllerRenderProps<FieldValues, string>;
+  allowedFileTypes?: string;
+  api: any;
+  disabled?: boolean;
+}
+
+export default function MainVideoUpload({
+  title,
+  field,
+  hint,
+  textButton,
+  api,
+  allowedFileTypes,
+  disabled = false,
+}: IMainVideoUploadProps): React.ReactNode {
+  const [cloudURL, setCloudURL] = useState<string | null>(null);
+  const [fileRejection, setFileRejection] = useState<string | null>(null);
+  const [isLoading, setLoading] = useState<boolean>(false);
+  const [progress, setProgress] = useState<number>(0);
+  const [filePreview, setFilePreview] = useState<string | null>(null);
+
+  const { getRootProps, getInputProps, open } = useDropzone({
+    accept: { 'video/*': ['.mp4', '.avi', '.mov'] }, // Adjust file types for videos
+    multiple: false, // Allow only a single file
+    noClick: true,
+
+    onDrop(acceptedFiles, fileRejections) {
+      if (fileRejections.length > 0) {
+        setFileRejection('File rejected. Please check the file type.');
+      }
+
+      handleFileDrop(acceptedFiles[0]); // Use only the first accepted file
+    },
+  });
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+
+  const handleFileDrop = async (acceptedFile) => {
+    setLoading(true);
+    setFileRejection('');
+
+    try {
+      const cloudURL = await api(acceptedFile);
+      setCloudURL(cloudURL);
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const name = acceptedFile.name;
+        const preview = e.target.result as string;
+        setFilePreview(preview);
+      };
+      reader.readAsDataURL(acceptedFile);
+    } catch (error) {
+      const errorList = [error.response?.data?.localizedMessage[lang]] || ["Something went wrong'"];
+      toast.error(<TostMessage toastTitle="Attention!" errorList={errorList} />);
+      setFileRejection(errorList[0]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteFilePreview = () => {
+    setFilePreview(null);
+    setCloudURL(null);
+  };
+
+  useEffect(() => {
+    if (field?.value) {
+      setFilePreview(field?.value);
+      setCloudURL(field?.value);
+    }
+  }, []);
+
+  useEffect(() => {
+    field.onChange(cloudURL);
+  }, [cloudURL]);
+
+  useEffect(() => {
+    if (isLoading) {
+      const timer = setTimeout(() => setProgress(100), 900);
+      return () => clearTimeout(timer);
+    } else {
+      setProgress(0);
+    }
+  }, [isLoading]);
+
+  console.log('====================================');
+  console.log(filePreview);
+  console.log('====================================');
+
+  return (
+    <FormItem className={cn({ 'pointer-events-none opacity-50': disabled })}>
+      <FormLabel>{title}</FormLabel>
+      <div>
+        {isLoading ? (
+          <div className="flex h-[160px] w-full animate-pulse cursor-wait items-center justify-center rounded-lg border border-placeholder  ">
+            <div className="mx-auto w-[90%] text-center">
+              <p className="text-sm font-semibold text-primary-Variant">Uploading...</p>
+              <Progress value={progress} className="my-1 w-full" />
+              <p className="text-sm  text-primary-Variant">This might takes a few seconds.</p>
+            </div>
+          </div>
+        ) : filePreview ? (
+          <div>
+            <div className="my-1 flex  items-center justify-between gap-y-1 rounded-lg bg-gray-100 px-4 py-1">
+              <p>{'video file'}</p>
+              <button type="button" onClick={deleteFilePreview}>
+                <BsFillTrash3Fill size={20} className="text-red-500" />
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div
+            onClick={open}
+            className={classNames(
+              { 'border-red-500': fileRejection },
+              'border-gray-disable group flex h-[160px] w-full cursor-pointer flex-row items-center justify-center gap-5 rounded-lg border p-4 transition-all duration-100 ease-in-out hover:border-primary hover:text-primary'
+            )}>
+            <div {...getRootProps({})}>
+              <div>
+                <input {...getInputProps()} />
+                <div
+                  className={classNames(
+                    { 'text-red-500': fileRejection },
+                    'text-black-darker text-sm first-letter:capitalize group-hover:text-primary'
+                  )}>
+                  <BiCloudUpload size={40} className="mx-auto" />
+                  Drag a video file here or click to browse
+                </div>
+                <span className="text-[10px] text-gray-500 first-letter:capitalize">{hint}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* {filePreview && (
+          <Button
+            className="w-fit p-0 pt-2 text-sm font-semibold"
+            onClick={open}
+            loading={false}
+            isHeight={false}
+            type="button"
+            variant="tertiary">
+            {textButton}
+          </Button>
+        )} */}
+      </div>
+      <p className="text-[0.8rem] font-medium text-red-500">{fileRejection}</p>
+      <FormMessage />
+    </FormItem>
+  );
+}

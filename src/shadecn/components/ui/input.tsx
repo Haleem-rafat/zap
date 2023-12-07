@@ -17,7 +17,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="relative">
         <input
-          type={type === 'password' ? (showPassword ? 'text' : 'password') : 'text'} // Toggle between text and password
+          type={type === 'password' ? (showPassword ? 'text' : 'password') : type} // Toggle between text and password
           className={cn(
             'group flex h-[48px] w-full rounded-3xl border border-placeholder bg-white px-6 py-3 text-sm ring-0 transition-colors placeholder:text-placeholder',
             'focus-visible:ring-altMain focus-within:ring-0 focus:border-placeholder focus-visible:outline-none focus-visible:ring-0',

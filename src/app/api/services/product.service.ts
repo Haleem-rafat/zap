@@ -2,22 +2,18 @@ import { EAPI } from '@constants/endpoints';
 import { IRoleList } from '@servicesTypes/role.types';
 import * as Yup from 'yup';
 import axios from 'axios';
+import { IProductList } from '@servicesTypes/product.type';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class ProductService {
-  public async editCategory(categoryId, body) {
-    const { data } = await api.patch(`${EAPI.CATEGORY}/${categoryId}`, body);
-    return data;
-  }
-
   public async uploadImage(file: File): Promise<any> {
     const { name: filename, type: fileType } = file;
 
     const fileExt = file.name.split('.').pop();
 
     // getting the required link from our server (with our auth)
-    const { data } = await api.get(EAPI.CATEGORY_PRE_SIGNED_URL, {
+    const { data } = await api.get(EAPI.PRODUCT_PRE_SIGNED_URL, {
       params: { filename: 'image.' + fileExt },
     });
 
@@ -32,10 +28,86 @@ class ProductService {
     return cloudURL;
   }
 
-  public async productList(params): Promise<ICustomResponse<any>> {
+  public async productList(params): Promise<ICustomResponse<IProductList>> {
     const { data } = await api.get(EAPI.PRODUCT, { params });
     return data;
   }
+
+  public async addNewproduct(body) {
+    const { data } = await api.post(EAPI.PRODUCT, body);
+    return data;
+  }
+
+  // Brand
+  public async brandList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.BRAND);
+    return data;
+  }
+  public async applicationSiteList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.APPLICATION_SITE);
+    return data;
+  }
+  public async ingredientList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.INGREDIENT);
+    return data;
+  }
+  public async degreeOfPentrationList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.DEGREE_OF_PENTRATION);
+    return data;
+  }
+
+  /* API SCHEMAS */
+  public addInfoProductSchemas = Yup.object().shape({
+    titleEn: Yup.string().trim().required('English title can not be empty'),
+    titleAr: Yup.string().trim().required('Arabic title can not be empty'),
+    descriptionEn: Yup.string().trim().required('English description can not be empty'),
+    descriptionAr: Yup.string().trim().required('Arabic description can not be empty'),
+    price: Yup.number().required('Price can not be empty'),
+    currency: Yup.string().trim().required('Currency can not be empty'),
+    images: Yup.array().required('Images can not be empty'),
+    video: Yup.string().required('Video can not be empty'),
+  });
+  public addMeasureProductSchemas = Yup.object().shape({
+    quantityInStock: Yup.number().required('Quantity in stock can not be empty'),
+    weight: Yup.number().required('weight can not be empty'),
+    weightUnit: Yup.string().trim().required('Weight unit can not be empty'),
+    brand: Yup.object().required('Brand can not be empty'),
+    applicationSite: Yup.object().required('Application Site can not be empty'),
+    degreeOfPenetration: Yup.object().required('Category Site can not be empty'),
+    ingredients: Yup.array().required('Ingredients Site can not be empty'),
+  });
+
+  //form_fields_product_info
+  public productInfoformFields = [
+    { key: 'titleEn', label: 'English title', type: 'text', placeholder: 'Enter English title' },
+    { key: 'titleAr', label: 'Arabic title', type: 'text', placeholder: 'Enter Arabic title' },
+    {
+      key: 'descriptionEn',
+      label: 'English description',
+      type: 'textarea',
+      placeholder: 'Enter English description',
+    },
+    {
+      key: 'descriptionAr',
+      label: 'Arabic description',
+      type: 'textarea',
+      placeholder: 'Enter Arabic description',
+    },
+    { key: 'price', label: 'Price', type: 'number', placeholder: 'Enter Price', min: 1 },
+    { key: 'currency', label: 'Currency', type: 'text', placeholder: 'Enter currency' },
+  ];
+
+  public measureFormFields = [
+    {
+      key: 'quantityInStock',
+      label: 'Quantity in stock',
+      type: 'number',
+      placeholder: 'Enter quantity in stock',
+      min: 1,
+    },
+    { key: 'weight', label: 'Weight', type: 'number', placeholder: 'Enter weight', min: 1 },
+    { key: 'weightUnit', label: 'Weight unit', type: 'text', placeholder: 'Enter Weight unit' },
+  ];
 }
 
 export default Object.freeze(new ProductService());

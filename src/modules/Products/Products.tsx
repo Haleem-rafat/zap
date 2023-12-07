@@ -5,9 +5,10 @@ import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import productService from '@services/product.service';
 import { IProductList } from '@servicesTypes/product.type';
-import ProductsListSkeleton from './_Components/ProductsListSkeleton';
-import PopOverMenuProducts from './_Components/PopOverMenuProducts';
-import ProductForm from './_Components/ProductForm';
+import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
+import PopOverMenuProducts from './_Components/Products/PopOverMenuProducts';
+import ProductForm from './_Components/Products/ProductForm';
+import ProductsSheerContent from './_Components/Products/ProductsSheerContent';
 import {
   Table,
   TableBody,
@@ -105,7 +106,10 @@ export default function Products() {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>{productId ? 'Edit product' : 'Add new product'}</SheetTitle>
-            <ProductForm setOpenProductSheet={setOpenProductSheet} productMutate={productMutate} />
+            <ProductsSheerContent
+              setOpenProductSheet={setOpenProductSheet}
+              productMutate={productMutate}
+            />
           </SheetHeader>
         </SheetContent>
       </Sheet>

@@ -54,9 +54,12 @@ export default function ProductForm({
     <div className="relative h-[calc(100vh-100px)] pt-5">
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
-          <div className="absolute bottom-0 w-full  ">
+          <div className="absolute bottom-10 flex w-full gap-5  ">
+            <Button variant="secondary" type="button" className="h-[48px]" loading={isloading}>
+              Cancel
+            </Button>
             <Button type="submit" className="h-[48px]" loading={isloading}>
-              {'+ Add'}
+              Next
             </Button>
           </div>
         </form>

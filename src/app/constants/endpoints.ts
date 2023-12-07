@@ -11,4 +11,13 @@ export enum EAPI {
 
   // roles
   ROLES = '/admins/admin/roles',
+
+  // category
+  CATEGORY = '/products/admin/category',
+  ARCHIVE_CATEGORY = '/products/admin/category/archive',
+  UN_ARCHIVE_CATEGORY = '/products/admin/category/unarchive',
+  CATEGORY_PRE_SIGNED_URL = '/products/admin/category/pre-signed-url',
+
+  // product
+  PRODUCT = '/products/admin/product',
 }

@@ -19,8 +19,6 @@ class AdminService {
     return data;
   }
 
-
-
   // addAdminSchema
   public addAdminSchema = Yup.object().shape({
     roleId: Yup.string().required('Role  can not be empty'),

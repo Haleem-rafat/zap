@@ -25,7 +25,7 @@ class RolesService {
     return data;
   }
   public async deleteRoles(roleId: string) {
-    const { data } = await api.delete(`${EAPI.DELETE_ROLE}/${roleId}`);
+    const { data } = await api.delete(`${EAPI.ROLES}/${roleId}`);
     return data;
   }
 

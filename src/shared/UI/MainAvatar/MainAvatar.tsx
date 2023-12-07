@@ -33,7 +33,7 @@ export default function MainAvatar({
   };
   return (
     <Avatar
-      className={cn('', {
+      className={cn('border-2 border-primary-Variant', {
         'h-5 w-5': size === 'xs',
         'h-6 w-6': size === 'sm',
         'h-8 w-8': size === 'md',

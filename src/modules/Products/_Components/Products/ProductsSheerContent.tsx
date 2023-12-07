@@ -2,26 +2,24 @@ import { Dispatch, SetStateAction, useState } from 'react';
 import { Stepper } from '@UI/index';
 import { KeyedMutator } from 'swr';
 import { IResponsePayload } from '@app/api/api-types';
+import { IProductList, IProductStoredData } from '@servicesTypes/product.type';
+import MeasureForm from '../Measure/MeasureForm';
+import CategoryProduct from '../Category/Category';
 import ProductForm from './ProductForm';
 
 interface IProductsSheerContentProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
-  productMutate: KeyedMutator<IResponsePayload<any>>;
+  productMutate: KeyedMutator<IResponsePayload<IProductList>>;
 }
 
 export default function ProductsSheerContent({
   setOpenProductSheet,
   productMutate,
 }: IProductsSheerContentProps): JSX.Element {
+  const [productsData, setProductsData] = useState<IProductStoredData>();
   const [step, setStep] = useState<number>(0);
 
-  const stepperDate = [
-    { name: 'Info' },
-    { name: 'Brand' },
-    { name: 'Degree' },
-    { name: 'App' },
-    { name: 'Ingredient' },
-  ];
+  const stepperDate = [{ name: 'Info' }, { name: 'Measure' }, { name: 'Category' }];
 
   const prevStep = (): void => {
     setStep((prevIndex) => (prevIndex < 1 ? step : step - 1));
@@ -33,15 +31,33 @@ export default function ProductsSheerContent({
   const componentsSteps = [
     <ProductForm
       key="ProductFormrInfo"
+      nextStep={nextStep}
+      productsData={productsData}
+      setProductsData={setProductsData}
       setOpenProductSheet={setOpenProductSheet}
+    />,
+    <MeasureForm
+      key="MeasureForm"
+      nextStep={nextStep}
+      prevStep={prevStep}
+      productsData={productsData}
+      setProductsData={setProductsData}
+      setOpenProductSheet={setOpenProductSheet}
+    />,
+    <CategoryProduct
+      key="CategoryProduct"
+      prevStep={prevStep}
       productMutate={productMutate}
+      productsData={productsData}
+      setProductsData={setProductsData}
+      setOpenProductSheet={setOpenProductSheet}
     />,
   ];
 
   return (
-    <div>
+    <div className=" h-[calc(100vh] mt-6 overflow-hidden ">
       <Stepper active={step} stepperDate={stepperDate} />
-      <div>{componentsSteps[step] ?? componentsSteps[1]}</div>
+      <div className=" h-[calc(100vh-100px)] ">{componentsSteps[step] ?? componentsSteps[0]}</div>
     </div>
   );
 }

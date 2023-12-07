@@ -23,6 +23,9 @@ class AdminService {
     return data;
   }
   public async toggleAdminStatus(status, id) {
+    console.log('====================================');
+    console.log(status, id);
+    console.log('====================================');
     const { data } = await api.patch(
       `${status === 'ACTIVE' ? `${EAPI.UNSUSPEND_ADMIN}` : EAPI.SUSPEND_ADMIN}/${id} `
     );

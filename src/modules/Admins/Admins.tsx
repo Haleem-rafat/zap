@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
+import classNames from 'classnames';
 import AdminsForm from './_Components/AdminsForm';
 import PopOverMenuAdmins from './_Components/PopOverMenuAdmins';
 import AdminListSkeleton from './_Components/AdminListSkeleton';
@@ -23,6 +24,7 @@ import {
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -60,6 +62,7 @@ export default function Admins() {
     adminService
       .toggleAdminStatus(status, id)
       .then(() => {
+        toast.success('This action has been activated');
         adminMutate();
       })
       .catch((error: AxiosError<ICustomError>) => {
@@ -72,6 +75,17 @@ export default function Admins() {
         setLoading(false);
       });
   };
+
+  const stateValue = [
+    {
+      value: 'ACTIVE',
+      label: 'Active',
+    },
+    {
+      value: 'SUSPENDED',
+      label: 'Suspended',
+    },
+  ];
 
   return (
     <div>
@@ -104,22 +118,31 @@ export default function Admins() {
                   <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
                   <TableCell>{admin?.email}</TableCell>
                   <TableCell>{admin?.role?.name}</TableCell>
-                  <TableCell>
-                    <Select onValueChange={(e) => handleAdminStatus(e, admin._id)}>
+                  <TableCell className="px-8 text-start">
+                    <Select
+                      defaultValue={admin?.status}
+                      onValueChange={(e) => handleAdminStatus(e, admin?._id)}>
                       <SelectTrigger
-                        className={`w-[140px] font-medium ${
-                          admin.status === 'ACTIVE' ? 'text-green-600' : 'text-red-400'
-                        } `}>
-                        <SelectValue placeholder={`${admin?.status}`} />
+                        className={classNames('w-[120px]', {
+                          '!text-success': admin?.status === stateValue[0].value,
+                          '!text-error': admin?.status === stateValue[1].value,
+                        })}>
+                        <SelectValue placeholder="Select state" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem
-                          value={admin.status === 'ACTIVE' ? 'SUSPEND' : 'ACTIVE'}
-                          className={`cursor-pointer font-medium ${
-                            admin.status === 'ACTIVE' ? 'text-red-800' : 'text-green-600'
-                          } `}>
-                          {admin.status === 'ACTIVE' ? 'SUSPEND' : 'ACTIVE'}
-                        </SelectItem>
+                        <SelectGroup>
+                          {stateValue?.map((e) => (
+                            <SelectItem
+                              className={classNames({
+                                'text-success': e?.value === stateValue[0].value,
+                                'text-error': e?.value === stateValue[1].value,
+                              })}
+                              key={e?.value}
+                              value={e?.value}>
+                              {e?.label}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
                       </SelectContent>
                     </Select>
                   </TableCell>

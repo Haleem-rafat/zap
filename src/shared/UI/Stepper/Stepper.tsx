@@ -16,7 +16,7 @@ enum StepState {
 
 const Stepper: React.FC<IStepperProps> = ({ stepperDate, active }) => {
   return (
-    <div className="flex overflow-x-scroll  rounded-lg  bg-stone-200 p-2 py-4">
+    <div className="flex rounded-lg  p-1 py-4">
       {stepperDate.map((e, index) => {
         const stepState =
           index < active

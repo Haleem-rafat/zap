@@ -44,7 +44,7 @@ export const selectStyles: any = {
 
   multiValueLabel: (defaultStyles): void => ({
     ...defaultStyles,
-    color: '#F25E3D',
+    color: '#ffff',
   }),
   multiValueRemove: (defaultStyles): void => ({
     ...defaultStyles,
@@ -53,7 +53,7 @@ export const selectStyles: any = {
     backgroundPosition: 'center',
     borderRadius: '9999px',
     ':hover': {
-      backgroundColor: '#FCDFD8',
+      backgroundColor: '#5E5DEC',
       color: 'FCDFD8',
     },
   }),
@@ -67,9 +67,9 @@ export const selectStyles: any = {
   }),
   multiValue: (defaultStyles): void => ({
     ...defaultStyles,
-    backgroundColor: '#FCDFD8',
+    backgroundColor: '#5E5DEC',
     borderRadius: '9999px',
-    color: '#F25E3D',
+    color: '#ffff',
     padding: '0 0.5rem',
   }),
 

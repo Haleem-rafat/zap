@@ -13,8 +13,8 @@ export enum EAPI {
   ROLES = '/admins/admin/roles',
   DELETE_ROLE = '/admins/admin/roles',
   DELETE_ADMIN = 'admins/admin/admin',
-  SUSPEND_ADMIN = 'admins/admin/admin/suspend',
-  UNSUSPEND_ADMIN = 'admins/admin/admin/unsuspend',
+  SUSPEND_ADMIN = '/admins/admin/admin/suspend',
+  UNSUSPEND_ADMIN = '/admins/admin/admin/unsuspend',
 
   // category
   CATEGORY = '/products/admin/category',
@@ -24,4 +24,11 @@ export enum EAPI {
 
   // product
   PRODUCT = '/products/admin/product',
+  PRODUCT_PRE_SIGNED_URL = '/products/admin/product/pre-signed-url',
+
+  // brand
+  BRAND = '/products/admin/brand',
+  APPLICATION_SITE = '/products/admin/application-Site',
+  DEGREE_OF_PENTRATION = '/products/admin/degree-of-penetration',
+  INGREDIENT = '/products/admin/ingredient',
 }

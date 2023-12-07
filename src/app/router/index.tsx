@@ -14,7 +14,7 @@ import Roles from '@/modules/Roles/Roles';
 import Users from '@/modules/Users/Users';
 import Verification from '@/modules/Auth/Verification';
 import Category from '@/modules/Category/Category';
-import Products from '@/modules/Products/Products';
+import Products from '@/modules/Products/ProductsList';
 import ErrorComponent from '@/shared/Layouts/ErrorComponent';
 
 type TLoginLoader = Promise<{

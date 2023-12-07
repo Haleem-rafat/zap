@@ -1,25 +1,35 @@
 import { ReactComponent as MainZapicon } from '@assets/icons/main_zap_icon.svg';
-import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
-import { TbLogout2 } from 'react-icons/tb';
 import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
+import { BiSolidOffer } from 'react-icons/bi';
+import { BsBoxSeam } from 'react-icons/bs';
+import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
+import { IoAnalyticsSharp } from 'react-icons/io5';
+import { TbCategory, TbClipboardList } from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
+  { label: 'Dashboard', link: ROUTES.DASHBOARD, icon: <IoAnalyticsSharp size={20} /> },
+  { label: 'Users', link: ROUTES.USERS, icon: <FaUsers size={20} /> },
+  { label: 'Orders', link: ROUTES.ORDERS, icon: <TbClipboardList size={20} /> },
+  { label: 'Category', link: ROUTES.CATEGORY, icon: <TbCategory size={20} /> },
+  { label: 'Products', link: ROUTES.PRODUCT, icon: <BsBoxSeam size={20} /> },
+  { label: 'Offers', link: ROUTES.OFFERS, icon: <BiSolidOffer size={20} /> },
+];
+const navItemsManagment = [
   { label: 'Roles', link: ROUTES.ROLES, icon: <FaUserCheck size={20} /> },
   { label: 'Admins', link: ROUTES.ADMINS, icon: <FaUserShield size={20} /> },
-  { label: 'Users', link: ROUTES.USERS, icon: <FaUsers size={20} /> },
 ];
 
 export default function SidebarLayouts() {
   return (
     <aside
       className={classNames(
-        'flex shrink-0 grow-0 flex-col items-center',
+        'flex shrink-0 grow-0 flex-col ',
         'shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
-        'fixed h-screen w-[270px] overflow-hidden px-6 py-3 max-sm:w-[85px]'
+        'fixed  h-screen w-[270px] overflow-hidden px-6 py-3 max-sm:w-[85px]'
       )}>
-      <MainZapicon className="my-10 h-[80px] w-[60px]" />
+      <MainZapicon className="my-10 h-[80px] w-[60px] self-center" />
       <div className="flex flex-col gap-2 ">
         {navItems?.map((item) => (
           <NavLink
@@ -35,13 +45,24 @@ export default function SidebarLayouts() {
           </NavLink>
         ))}
       </div>
-      {/* <AnalyticsS /> */}
-      <footer className="mb-8 mt-auto text-primary">
-        <button type="button" className="flex gap-4">
-          <TbLogout2 size={20} />
-          Sign out
-        </button>
-      </footer>
+      <div>
+        <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">Managment</p>
+        <div className="flex flex-col gap-2 ">
+          {navItemsManagment?.map((item) => (
+            <NavLink
+              to={item.link}
+              key={item.label}
+              className={({ isActive }): string =>
+                classNames('flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ', {
+                  'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
+                })
+              }>
+              {item.icon}
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+      </div>
     </aside>
   );
 }

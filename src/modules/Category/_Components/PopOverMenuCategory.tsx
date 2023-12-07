@@ -1,0 +1,85 @@
+import * as Popover from '@radix-ui/react-popover';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { BiDotsVerticalRounded, BiSolidError } from 'react-icons/bi';
+import { useDispatch } from 'react-redux';
+import { useSearchParams } from 'react-router-dom';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import { HiOutlinePencil } from 'react-icons/hi2';
+import { BsFillTrash3Fill } from 'react-icons/bs';
+import { Button, MainModal } from '@UI/index';
+import { ICategoryList } from '@servicesTypes/category.types';
+import { useToast } from '@/shadecn/components/ui/use-toast';
+
+interface IPopOverMenuRolesProps {
+  Category: ICategoryList;
+  setOpenCategorySheet: Dispatch<SetStateAction<boolean>>;
+}
+
+export default function PopOverMenuCategory({
+  Category,
+  setOpenCategorySheet,
+}: IPopOverMenuRolesProps): JSX.Element {
+  const dispatch = useDispatch();
+  const [showDeletModal, setShowDeleteModal] = useState(false);
+  const [isLoading, setLoading] = useState(false);
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
+  const { toast } = useToast();
+
+  const [, setSearchParams] = useSearchParams();
+
+  const handelDeleteTask = () => {
+    ('');
+  };
+
+  return (
+    <>
+      <Popover.Root>
+        <Popover.Trigger>
+          <button type="button">
+            <BiDotsVerticalRounded size={30} />
+          </button>
+        </Popover.Trigger>
+        <Popover.Content className="z-[99] flex w-fit flex-col gap-y-2 rounded-2xl bg-white p-2 shadow">
+          <button
+            type="button"
+            onClick={() => {
+              setSearchParams({ categoryId: Category._id });
+              setOpenCategorySheet(true);
+            }}
+            className="flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ">
+            <HiOutlinePencil size={20} />
+            <p>Edit category</p>
+          </button>
+        </Popover.Content>
+      </Popover.Root>
+
+      <MainModal open={showDeletModal} onClose={() => setShowDeleteModal(false)}>
+        <div className=" text-center">
+          <BiSolidError className="mx-auto text-red-500" size={80} />
+          <div className="text-center">
+            <h1 className="pb-2 pt-6 text-xl font-semibold">Delete category?</h1>
+            <p className="text-base font-semibold">
+              Are you sure you want to delete this category?
+            </p>
+            <p className="text-base font-bold">{`" ${Category?.name?.en} "`}</p>
+          </div>
+          <div className="flex gap-x-6 py-6">
+            <Button
+              type="button"
+              loading={isLoading}
+              onClick={() => handelDeleteTask()}
+              variant="primary">
+              Yes, Delete
+            </Button>
+            <Button type="button" onClick={() => setShowDeleteModal(false)} variant="secondary">
+              Keep it
+            </Button>
+          </div>
+        </div>
+      </MainModal>
+    </>
+  );
+}

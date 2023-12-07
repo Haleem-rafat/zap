@@ -19,6 +19,9 @@ module.exports = {
     extend: {
       fontFamily: {},
       colors: {
+        background: {
+          DEFAULT:"#FDFDFD;"
+        },
         primary: {
           DEFAULT: '#10002E',
           Variant: '#311782',
@@ -35,6 +38,10 @@ module.exports = {
         },
         error: {
           DEFAULT: '#CE0700',
+        },
+        Grey: {
+          900: '#16161D',
+          500: '#6E6E91',
         },
       },
 

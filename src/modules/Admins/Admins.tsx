@@ -1,10 +1,14 @@
 import { useSearchParams } from 'react-router-dom';
-import { Button } from '@UI/index';
-import { useState } from 'react';
+import { Button, TostMessage } from '@UI/index';
+import { useEffect, useState } from 'react';
 import useSWR from 'swr';
 import adminService from '@services/admin.service';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { IadminList } from '@servicesTypes/admin.types';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import i18n from '@app/locales/i18n';
 import AdminsForm from './_Components/AdminsForm';
 import PopOverMenuAdmins from './_Components/PopOverMenuAdmins';
 import AdminListSkeleton from './_Components/AdminListSkeleton';
@@ -16,6 +20,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shadecn/components/ui/select';
+
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
@@ -23,7 +35,9 @@ export default function Admins() {
   const [openAdminsSheet, setOpenAdminsSheet] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const [indexPage, setIndexPage] = useState<number>(1);
+  const [isLoading, setLoading] = useState(false);
   const adminId = searchParams.get('adminId');
+  const lang = i18n.language as 'en' | 'ar';
 
   const fetchAdminList = () => {
     return adminService.adminList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
@@ -41,6 +55,23 @@ export default function Admins() {
     setIndexPage,
     adminIsloading
   );
+  const handleAdminStatus = (status: string, id: string) => {
+    setLoading(true);
+    adminService
+      .toggleAdminStatus(status, id)
+      .then(() => {
+        adminMutate();
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   return (
     <div>
@@ -73,9 +104,31 @@ export default function Admins() {
                   <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
                   <TableCell>{admin?.email}</TableCell>
                   <TableCell>{admin?.role?.name}</TableCell>
-                  <TableCell>{admin?.status}</TableCell>
                   <TableCell>
-                    <PopOverMenuAdmins setOpenAdminsSheet={setOpenAdminsSheet} admin={admin} />
+                    <Select onValueChange={(e) => handleAdminStatus(e, admin._id)}>
+                      <SelectTrigger
+                        className={`w-[140px] font-medium ${
+                          admin.status === 'ACTIVE' ? 'text-green-600' : 'text-red-400'
+                        } `}>
+                        <SelectValue placeholder={`${admin?.status}`} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem
+                          value={admin.status === 'ACTIVE' ? 'SUSPEND' : 'ACTIVE'}
+                          className={`cursor-pointer font-medium ${
+                            admin.status === 'ACTIVE' ? 'text-red-800' : 'text-green-600'
+                          } `}>
+                          {admin.status === 'ACTIVE' ? 'SUSPEND' : 'ACTIVE'}
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
+                  <TableCell>
+                    <PopOverMenuAdmins
+                      setOpenAdminsSheet={setOpenAdminsSheet}
+                      admin={admin}
+                      adminMutate={adminMutate}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

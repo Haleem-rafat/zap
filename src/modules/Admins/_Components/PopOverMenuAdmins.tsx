@@ -1,35 +1,53 @@
 import * as Popover from '@radix-ui/react-popover';
-import { SetStateAction, useEffect, useState } from 'react';
+import adminService from '@services/admin.service';
+import { SetStateAction, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BiDotsVerticalRounded, BiSolidError } from 'react-icons/bi';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import { AxiosError } from 'axios';
-import { ICustomError } from '@app/api/api-types';
+import { ICustomError, IResponsePayload } from '@app/api/api-types';
 import { HiOutlinePencil } from 'react-icons/hi2';
 import { IadminList } from '@servicesTypes/admin.types';
 import { BsFillTrash3Fill } from 'react-icons/bs';
-import { Button, MainModal } from '@UI/index';
-import { useToast } from '@/shadecn/components/ui/use-toast';
+import { Button, MainModal, TostMessage } from '@UI/index';
+import { toast } from 'react-toastify';
+import { KeyedMutator } from 'swr';
 
 export default function PopOverMenuAdmins({
   setOpenAdminsSheet,
   admin,
+  adminMutate,
 }: {
   admin: IadminList;
   setOpenAdminsSheet: React.Dispatch<SetStateAction<boolean>>;
+  adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
 }) {
   const dispatch = useDispatch();
   const [showDeletModal, setShowDeleteModal] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
-  const { toast } = useToast();
 
   const [, setSearchParams] = useSearchParams();
 
-  const handelDeleteTask = () => {
-    ('');
+  const handelDeleteTask = (adminId: string) => {
+    setLoading(true);
+    adminService
+      .deleteAdmin(adminId)
+      .then(() => {
+        setShowDeleteModal(false);
+        adminMutate();
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
@@ -67,13 +85,13 @@ export default function PopOverMenuAdmins({
           <div className="text-center">
             <h1 className="pb-2 pt-6 text-xl font-semibold">Delete admin?</h1>
             <p className="text-base font-semibold">Are you sure you want to delete this admin?</p>
-            <p className="text-base font-bold">{`" ${'subject'} "`}</p>
+            <p className="text-base font-bold">{`${admin.firstName} ${admin.lastName}`}</p>
           </div>
           <div className="flex gap-x-6 py-6">
             <Button
               type="button"
               loading={isLoading}
-              onClick={() => handelDeleteTask()}
+              onClick={() => handelDeleteTask(admin._id)}
               variant="primary">
               Yes, Delete
             </Button>

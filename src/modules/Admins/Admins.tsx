@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { Button } from '@UI/index';
 import { useState } from 'react';
 import useSWR from 'swr';
@@ -20,7 +21,9 @@ import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function Admins() {
   const [openAdminsSheet, setOpenAdminsSheet] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
   const [indexPage, setIndexPage] = useState<number>(1);
+  const adminId = searchParams.get('adminId');
 
   const fetchAdminList = () => {
     return adminService.adminList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
@@ -72,7 +75,7 @@ export default function Admins() {
                   <TableCell>{admin?.role?.name}</TableCell>
                   <TableCell>{admin?.status}</TableCell>
                   <TableCell>
-                    <PopOverMenuAdmins setOpenAdminsSheet={setOpenAdminsSheet} />
+                    <PopOverMenuAdmins setOpenAdminsSheet={setOpenAdminsSheet} admin={admin} />
                   </TableCell>
                 </TableRow>
               ))}
@@ -81,11 +84,15 @@ export default function Admins() {
           {adminIsloading && <AdminListSkeleton />}
         </InfiniteScroll>
       </div>
-
-      <Sheet open={openAdminsSheet} onOpenChange={() => setOpenAdminsSheet(false)}>
+      <Sheet
+        open={openAdminsSheet}
+        onOpenChange={() => {
+          setOpenAdminsSheet(false);
+          setSearchParams({});
+        }}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Add new admin</SheetTitle>
+            <SheetTitle>{adminId ? 'Edit Admin' : 'Add new Admin'}</SheetTitle>
             <AdminsForm adminMutate={adminMutate} setOpenAdminsSheet={setOpenAdminsSheet} />
           </SheetHeader>
         </SheetContent>

@@ -14,6 +14,20 @@ class AdminService {
     const { data } = await api.post(EAPI.ADMIN, body);
     return data;
   }
+  public async getAdminById(id) {
+    const { data } = await api.get(`${EAPI.ADMIN}/${id}`);
+    return data;
+  }
+  public async deleteAdmin(id) {
+    const { data } = await api.delete(`${EAPI.DELETE_ADMIN}/${id}`);
+    return data;
+  }
+  public async toggleAdminStatus(status, id) {
+    const { data } = await api.patch(
+      `${status === 'ACTIVE' ? `${EAPI.UNSUSPEND_ADMIN}` : EAPI.SUSPEND_ADMIN}/${id} `
+    );
+    return data;
+  }
 
   // addAdminSchema
   public addAdminSchema = Yup.object().shape({

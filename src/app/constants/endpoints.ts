@@ -11,6 +11,10 @@ export enum EAPI {
 
   // roles
   ROLES = '/admins/admin/roles',
+  DELETE_ROLE = '/admins/admin/roles',
+  DELETE_ADMIN = 'admins/admin/admin',
+  SUSPEND_ADMIN = 'admins/admin/admin/suspend',
+  UNSUSPEND_ADMIN = 'admins/admin/admin/unsuspend',
 
   // category
   CATEGORY = '/products/admin/category',

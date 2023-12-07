@@ -24,6 +24,10 @@ class RolesService {
     const { data } = await api.patch(`${EAPI.ROLES}/${roleId}`, name);
     return data;
   }
+  public async deleteRoles(roleId: string) {
+    const { data } = await api.delete(`${EAPI.ROLES}/${roleId}`);
+    return data;
+  }
 
   /* API SCHEMAS */
   public addNewRolesSchema = Yup.object().shape({

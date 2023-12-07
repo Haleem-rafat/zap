@@ -75,7 +75,11 @@ export default function Roles() {
                 <TableRow key={role._id}>
                   <TableCell>{role.name}</TableCell>
                   <TableCell>
-                    <PopOverMenuRoles roleId={role._id} setOpenRolesSheet={setOpenRolesSheet} />
+                    <PopOverMenuRoles
+                      role={role}
+                      setOpenRolesSheet={setOpenRolesSheet}
+                      roleMutate={roleMutate}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

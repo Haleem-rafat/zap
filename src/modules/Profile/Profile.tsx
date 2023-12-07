@@ -5,7 +5,6 @@ import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import useSWR from 'swr';
 import { AiOutlineMinus } from 'react-icons/ai';
-import profilePic from '../../assets/img/auth_background.png';
 import { formFields } from './_data/ProfileData';
 import {
   Form,
@@ -27,6 +26,11 @@ const Profile = () => {
     return profileService.getAdminInfo(_id).then(({ payload }) => payload);
   };
 
+  const {
+    data: adminInfo,
+    isLoading: adminIsloading,
+    mutate: adminMutate,
+  } = useSWR(['admin-profile'], fetchAdminInfo);
   const form = useForm({
     resolver: yupResolver(profileService.editAdminProfileSchema),
     defaultValues: {
@@ -36,15 +40,15 @@ const Profile = () => {
       email: '',
     },
   });
+  const handleAddPicture = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const target = e.target as HTMLInputElement;
+    if (target.files && target.files.length > 0) {
+      const selectedFile = target.files[0];
+      setSelectedImage(selectedFile as File);
+    }
+  };
 
-  const {
-    data: adminInfo,
-    isLoading: adminIsloading,
-    mutate: adminMutate,
-  } = useSWR(['admin-profile'], fetchAdminInfo);
   useEffect(() => {
-    console.log(adminInfo);
-
     form.setValue('firstName', adminInfo?.data.firstName);
     form.setValue('lastName', adminInfo?.data.lastName);
     form.setValue('email', adminInfo?.data.email);
@@ -58,7 +62,6 @@ const Profile = () => {
             <img
               alt="not found"
               className="h-[4rem] w-[4rem] rounded-full md:h-[8rem] md:w-[8rem] "
-              // width={"250px"}
               src={URL.createObjectURL(selectedImage)}
             />
             <div
@@ -84,13 +87,7 @@ const Profile = () => {
                   type="file"
                   name="myImage"
                   className="absolute opacity-0"
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                    const target = event.target as HTMLInputElement;
-                    if (target.files && target.files.length > 0) {
-                      const selectedFile = target.files[0];
-                      setSelectedImage(selectedFile as File);
-                    }
-                  }}
+                  onChange={(e) => handleAddPicture(e)}
                 />
               </div>
             )}
@@ -102,7 +99,7 @@ const Profile = () => {
         <Form {...form}>
           <form className="mt-5">
             {formFields
-              .filter((field) => field.name !== 'profile Picture')
+              .filter((field) => field.name !== 'email')
               .map((formField) => (
                 <FormField
                   key={formField.key}
@@ -125,6 +122,28 @@ const Profile = () => {
                   )}
                 />
               ))}
+            {isView ? (
+              <FormField
+                key={formFields[2].key}
+                control={form.control}
+                name={formFields[2].name as any}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{formFields[2].label}</FormLabel>
+                    <FormControl>
+                      <Input
+                        className="my-2"
+                        type={formFields[2].type}
+                        placeholder={formFields[2].placeholder}
+                        {...field}
+                        disabled={isView ? true : false}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            ) : null}
 
             <div className="w-full text-center">
               <Button

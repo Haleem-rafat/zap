@@ -21,11 +21,5 @@ export const formFields = [
     placeholder: 'Enter email',
     type: 'email',
   },
-  {
-    key: 'profilePicture',
-    name: 'profile Picture',
-    label: 'profilePicture',
-    placeholder: 'Enter profilePicture',
-    type: 'file',
-  },
+  
 ];

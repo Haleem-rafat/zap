@@ -1,10 +1,13 @@
-import { MainAvatar } from '@UI/index';
+import { MainAvatar, TostMessage } from '@UI/index';
 import { yupResolver } from '@hookform/resolvers/yup';
 import profileService from '@services/profile.service';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import useSWR from 'swr';
-import { AiOutlineMinus } from 'react-icons/ai';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import i18n from '@app/locales/i18n';
 import { formFields } from './_data/ProfileData';
 import {
   Form,
@@ -20,6 +23,8 @@ import { Button } from '@/shadecn/components/ui/button';
 const Profile = () => {
   const [isView, setIsView] = useState(true);
   const [selectedImage, setSelectedImage] = useState<null | File>(null);
+  const [imageUrl, setImageUrl] = useState('');
+  const lang = i18n.language as 'en' | 'ar';
 
   const fetchAdminInfo = () => {
     const { _id } = JSON.parse(localStorage.getItem('zap-user'));
@@ -36,15 +41,33 @@ const Profile = () => {
     defaultValues: {
       firstName: '',
       lastName: '',
-      profilePicture: '',
-      email: '',
+      profilePictureUrl: '',
     },
   });
-  const handleAddPicture = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAddPicture = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const target = e.target as HTMLInputElement;
     if (target.files && target.files.length > 0) {
       const selectedFile = target.files[0];
       setSelectedImage(selectedFile as File);
+      const cloudUrl = await profileService.uploadImage(selectedFile);
+      setImageUrl(cloudUrl);
+    }
+  };
+
+  const handelOnSubmit = (values) => {
+    if (imageUrl) {
+      const fullData = { ...values, profilePictureUrl: imageUrl };
+      delete fullData['email'];
+      profileService
+        .updateAdminInfo(fullData)
+        .then()
+        .catch((error: AxiosError<ICustomError>) => {
+          if (error.response?.data) {
+            const errorList = [error.response?.data?.localizedMessage[lang]];
+            toast.error(<TostMessage errorList={errorList} />);
+          } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+        })
+        .finally();
     }
   };
 
@@ -52,23 +75,32 @@ const Profile = () => {
     form.setValue('firstName', adminInfo?.data.firstName);
     form.setValue('lastName', adminInfo?.data.lastName);
     form.setValue('email', adminInfo?.data.email);
+    form.setValue('profilePictureUrl', adminInfo?.data.profilePictureUrl);
   }, [adminInfo]);
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-start ">
       <div className="relative">
-        {selectedImage ? (
+        {adminInfo?.data.profilePictureUrl ? (
           <div className="relative">
             <img
               alt="not found"
               className="h-[4rem] w-[4rem] rounded-full md:h-[8rem] md:w-[8rem] "
-              src={URL.createObjectURL(selectedImage)}
+              src={imageUrl ? imageUrl : adminInfo?.data.profilePictureUrl}
             />
-            <div
-              onClick={() => setSelectedImage(null)}
-              className="absolute bottom-0 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#9F1F5F]">
-              <AiOutlineMinus color="white" className="font-extrabold" />
-            </div>
+            {!isView && (
+              <div
+                onClick={() => setSelectedImage(null)}
+                className="absolute  -bottom-3 -right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#9F1F5F]">
+                <span className="text-3xl text-white">+</span>
+                <input
+                  type="file"
+                  name="myImage"
+                  className="absolute opacity-0"
+                  onChange={(e) => handleAddPicture(e)}
+                />
+              </div>
+            )}
           </div>
         ) : (
           <div className="relative">
@@ -97,7 +129,7 @@ const Profile = () => {
 
       <div className="w-[40rem] ">
         <Form {...form}>
-          <form className="mt-5">
+          <form onSubmit={form.handleSubmit(handelOnSubmit)} className="mt-5">
             {formFields
               .filter((field) => field.name !== 'email')
               .map((formField) => (
@@ -147,10 +179,10 @@ const Profile = () => {
 
             <div className="w-full text-center">
               <Button
-                type="button"
+                type={isView ? 'submit' : 'button'}
                 onClick={() => setIsView(!isView)}
                 className="mt-5 min-w-[5rem] text-center">
-                {isView ? 'Edit' : 'Save'}
+                {isView ? 'Edit' : 'Submit'}
               </Button>
             </div>
           </form>

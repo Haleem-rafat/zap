@@ -44,7 +44,7 @@ export default function ProductForm({
       currency: productsData?.currency || '',
       price: productsData?.price || undefined,
       images: productsData?.images?.map((e) => e) || undefined,
-      video: productsData?.video || '',
+      video: productsData?.video || undefined,
     },
   });
 

@@ -28,10 +28,6 @@ export default function ProductsSheerContent({
     setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
   };
 
-  console.log('====================================');
-  console.log({ productsData });
-  console.log('====================================');
-
   const componentsSteps = [
     <ProductForm
       key="ProductFormrInfo"
@@ -61,7 +57,7 @@ export default function ProductsSheerContent({
   return (
     <div className=" h-[calc(100vh] mt-6 overflow-hidden ">
       <Stepper active={step} stepperDate={stepperDate} />
-      <div className=" h-[calc(100vh-100px)] ">{componentsSteps[1] ?? componentsSteps[0]}</div>
+      <div className=" h-[calc(100vh-100px)] ">{componentsSteps[step] ?? componentsSteps[0]}</div>
     </div>
   );
 }

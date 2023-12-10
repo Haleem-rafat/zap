@@ -1,4 +1,11 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import {
+  Dispatch,
+  ReactComponentElement,
+  ReactNode,
+  SetStateAction,
+  useEffect,
+  useState,
+} from 'react';
 import { useForm } from 'react-hook-form';
 import { Button, MinaSelect, TostMessage } from '@UI/index';
 import adminService from '@services/admin.service';
@@ -38,7 +45,7 @@ interface IAdminsFormProps {
   setOpenAdminsSheet: Dispatch<SetStateAction<boolean>>;
   adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
 }
-interface IAdmin {
+export interface IAdmin {
   email: string;
   firstName: string;
   lastName: string;
@@ -54,6 +61,7 @@ export default function AdminsForm({
   adminMutate,
 }: IAdminsFormProps) {
   const [isloading, setIsLoading] = useState(false);
+  const [isSelectAll, setIsSelectAll] = useState(false);
   const { i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const lang = i18n.language as 'en' | 'ar';
@@ -73,29 +81,31 @@ export default function AdminsForm({
     isLoading: adminIsloading,
     mutate: adminDataMutate,
   } = useSWR(
-    ['get-admin-id', adminId],
+    ['get-admin-byId', adminId],
     () =>
       adminId && adminService.getAdminById(adminId).then(({ payload }) => payload.data as IAdmin)
   );
 
+  const adminShcima = adminId ? adminService.edditAdminSchema : adminService.addAdminSchema;
+
   const form = useForm({
-    resolver: yupResolver(adminService.addAdminSchema),
+    resolver: yupResolver(adminShcima),
     defaultValues: {
       roleId: null,
       firstName: '',
       lastName: '',
       email: '',
-      permissions: getDefaultPermissions(),
+      permissions: getDefaultPermissions(false),
     },
   });
 
-  function getDefaultPermissions() {
+  function getDefaultPermissions(isSelectAll: boolean) {
     const defaultPermissions = {};
     permissions.forEach((permission) => {
       defaultPermissions[permission.name] = {};
       permission.actions.forEach((action) => {
         // Set default value to false for all actions
-        defaultPermissions[permission.name][action] = false;
+        defaultPermissions[permission.name][action] = isSelectAll;
       });
     });
 
@@ -103,11 +113,14 @@ export default function AdminsForm({
   }
 
   const handelOnSubmit = (values) => {
+    setIsLoading(true);
     const id = values.roleId.value;
     const fullData = { ...values, roleId: id };
-    setIsLoading(true);
-    adminService
-      .addNewAdmin(fullData)
+    adminService;
+    const api = adminId
+      ? adminService.editAdmin(adminId, fullData)
+      : adminService.addNewAdmin(fullData);
+    api
       .then(() => {
         setOpenAdminsSheet(false);
         adminMutate();
@@ -122,7 +135,10 @@ export default function AdminsForm({
         setIsLoading(false);
       });
   };
-
+  const toggleSelect = () => {
+    setIsSelectAll(!isSelectAll);
+    form.setValue('permissions', getDefaultPermissions(!isSelectAll));
+  };
   useEffect(() => {
     form.setValue('firstName', adminData?.firstName),
       form.setValue('lastName', adminData?.firstName),
@@ -210,7 +226,13 @@ export default function AdminsForm({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead></TableHead>
+                    <TableHead
+                      onClick={toggleSelect}
+                      className={`capitalize ${
+                        isSelectAll ? 'text-red-500' : 'text-green-600'
+                      } cursor-pointer`}>
+                      {isSelectAll ? 'deselect all' : 'Select All'}
+                    </TableHead>
                     {permissions[0].actions.map((action) => (
                       <TableHead className="capitalize" key={action}>
                         {action}

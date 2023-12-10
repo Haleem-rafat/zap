@@ -41,7 +41,7 @@ export default function UserLoginDropDowen({
               <div className="flex items-center gap-x-3 ">
                 <div className="text-start">
                   <p className="font-semibold capitalize text-Grey-900">{name}</p>
-                  <p className="capitalize text-Grey-500">{email}</p>
+                  <p className=" text-Grey-500">{email}</p>
                 </div>
                 <ReactSVG className="mr-2" src={ArrowD} />
               </div>
@@ -50,7 +50,7 @@ export default function UserLoginDropDowen({
               <DropdownMenuItem key="Settings">
                 <div
                   onClick={() => navigate(ROUTES.PROFILE)}
-                  className="flex  items-center justify-start gap-4 text-base">
+                  className="flex  w-full items-center justify-start gap-4  text-base">
                   <IoMdSettings size={20} />
                   <p>Profile</p>
                 </div>
@@ -61,7 +61,7 @@ export default function UserLoginDropDowen({
                     window.location.reload();
                     authService.logout();
                   }}
-                  className="flex items-center justify-start gap-4 text-base">
+                  className="flex w-full items-center justify-start gap-4   text-base">
                   <TbLogout2 size={20} />
                   <p>Sign out</p>
                 </div>

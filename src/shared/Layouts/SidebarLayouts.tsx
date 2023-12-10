@@ -27,30 +27,14 @@ export default function SidebarLayouts() {
   return (
     <aside
       className={classNames(
-        'flex shrink-0 grow-0 flex-col ',
+        ' flex shrink-0 grow-0 flex-col ',
         'shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
         'fixed  h-screen w-[270px] overflow-hidden px-6 py-3 max-sm:w-[85px]'
       )}>
-      <MainZapicon className="my-10 h-[80px] w-[60px] self-center" />
-      <div className="flex flex-col gap-2 ">
-        {navItems?.map((item) => (
-          <NavLink
-            to={item.link}
-            key={item.label}
-            className={({ isActive }): string =>
-              classNames('flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ', {
-                'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
-              })
-            }>
-            {item.icon}
-            {item.label}
-          </NavLink>
-        ))}
-      </div>
-      <div>
-        <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">Managment</p>
-        <div className="flex flex-col gap-2 ">
-          {navItemsManagment?.map((item) => (
+      <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
+      <div className="no-scrollbar overflow-y-scroll">
+        <div className=" flex flex-col gap-2  ">
+          {navItems?.map((item) => (
             <NavLink
               to={item.link}
               key={item.label}
@@ -63,6 +47,26 @@ export default function SidebarLayouts() {
               {item.label}
             </NavLink>
           ))}
+        </div>
+        <div>
+          <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">
+            Managment
+          </p>
+          <div className="flex flex-col gap-2  ">
+            {navItemsManagment?.map((item) => (
+              <NavLink
+                to={item.link}
+                key={item.label}
+                className={({ isActive }): string =>
+                  classNames('flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ', {
+                    'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
+                  })
+                }>
+                {item.icon}
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
         </div>
       </div>
     </aside>

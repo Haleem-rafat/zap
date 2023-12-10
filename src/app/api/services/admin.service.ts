@@ -14,6 +14,11 @@ class AdminService {
     const { data } = await api.post(EAPI.ADMIN, body);
     return data;
   }
+  public async editAdmin(adminId, body) {
+
+    const { data } = await api.patch(`${EAPI.ADMIN}/${adminId}/`, body);
+    return data;
+  }
   public async getAdminById(id) {
     const { data } = await api.get(`${EAPI.ADMIN}/${id}`);
     return data;

@@ -44,6 +44,8 @@ export default function SignIn() {
     authService
       .login(values)
       .then((data) => {
+        console.log(data);
+
         dispatch(loginAction(data));
         toast.success(`Welcome ${data.firstName + data.lastName} to Zap Admin`);
         navigate(ROUTES.CATEGORY);

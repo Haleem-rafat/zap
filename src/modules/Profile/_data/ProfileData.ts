@@ -21,5 +21,4 @@ export const formFields = [
     placeholder: 'Enter email',
     type: 'email',
   },
-  
 ];

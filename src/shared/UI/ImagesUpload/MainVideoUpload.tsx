@@ -102,10 +102,6 @@ export default function MainVideoUpload({
     }
   }, [isLoading]);
 
-  console.log('====================================');
-  console.log(filePreview);
-  console.log('====================================');
-
   return (
     <FormItem className={cn({ 'pointer-events-none opacity-50': disabled })}>
       <FormLabel>{title}</FormLabel>

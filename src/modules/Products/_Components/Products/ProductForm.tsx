@@ -43,11 +43,13 @@ export default function ProductForm({
       descriptionAr: productsData?.descriptionAr || '',
       currency: productsData?.currency || '',
       price: productsData?.price || undefined,
+      images: productsData?.images?.map((e) => e) || undefined,
+      video: productsData?.video || '',
     },
   });
 
   const handelOnSubmit = (values) => {
-    setProductsData({ ...values, ...productsData });
+    setProductsData(() => ({ productsData, ...values }));
     nextStep();
   };
 

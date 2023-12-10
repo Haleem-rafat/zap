@@ -65,7 +65,7 @@ class ProductService {
     price: Yup.number().required('Price can not be empty'),
     currency: Yup.string().trim().required('Currency can not be empty'),
     images: Yup.array().required('Images can not be empty'),
-    video: Yup.string().required('Video can not be empty'),
+    video: Yup.string().notRequired(),
   });
   public addMeasureProductSchemas = Yup.object().shape({
     quantityInStock: Yup.number().required('Quantity in stock can not be empty'),

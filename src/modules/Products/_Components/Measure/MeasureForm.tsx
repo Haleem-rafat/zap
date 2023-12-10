@@ -112,7 +112,7 @@ export default function MeasureForm({
   ];
 
   const handelOnSubmit = (values) => {
-    setProductsData({ ...values, ...productsData });
+    setProductsData(() => ({ ...values, ...productsData }));
     nextStep();
   };
 
@@ -145,13 +145,20 @@ export default function MeasureForm({
                     <FormLabel>{label}</FormLabel>
                     <FormControl>
                       {type === 'select' ? (
-                        <MinaSelect
-                          field={field}
-                          placeholder={placeholder}
-                          options={options}
-                          isLoading={isLoading}
-                          isMulti={isMulti}
-                        />
+                        <div>
+                          <MinaSelect
+                            field={field}
+                            placeholder={placeholder}
+                            options={options}
+                            isLoading={isLoading}
+                            isMulti={isMulti}
+                          />
+                          <div className="flex justify-start">
+                            <Button className="w-fit" variant="tertiary" type="button">
+                              + Add new
+                            </Button>
+                          </div>
+                        </div>
                       ) : (
                         <Input type={type} min={min} placeholder={placeholder} {...field} />
                       )}

@@ -1,7 +1,7 @@
-import { Button, MinaSelect } from '@UI/index';
+import { Button, MainModal, MinaSelect } from '@UI/index';
 import productService from '@services/product.service';
 import { IProductStoredData } from '@servicesTypes/product.type';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { useForm } from 'react-hook-form';
@@ -33,6 +33,9 @@ export default function MeasureForm({
 }: IMeasureFormProps) {
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
+
+  const [openAddModel, setOpenAddModel] = useState(false);
+  const [openAddModelKey, setOpenAddModelKey] = useState('');
 
   const { data: brandDataList, isLoading: brandIsloading } = useSWR(['brand-list'], () =>
     productService.brandList().then((data) => data?.payload.data)
@@ -154,7 +157,14 @@ export default function MeasureForm({
                             isMulti={isMulti}
                           />
                           <div className="flex justify-start">
-                            <Button className="w-fit" variant="tertiary" type="button">
+                            <Button
+                              onClick={() => {
+                                setOpenAddModel(true);
+                                setOpenAddModelKey(key);
+                              }}
+                              className="w-fit"
+                              variant="tertiary"
+                              type="button">
                               + Add new
                             </Button>
                           </div>
@@ -199,6 +209,14 @@ export default function MeasureForm({
           </div>
         </form>
       </Form>
+
+      {/* TODO: */}
+
+      <MainModal
+        open={openAddModel}
+        onOpenChange={() => setOpenAddModel(false)}
+        children={<div>{openAddModelKey}</div>}
+      />
     </div>
   );
 }

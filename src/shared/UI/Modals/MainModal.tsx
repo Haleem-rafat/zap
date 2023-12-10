@@ -10,7 +10,7 @@ import {
 
 interface IProps {
   open: boolean;
-  onClose?: () => any;
+  onOpenChange?: () => any;
 
   className?: string;
 
@@ -21,13 +21,13 @@ interface IProps {
 export default function MainModal({
   title,
   open,
-  onClose,
+  onOpenChange,
   trigger,
   children,
   className,
 }: IProps): React.ReactElement {
   return (
-    <Dialog onOpenChange={(): void => open && onClose()} open={open}>
+    <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogTrigger>{trigger}</DialogTrigger>
       <DialogContent className="!rounded-2xl">
         <DialogHeader>

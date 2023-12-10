@@ -13,6 +13,7 @@ import rolesService from '@services/roles.service';
 import { IRoleList } from '@servicesTypes/role.types';
 import { useSearchParams } from 'react-router-dom';
 import { PermissionCategory, formFields, permissions } from '../_data/AdminData';
+import AdminFormSkeleton from './AdminFormSkeleton';
 import {
   Form,
   FormControl,
@@ -33,6 +34,7 @@ import {
 } from '@/shadecn/components/ui/table';
 
 interface IAdminsFormProps {
+  openAdminsSheet: boolean;
   setOpenAdminsSheet: Dispatch<SetStateAction<boolean>>;
   adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
 }
@@ -46,7 +48,11 @@ interface IAdmin {
   _id: string;
 }
 
-export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsFormProps) {
+export default function AdminsForm({
+  openAdminsSheet,
+  setOpenAdminsSheet,
+  adminMutate,
+}: IAdminsFormProps) {
   const [isloading, setIsLoading] = useState(false);
   const { i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -67,7 +73,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
     isLoading: adminIsloading,
     mutate: adminDataMutate,
   } = useSWR(
-    ['/admins/admin/admin', adminId],
+    ['get-admin-id', adminId],
     () =>
       adminId && adminService.getAdminById(adminId).then(({ payload }) => payload.data as IAdmin)
   );
@@ -75,11 +81,10 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
   const form = useForm({
     resolver: yupResolver(adminService.addAdminSchema),
     defaultValues: {
-      roleId: '',
+      roleId: null,
       firstName: '',
       lastName: '',
       email: '',
-      password: '',
       permissions: getDefaultPermissions(),
     },
   });
@@ -98,9 +103,11 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
   }
 
   const handelOnSubmit = (values) => {
+    const id = values.roleId.value;
+    const fullData = { ...values, roleId: id };
     setIsLoading(true);
     adminService
-      .addNewAdmin(values)
+      .addNewAdmin(fullData)
       .then(() => {
         setOpenAdminsSheet(false);
         adminMutate();
@@ -119,10 +126,14 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
   useEffect(() => {
     form.setValue('firstName', adminData?.firstName),
       form.setValue('lastName', adminData?.firstName),
-      form.setValue('roleId', adminData?.role?._id),
+      form.setValue('roleId', { label: adminData?.role?.name, value: adminData?.role?._id }),
       form.setValue('email', adminData?.email);
     form.setValue('permissions', adminData?.permissions);
   }, [adminData]);
+
+  useEffect(() => {
+    form.reset();
+  }, []);
 
   const renderPermissionFields = (permission: PermissionCategory) => {
     const orderedActions = ['create', 'read', 'update', 'delete'];
@@ -149,27 +160,36 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       </>
     );
   };
+
+  if (adminIsloading) return <AdminFormSkeleton />;
+
   return (
     <div className="no-scrollbar h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-10 pt-5">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handelOnSubmit)}>
           <div className="flex flex-col gap-4">
-            {formFields.map((formField) => (
-              <FormField
-                key={formField.key}
-                control={form.control}
-                name={formField.name as any}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{formField.label}</FormLabel>
-                    <FormControl>
-                      <Input type={formField.type} placeholder={formField.placeholder} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            ))}
+            {formFields
+              .filter((filed) => (adminId ? filed.name !== 'password' : filed))
+              .map((formField) => (
+                <FormField
+                  key={formField.key}
+                  control={form.control}
+                  name={formField.name as any}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{formField.label}</FormLabel>
+                      <FormControl>
+                        <Input
+                          type={formField.type}
+                          placeholder={formField.placeholder}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
             <FormField
               control={form.control}
               name="roleId"

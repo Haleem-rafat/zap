@@ -23,9 +23,6 @@ class AdminService {
     return data;
   }
   public async toggleAdminStatus(status, id) {
-    console.log('====================================');
-    console.log(status, id);
-    console.log('====================================');
     const { data } = await api.patch(
       `${status === 'ACTIVE' ? `${EAPI.UNSUSPEND_ADMIN}` : EAPI.SUSPEND_ADMIN}/${id} `
     );
@@ -34,7 +31,7 @@ class AdminService {
 
   // addAdminSchema
   public addAdminSchema = Yup.object().shape({
-    roleId: Yup.string().required('Role  can not be empty'),
+    roleId: Yup.object().required('Role  can not be empty'),
     firstName: Yup.string().required('First name  can not be empty'),
     lastName: Yup.string().required('Last name can not be empty'),
     email: Yup.string().email('Please enter a valid email').required('Email cannot be empty'),
@@ -44,6 +41,14 @@ class AdminService {
         'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character'
       )
       .required('Password is required'),
+    permissions: Yup.object(),
+  });
+  public edditAdminSchema = Yup.object().shape({
+    roleId: Yup.object().required('Role  can not be empty'),
+    firstName: Yup.string().required('First name  can not be empty'),
+    lastName: Yup.string().required('Last name can not be empty'),
+    email: Yup.string().email('Please enter a valid email').required('Email cannot be empty'),
+
     permissions: Yup.object(),
   });
 }

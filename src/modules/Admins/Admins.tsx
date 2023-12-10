@@ -169,7 +169,11 @@ export default function Admins() {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>{adminId ? 'Edit Admin' : 'Add new Admin'}</SheetTitle>
-            <AdminsForm adminMutate={adminMutate} setOpenAdminsSheet={setOpenAdminsSheet} />
+            <AdminsForm
+              adminMutate={adminMutate}
+              openAdminsSheet={openAdminsSheet}
+              setOpenAdminsSheet={setOpenAdminsSheet}
+            />
           </SheetHeader>
         </SheetContent>
       </Sheet>

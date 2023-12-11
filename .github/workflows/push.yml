@@ -24,7 +24,7 @@ jobs:
 
       - name: "[PRE-BUILD]: Fetch env configs from s3"
         run: |
-          aws s3 cp s3://fundr-${{ github.ref_name }}-client-startup-web-env-configs/.env .env
+          aws s3 cp s3://zap-${{ github.ref_name }}-client-startup-web-env-configs/.env .env
 
       - name: "[PRE-BUILD]: Install npm dependencies"
         run: |
@@ -40,8 +40,8 @@ jobs:
 
       - name: "[POST-BUILD]: Deploy client"
         run: |
-          aws s3 rm s3://fundr-${{ github.ref_name }}-client-startup-web/ --recursive
-          aws s3 cp dist s3://fundr-${{ github.ref_name }}-client-startup-web/ --recursive
+          aws s3 rm s3://zap-${{ github.ref_name }}-client-startup-web/ --recursive
+          aws s3 cp dist s3://zap-${{ github.ref_name }}-client-startup-web/ --recursive
           aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
 
     

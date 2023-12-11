@@ -55,6 +55,15 @@ class ProductService {
     const { data } = await api.get(EAPI.DEGREE_OF_PENTRATION);
     return data;
   }
+  public async addProductSelections(selectionName, values): Promise<ICustomResponse<any>> {
+    const { data } = await api.post(selectionName, { name: values });
+
+    return data;
+  }
+
+
+
+
 
   /* API SCHEMAS */
   public addInfoProductSchemas = Yup.object().shape({

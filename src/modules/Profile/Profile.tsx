@@ -1,4 +1,4 @@
-import { MainAvatar, MainImageUpload, TostMessage } from '@UI/index';
+import { Button, MainAvatar, MainImageUpload, TostMessage } from '@UI/index';
 import { yupResolver } from '@hookform/resolvers/yup';
 import profileService from '@services/profile.service';
 import React, { useEffect, useState } from 'react';
@@ -19,7 +19,6 @@ import {
   FormMessage,
 } from '@/shadecn/components/ui/form';
 import { Input } from '@/shadecn/components/ui/input';
-import { Button } from '@/shadecn/components/ui/button';
 
 const Profile = () => {
   const [isView, setIsView] = useState(true);

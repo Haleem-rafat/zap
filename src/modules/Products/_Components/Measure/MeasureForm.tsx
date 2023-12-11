@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import AddModelPopUp from '@UI/AddModelPopUp/AddModelPopUp';
+import { EAPI } from '@constants/endpoints';
 import {
   Form,
   FormControl,
@@ -35,22 +37,37 @@ export default function MeasureForm({
   const lang = i18n.language as 'en' | 'ar';
 
   const [openAddModel, setOpenAddModel] = useState(false);
-  const [openAddModelKey, setOpenAddModelKey] = useState('');
+  const [openAddModelKey, setOpenAddModelKey] = useState({
+    label: '',
+    endPoint: '',
+    mutate: '',
+  });
 
-  const { data: brandDataList, isLoading: brandIsloading } = useSWR(['brand-list'], () =>
-    productService.brandList().then((data) => data?.payload.data)
+  const {
+    data: brandDataList,
+    isLoading: brandIsloading,
+    mutate: brandMutate,
+  } = useSWR(['brand-list'], () => productService.brandList().then((data) => data?.payload.data));
+  const {
+    data: degreeOfPentrationDataList,
+    isLoading: degreeOfPentrationIsloading,
+    mutate: degreeOfPentrationMutate,
+  } = useSWR(['degree-of-pentration-list'], () =>
+    productService.degreeOfPentrationList().then((data) => data?.payload.data)
   );
-  const { data: degreeOfPentrationDataList, isLoading: degreeOfPentrationIsloading } = useSWR(
-    ['degree-of-pentration-list'],
-    () => productService.degreeOfPentrationList().then((data) => data?.payload.data)
+  const {
+    data: ingredientDataList,
+    isLoading: ingredientIsloading,
+    mutate: ingredientDataMutate,
+  } = useSWR(['ingredient-list'], () =>
+    productService.ingredientList().then((data) => data?.payload.data)
   );
-  const { data: ingredientDataList, isLoading: ingredientIsloading } = useSWR(
-    ['ingredient-list'],
-    () => productService.ingredientList().then((data) => data?.payload.data)
-  );
-  const { data: applicationSiteDataList, isLoading: applicationSiteListIsloading } = useSWR(
-    ['application-site-list'],
-    () => productService.applicationSiteList().then((data) => data?.payload.data)
+  const {
+    data: applicationSiteDataList,
+    isLoading: applicationSiteListIsloading,
+    mutate: applicationSiteListMutate,
+  } = useSWR(['application-site-list'], () =>
+    productService.applicationSiteList().then((data) => data?.payload.data)
   );
 
   const brandOptions =
@@ -87,13 +104,17 @@ export default function MeasureForm({
       key: 'brand',
       label: 'Select brand',
       type: 'select',
+      endPoint: EAPI.BRAND,
       options: brandOptions,
       isLoading: brandIsloading,
+      mutate: brandMutate,
     },
     {
       key: 'degreeOfPenetration',
       label: 'Select degree of pentration',
       type: 'select',
+      endPoint: EAPI.DEGREE_OF_PENTRATION,
+      mutate: degreeOfPentrationMutate,
       options: degreeOptions,
       isLoading: degreeOfPentrationIsloading,
     },
@@ -101,6 +122,9 @@ export default function MeasureForm({
       key: 'ingredients',
       label: 'Select ingredients',
       type: 'select',
+      endPoint: EAPI.INGREDIENT,
+      mutate: ingredientDataMutate,
+
       isMulti: true,
       options: ingredientOptions,
       isLoading: ingredientIsloading,
@@ -109,6 +133,9 @@ export default function MeasureForm({
       key: 'applicationSite',
       label: 'Select application site',
       type: 'select',
+      endPoint: EAPI.APPLICATION_SITE,
+      mutate: applicationSiteListMutate,
+
       options: applicationSiteOptions,
       isLoading: applicationSiteListIsloading,
     },
@@ -138,7 +165,18 @@ export default function MeasureForm({
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
           {fromField.map(
-            ({ key, label, type, placeholder, min, options, isLoading, isMulti }: any) => (
+            ({
+              key,
+              label,
+              type,
+              placeholder,
+              min,
+              options,
+              isLoading,
+              isMulti,
+              endPoint,
+              mutate,
+            }: any) => (
               <FormField
                 key={key}
                 control={form.control}
@@ -160,7 +198,7 @@ export default function MeasureForm({
                             <Button
                               onClick={() => {
                                 setOpenAddModel(true);
-                                setOpenAddModelKey(key);
+                                setOpenAddModelKey({ label, endPoint, mutate });
                               }}
                               className="w-fit"
                               variant="tertiary"
@@ -215,7 +253,9 @@ export default function MeasureForm({
       <MainModal
         open={openAddModel}
         onOpenChange={() => setOpenAddModel(false)}
-        children={<div>{openAddModelKey}</div>}
+        children={
+          <AddModelPopUp modelKeyName={openAddModelKey} setOpenAddModel={setOpenAddModel} />
+        }
       />
     </div>
   );

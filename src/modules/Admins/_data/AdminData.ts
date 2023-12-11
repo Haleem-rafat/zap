@@ -1,5 +1,5 @@
 // Define a type for actions
-export type PermissionAction = 'create' | 'read' | 'update' | 'delete';
+export type PermissionAction = 'create' | 'read' | 'update' | 'delete' | 'Select Row';
 
 // Define a type for a category with its available actions
 export type PermissionCategory = {
@@ -41,42 +41,42 @@ export const formFields = [
 export const permissions: PermissionCategory[] = [
   {
     name: 'admins',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'adminRoles',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'appVersions',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'users',
-    actions: ['read', 'update', 'delete'],
+    actions: ['read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'clinics',
-    actions: ['read', 'update', 'delete'],
+    actions: ['read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'products',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'categories',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'orders',
-    actions: ['read', 'update'],
+    actions: ['read', 'update', 'Select Row'],
   },
   {
     name: 'cities',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
   {
     name: 'countries',
-    actions: ['create', 'read', 'update', 'delete'],
+    actions: ['create', 'read', 'update', 'delete', 'Select Row'],
   },
 ];

@@ -112,10 +112,44 @@ export default function AdminsForm({
     return defaultPermissions;
   }
 
+  const handleSelectRow = (field) => {
+    const setTrueValues = {
+      create: true,
+      delete: true,
+      read: true,
+      update: true,
+    };
+    const setFalseValues = {
+      create: false,
+      delete: false,
+      read: false,
+      update: false,
+    };
+    const fieldName = field.name.split('.')[1];
+
+    let permissionsValue = form.getValues('permissions');
+    permissionsValue = {
+      ...permissionsValue,
+      [fieldName]: field.value ? setFalseValues : setTrueValues,
+    };
+
+    form.setValue('permissions', permissionsValue);
+  };
   const handelOnSubmit = (values) => {
     setIsLoading(true);
-    const id = values.roleId.value;
-    const fullData = { ...values, roleId: id };
+    const { permissions, ...otherValues } = values;
+    const filteredPermissions = { ...permissions };
+
+    Object.keys(filteredPermissions).forEach((nestedObject) => {
+      delete filteredPermissions[nestedObject]['Select Row'];
+    });
+
+    const fullData = {
+      ...otherValues,
+      permissions: filteredPermissions,
+      roleId: otherValues?.roleId?.value,
+    };
+
     adminService;
     const api = adminId
       ? adminService.editAdmin(adminId, fullData)
@@ -152,7 +186,7 @@ export default function AdminsForm({
   }, []);
 
   const renderPermissionFields = (permission: PermissionCategory) => {
-    const orderedActions = ['create', 'read', 'update', 'delete'];
+    const orderedActions = ['create', 'read', 'update', 'delete', 'Select Row'];
 
     return (
       <>
@@ -165,7 +199,13 @@ export default function AdminsForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Switch checked={field.value as boolean} onCheckedChange={field.onChange} />
+                      <Switch
+                        checked={field.value as boolean}
+                        onCheckedChange={field.onChange}
+                        onClick={() => {
+                          action === 'Select Row' && handleSelectRow(field);
+                        }}
+                      />
                     </FormControl>
                   </FormItem>
                 )}
@@ -233,6 +273,7 @@ export default function AdminsForm({
                       } cursor-pointer`}>
                       {isSelectAll ? 'deselect all' : 'Select All'}
                     </TableHead>
+
                     {permissions[0].actions.map((action) => (
                       <TableHead className="capitalize" key={action}>
                         {action}

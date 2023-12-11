@@ -89,7 +89,7 @@ export default function AdminsForm({
   const adminShcima = adminId ? adminService.edditAdminSchema : adminService.addAdminSchema;
 
   const form = useForm({
-    resolver: yupResolver(adminShcima),
+    // resolver: yupResolver(adminShcima),
     defaultValues: {
       roleId: null,
       firstName: '',
@@ -112,36 +112,40 @@ export default function AdminsForm({
     return defaultPermissions;
   }
 
-  const handleSelectRow = (field) => {
-    const setTrueValues = {
-      create: true,
-      delete: true,
-      read: true,
-      update: true,
-    };
-    const setFalseValues = {
-      create: false,
-      delete: false,
-      read: false,
-      update: false,
-    };
-    const fieldName = field.name.split('.')[1];
+  const actions = permissions.flatMap((permission) => permission.actions);
 
+  const setTrueValues = Object.fromEntries(actions.map((action) => [action, true]));
+  const setFalseValues = Object.fromEntries(actions.map((action) => [action, false]));
+  const handleSelectRow = (field) => {
+    const fieldName = field.name.split('.')[1];
     let permissionsValue = form.getValues('permissions');
+
+    // Set the new values for the selected category
     permissionsValue = {
       ...permissionsValue,
       [fieldName]: field.value ? setFalseValues : setTrueValues,
     };
 
-    form.setValue('permissions', permissionsValue);
+    // Filter the permissionsValue to include only the actions present in your permissions data
+    const filteredPermissionsValue = {};
+    permissions.forEach((permission) => {
+      filteredPermissionsValue[permission.name] = {};
+      permission.actions.forEach((action) => {
+        filteredPermissionsValue[permission.name][action] =
+          permissionsValue[permission.name][action];
+      });
+    });
+
+    form.setValue('permissions', filteredPermissionsValue);
   };
+
   const handelOnSubmit = (values) => {
     setIsLoading(true);
     const { permissions, ...otherValues } = values;
     const filteredPermissions = { ...permissions };
 
     Object.keys(filteredPermissions).forEach((nestedObject) => {
-      delete filteredPermissions[nestedObject]['Select Row'];
+      delete filteredPermissions[nestedObject]['selectRow'];
     });
 
     const fullData = {
@@ -173,20 +177,28 @@ export default function AdminsForm({
     setIsSelectAll(!isSelectAll);
     form.setValue('permissions', getDefaultPermissions(!isSelectAll));
   };
-  useEffect(() => {
-    form.setValue('firstName', adminData?.firstName),
-      form.setValue('lastName', adminData?.firstName),
-      form.setValue('roleId', { label: adminData?.role?.name, value: adminData?.role?._id }),
-      form.setValue('email', adminData?.email);
-    form.setValue('permissions', adminData?.permissions);
-  }, [adminData]);
 
+  useEffect(() => {
+    form.setValue('firstName', adminData?.firstName);
+    form.setValue('lastName', adminData?.firstName);
+    form.setValue('roleId', { label: adminData?.role?.name, value: adminData?.role?._id });
+    form.setValue('email', adminData?.email);
+    form.setValue('permissions', adminData?.permissions);
+
+    const updatedPermissions = { ...adminData?.permissions };
+    Object.keys(updatedPermissions).forEach((permission) => {
+      const isAllTrue = Object.values(updatedPermissions[permission]).every(
+        (value) => value === true
+      );
+      form.setValue(`permissions.${permission}.selectRow` as any, isAllTrue || false);
+    });
+  }, [adminData]);
   useEffect(() => {
     form.reset();
   }, []);
 
   const renderPermissionFields = (permission: PermissionCategory) => {
-    const orderedActions = ['create', 'read', 'update', 'delete', 'Select Row'];
+    const orderedActions = ['create', 'read', 'update', 'delete', 'selectRow'];
 
     return (
       <>
@@ -203,7 +215,7 @@ export default function AdminsForm({
                         checked={field.value as boolean}
                         onCheckedChange={field.onChange}
                         onClick={() => {
-                          action === 'Select Row' && handleSelectRow(field);
+                          action === 'selectRow' && handleSelectRow(field);
                         }}
                       />
                     </FormControl>

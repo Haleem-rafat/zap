@@ -1,36 +1,23 @@
-import {
-  Dispatch,
-  ReactComponentElement,
-  ReactNode,
-  SetStateAction,
-  useEffect,
-  useState,
-} from 'react';
-import { useForm } from 'react-hook-form';
-import { Button, MinaSelect, TostMessage } from '@UI/index';
-import adminService from '@services/admin.service';
-import { AxiosError } from 'axios';
-import { ICustomError, IResponsePayload } from '@app/api/api-types';
-import { toast } from 'react-toastify';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import useSWR, { KeyedMutator } from 'swr';
-import { IAdminPermissions, IadminList } from '@servicesTypes/admin.types';
-import { yupResolver } from '@hookform/resolvers/yup';
-import rolesService from '@services/roles.service';
-import { IRoleList } from '@servicesTypes/role.types';
 import { useSearchParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
+
+import adminService from '@services/admin.service';
+import rolesService from '@services/roles.service';
+import { IAdminPermissions, IadminList } from '@servicesTypes/admin.types';
+import { ICustomError, IResponsePayload } from '@app/api/api-types';
+import { IRoleList } from '@servicesTypes/role.types';
+
+import { AxiosError } from 'axios';
+import useSWR, { KeyedMutator } from 'swr';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+import { Button, MinaSelect, TostMessage } from '@UI/index';
 import { PermissionCategory, formFields, permissions } from '../_data/AdminData';
 import AdminFormSkeleton from './AdminFormSkeleton';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shadecn/components/ui/form';
-import { Input } from '@/shadecn/components/ui/input';
-import { Switch } from '@/shadecn/components/ui/switch';
+
 import {
   Table,
   TableBody,
@@ -39,9 +26,18 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import { Switch } from '@/shadecn/components/ui/switch';
+import { Input } from '@/shadecn/components/ui/input';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/shadecn/components/ui/form';
 
 interface IAdminsFormProps {
-  openAdminsSheet: boolean;
   setOpenAdminsSheet: Dispatch<SetStateAction<boolean>>;
   adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
 }
@@ -55,15 +51,11 @@ export interface IAdmin {
   _id: string;
 }
 
-export default function AdminsForm({
-  openAdminsSheet,
-  setOpenAdminsSheet,
-  adminMutate,
-}: IAdminsFormProps) {
+export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsFormProps) {
   const [isloading, setIsLoading] = useState(false);
   const [isSelectAll, setIsSelectAll] = useState(false);
   const { i18n } = useTranslation();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const lang = i18n.language as 'en' | 'ar';
   const { data: roleDataList, isLoading: roleIsloading } = useSWR(['roles-list'], () =>
     rolesService.rolesList({ page: 1, limit: 20 }).then((data) => data?.payload.data as IRoleList[])
@@ -76,11 +68,7 @@ export default function AdminsForm({
       value: role?._id,
     }));
   const adminId = searchParams.get('adminId');
-  const {
-    data: adminData,
-    isLoading: adminIsloading,
-    mutate: adminDataMutate,
-  } = useSWR(
+  const { data: adminData, isLoading: adminIsloading } = useSWR(
     ['get-admin-byId', adminId],
     () =>
       adminId && adminService.getAdminById(adminId).then(({ payload }) => payload.data as IAdmin)
@@ -89,7 +77,7 @@ export default function AdminsForm({
   const adminShcima = adminId ? adminService.edditAdminSchema : adminService.addAdminSchema;
 
   const form = useForm({
-    // resolver: yupResolver(adminShcima),
+    resolver: yupResolver(adminShcima),
     defaultValues: {
       roleId: null,
       firstName: '',

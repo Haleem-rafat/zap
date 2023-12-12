@@ -20,7 +20,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/componen
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function Products() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [openProducSheet, setOpenProductSheet] = useState(false);
   const [indexPage, setIndexPage] = useState<number>(1);
 

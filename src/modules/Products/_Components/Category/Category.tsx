@@ -55,6 +55,12 @@ export default function CategoryProduct({
   );
 
   const handelOnSelect = () => {
+    if (!categoryId) {
+      // Display an error message or take appropriate action for category not selected
+      toast.error(<TostMessage errorList={['Please select a category']} />);
+      return;
+    }
+
     setIsloading(true);
     setProductsData({ ...productsData, categoryId: categoryId });
     const body = {
@@ -156,6 +162,7 @@ export default function CategoryProduct({
             className="h-[48px]"
             onClick={() => {
               prevStep();
+              setProductsData(productsData);
             }}>
             Back to measure
           </Button>

@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Input } from '@/shadecn/components/ui/input';
 import { Form, FormField, FormItem, FormLabel, FormMessage } from '@/shadecn/components/ui/form';
 
-const AddModelPopUp = ({ modelKeyName, setOpenAddModel }) => {
+const AddOptionsForm = ({ modelKeyName, setOpenAddModel }): JSX.Element => {
   const [isLoading, setIsloading] = useState(false);
   const lang = i18n.language as 'en' | 'ar';
 
@@ -17,16 +17,16 @@ const AddModelPopUp = ({ modelKeyName, setOpenAddModel }) => {
 
   const formFields = [
     {
-      key: 'ar',
-      label: 'Arabic Name',
-      type: 'text',
-      placeholder: 'Enter Arabic Name',
-    },
-    {
       key: 'en',
       label: 'English Name',
       type: 'text',
       placeholder: 'Enter English Name',
+    },
+    {
+      key: 'ar',
+      label: 'Arabic Name',
+      type: 'text',
+      placeholder: 'Enter Arabic Name',
     },
   ];
 
@@ -76,4 +76,4 @@ const AddModelPopUp = ({ modelKeyName, setOpenAddModel }) => {
   );
 };
 
-export default AddModelPopUp;
+export default AddOptionsForm;

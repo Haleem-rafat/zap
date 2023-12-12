@@ -28,6 +28,10 @@ export default function ProductsSheerContent({
     setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
   };
 
+  console.log('====================================');
+  console.log({ productsData });
+  console.log('====================================');
+
   const componentsSteps = [
     <ProductForm
       key="ProductFormrInfo"

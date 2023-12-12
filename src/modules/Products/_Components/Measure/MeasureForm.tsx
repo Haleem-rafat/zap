@@ -1,13 +1,13 @@
 import { Button, MainModal, MinaSelect } from '@UI/index';
+import { EAPI } from '@constants/endpoints';
+import { yupResolver } from '@hookform/resolvers/yup';
 import productService from '@services/product.service';
 import { IProductStoredData } from '@servicesTypes/product.type';
 import { Dispatch, SetStateAction, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import AddModelPopUp from '@UI/AddModelPopUp/AddModelPopUp';
-import { EAPI } from '@constants/endpoints';
+import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
   FormControl,
@@ -16,7 +16,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
-import { Input } from '@/shadecn/components/ui/input';
+import AddOptionsForm from '@/modules/Products/_Components/Measure/AddOptionsForm';
 
 interface IMeasureFormProps {
   nextStep: () => void;
@@ -124,7 +124,6 @@ export default function MeasureForm({
       type: 'select',
       endPoint: EAPI.INGREDIENT,
       mutate: ingredientDataMutate,
-
       isMulti: true,
       options: ingredientOptions,
       isLoading: ingredientIsloading,
@@ -135,14 +134,13 @@ export default function MeasureForm({
       type: 'select',
       endPoint: EAPI.APPLICATION_SITE,
       mutate: applicationSiteListMutate,
-
       options: applicationSiteOptions,
       isLoading: applicationSiteListIsloading,
     },
   ];
 
   const handelOnSubmit = (values) => {
-    setProductsData(() => ({ ...values, ...productsData }));
+    setProductsData(() => ({ ...productsData, ...values }));
     nextStep();
   };
 
@@ -237,6 +235,7 @@ export default function MeasureForm({
                 className="h-[48px]"
                 onClick={() => {
                   prevStep();
+                  setProductsData(productsData);
                 }}>
                 Back to Info
               </Button>
@@ -248,15 +247,9 @@ export default function MeasureForm({
         </form>
       </Form>
 
-      {/* TODO: */}
-
-      <MainModal
-        open={openAddModel}
-        onOpenChange={() => setOpenAddModel(false)}
-        children={
-          <AddModelPopUp modelKeyName={openAddModelKey} setOpenAddModel={setOpenAddModel} />
-        }
-      />
+      <MainModal open={openAddModel} onOpenChange={() => setOpenAddModel(false)}>
+        <AddOptionsForm modelKeyName={openAddModelKey} setOpenAddModel={setOpenAddModel} />
+      </MainModal>
     </div>
   );
 }

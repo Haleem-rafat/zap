@@ -49,7 +49,7 @@ export default function ProductForm({
   });
 
   const handelOnSubmit = (values) => {
-    setProductsData(() => ({ productsData, ...values }));
+    setProductsData(() => ({ ...productsData, ...values }));
     nextStep();
   };
 

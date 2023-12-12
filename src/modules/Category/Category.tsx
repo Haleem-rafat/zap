@@ -38,10 +38,16 @@ export default function Category() {
   const [indexPage, setIndexPage] = useState<number>(1);
 
   const categoryId = searchParams.get('categoryId');
+  const search = searchParams.get('search');
 
-  const fetchCategoryList = (_, { arg }: { arg: { status: string } }) => {
+  const fetchCategoryList = (_, { arg }: { arg: { status?: string; search?: string } }) => {
     return categoryService
-      .categoryList({ page: indexPage, limit: 20, status: arg?.status ? arg.status : undefined })
+      .categoryList({
+        search: arg?.search ? arg.search : undefined,
+        page: indexPage,
+        limit: 20,
+        status: arg?.status ? arg.status : undefined,
+      })
       .then(({ payload }) => payload);
   };
 
@@ -49,7 +55,7 @@ export default function Category() {
     data: categoryDataList,
     isMutating: categoryloading,
     trigger: categoryMutate,
-  } = useSWRMutation(['category-list', indexPage, status], fetchCategoryList);
+  } = useSWRMutation(['category-list', indexPage, status, search], fetchCategoryList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     categoryDataList,
@@ -87,8 +93,9 @@ export default function Category() {
   };
 
   useEffect(() => {
-    categoryMutate();
-  }, []);
+    categoryMutate({ search: search });
+  }, [search]);
+
   useEffect(() => {
     !openCategorySheet && setSearchParams({});
   }, [openCategorySheet]);

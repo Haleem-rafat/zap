@@ -79,7 +79,7 @@ export default function PopOverMenuAdmins({
         </Popover.Content>
       </Popover.Root>
 
-      <MainModal open={showDeletModal} onClose={() => setShowDeleteModal(false)}>
+      <MainModal open={showDeletModal} onOpenChange={() => setShowDeleteModal(false)}>
         <div className=" text-center ">
           <BiSolidError className="mx-auto text-red-500" size={80} />
           <div className="text-center">

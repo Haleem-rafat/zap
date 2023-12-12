@@ -2,11 +2,12 @@ import { useAppSelector } from '@hooks';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Navigate, Outlet, useLoaderData } from 'react-router-dom';
+import { Navigate, Outlet, useLoaderData, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@constants/routes';
 import { UserLoginDropDowen } from '@UI/index';
 import adminService from '@services/admin.service';
 import useSWR from 'swr';
+import { HiOutlineMagnifyingGlass } from 'react-icons/hi2';
 import { selectAuth } from './store/slices/auth.slice';
 import SidebarLayouts from './shared/Layouts/SidebarLayouts';
 import { IAdmin } from './modules/Admins/_Components/AdminsForm';
@@ -14,6 +15,7 @@ import { IAdmin } from './modules/Admins/_Components/AdminsForm';
 const App = (): React.ReactElement => {
   const { i18n } = useTranslation();
   const auth = useAppSelector(selectAuth);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const { _id } = JSON.parse(localStorage.getItem('zap-user'));
   const {
@@ -25,7 +27,6 @@ const App = (): React.ReactElement => {
       payload.data as IAdmin;
     });
   });
-  console.log(adminData);
 
   useEffect(() => {
     document.documentElement.dir = i18n.dir();
@@ -37,7 +38,15 @@ const App = (): React.ReactElement => {
   return (
     <div>
       <SidebarLayouts />
-      <div className="ml-[270px] flex justify-end bg-white py-6">
+      <div className="ml-[270px] flex items-center justify-between bg-white py-6">
+        <div className="mx-8 flex h-[44px] w-[444px] items-center overflow-hidden rounded-xl bg-[#F6F6F696] px-2 ">
+          <HiOutlineMagnifyingGlass size={20} />
+          <input
+            onChange={(e) => setSearchParams({ search: e?.target?.value })}
+            placeholder="Search"
+            className="flex-grow border-none bg-transparent outline-0 ring-0 focus-within:ring-0"
+          />
+        </div>
         <div>
           <UserLoginDropDowen
             name={`${auth?.firstName} ${auth?.lastName}`}

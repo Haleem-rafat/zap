@@ -1,11 +1,14 @@
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { Stepper } from '@UI/index';
-import { KeyedMutator } from 'swr';
+import useSWR, { KeyedMutator } from 'swr';
 import { IResponsePayload } from '@app/api/api-types';
 import { IProductList, IProductStoredData } from '@servicesTypes/product.type';
+import { useSearchParams } from 'react-router-dom';
+import productService from '@services/product.service';
 import MeasureForm from '../Measure/MeasureForm';
 import CategoryProduct from '../Category/Category';
 import ProductForm from './ProductForm';
+import AdminFormSkeleton from '@/modules/Admins/_Components/AdminFormSkeleton';
 
 interface IProductsSheerContentProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
@@ -16,9 +19,11 @@ export default function ProductsSheerContent({
   setOpenProductSheet,
   productMutate,
 }: IProductsSheerContentProps): JSX.Element {
-  const [productsData, setProductsData] = useState<IProductStoredData>();
+  const [searchParams] = useSearchParams();
+  const [productsData, setProductsData] = useState<IProductStoredData | null>(null);
   const [step, setStep] = useState<number>(0);
 
+  const productId = searchParams.get('productId');
   const stepperDate = [{ name: 'Info' }, { name: 'Measure' }, { name: 'Category' }];
 
   const prevStep = (): void => {
@@ -28,9 +33,53 @@ export default function ProductsSheerContent({
     setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
   };
 
-  console.log('====================================');
-  console.log({ productsData });
-  console.log('====================================');
+  const {
+    data: productIdByIdData,
+    isLoading: productIdIsLoading,
+    mutate: productIdMutate,
+  } = useSWR(
+    ['product-by-id', productId],
+    () =>
+      productId &&
+      productService.productById(productId).then(({ payload }) => payload?.data as IProductList)
+  );
+
+  useEffect(() => {
+    if (productIdByIdData && productId) {
+      setProductsData({
+        titleEn: productIdByIdData?.title?.en,
+        titleAr: productIdByIdData?.title?.ar,
+        descriptionEn: productIdByIdData?.description?.en,
+        descriptionAr: productIdByIdData?.description?.ar,
+        price: productIdByIdData?.price,
+        quantityInStock: productIdByIdData?.quantityInStock,
+        weight: productIdByIdData?.weight,
+        weightUnit: productIdByIdData?.weightUnit,
+        currency: productIdByIdData?.currency,
+        images: productIdByIdData?.images?.map((e) => e),
+        video: productIdByIdData?.video,
+        applicationSite: {
+          label: productIdByIdData?.applicationSite?.name?.en,
+          value: productIdByIdData?.applicationSite?._id,
+        },
+        brand: { label: productIdByIdData?.brand?.name?.en, value: productIdByIdData?.brand?._id },
+        degreeOfPenetration: {
+          label: productIdByIdData?.degreeOfPenetration?.name?.en,
+          value: productIdByIdData?.degreeOfPenetration?._id,
+        },
+        ingredients: productIdByIdData?.ingredients?.map((e) => ({
+          label: e?.name?.en,
+          value: e?._id,
+        })),
+        categoryId: productIdByIdData?.category?._id,
+        hyperLink: productIdByIdData?.hyperLink,
+      });
+    }
+  }, [productIdByIdData]);
+
+  useEffect(() => {
+    productIdMutate();
+  }, [productId]);
 
   const componentsSteps = [
     <ProductForm
@@ -58,10 +107,18 @@ export default function ProductsSheerContent({
     />,
   ];
 
+  if (productIdIsLoading && !productsData) return <AdminFormSkeleton />;
+
   return (
-    <div className=" h-[calc(100vh] mt-6 overflow-hidden ">
+    <div className="h-[calc(100vh] mt-6 overflow-hidden">
       <Stepper active={step} stepperDate={stepperDate} />
-      <div className=" h-[calc(100vh-100px)] ">{componentsSteps[step] ?? componentsSteps[0]}</div>
+      <div className="h-[calc(100vh-100px)]">
+        {(!productsData && !productId) || (productsData && productId) ? (
+          componentsSteps[step] ?? componentsSteps[0]
+        ) : (
+          <AdminFormSkeleton />
+        )}
+      </div>
     </div>
   );
 }

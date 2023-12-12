@@ -19,6 +19,8 @@ export interface IProductList {
   ingredients: IIngredient[];
   dynamicLink: string;
   createdAt: string;
+  video?: string;
+  hyperLink?: string;
 }
 
 export interface IApplicationSite {
@@ -52,6 +54,7 @@ export interface IProductStoredData {
   currency?: string;
   images?: string[];
   video?: string;
+  hyperLink?: string;
 
   applicationSite?: IOption;
   brand?: IOption;

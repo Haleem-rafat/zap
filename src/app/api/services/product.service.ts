@@ -33,8 +33,17 @@ class ProductService {
     return data;
   }
 
+  public async productById(productId): Promise<ICustomResponse<IProductList>> {
+    const { data } = await api.get(`${EAPI.PRODUCT_DETAILS}/${productId}`);
+    return data;
+  }
+
   public async addNewproduct(body) {
     const { data } = await api.post(EAPI.PRODUCT, body);
+    return data;
+  }
+  public async editProduct(productId, body) {
+    const { data } = await api.patch(`${EAPI.PRODUCT_DETAILS}/${productId}`, body);
     return data;
   }
 
@@ -61,10 +70,6 @@ class ProductService {
     return data;
   }
 
-
-
-
-
   /* API SCHEMAS */
   public addInfoProductSchemas = Yup.object().shape({
     titleEn: Yup.string().trim().required('English title can not be empty'),
@@ -75,6 +80,7 @@ class ProductService {
     currency: Yup.string().trim().required('Currency can not be empty'),
     images: Yup.array().required('Images can not be empty'),
     video: Yup.string().notRequired(),
+    hyperLink: Yup.string().trim().notRequired(),
   });
   public addMeasureProductSchemas = Yup.object().shape({
     quantityInStock: Yup.number().required('Quantity in stock can not be empty'),

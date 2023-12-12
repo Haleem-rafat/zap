@@ -25,6 +25,7 @@ export enum EAPI {
 
   // product
   PRODUCT = '/products/admin/product',
+  PRODUCT_DETAILS = '/products/admin/product/details',
   PRODUCT_PRE_SIGNED_URL = '/products/admin/product/pre-signed-url',
 
   // brand

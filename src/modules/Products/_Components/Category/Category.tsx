@@ -11,6 +11,8 @@ import { AxiosError } from 'axios';
 import { ICustomError, IResponsePayload } from '@app/api/api-types';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+import CategoryListSkeleton from './categoryListSkeleton';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 interface ICategoryProductProps {
@@ -30,10 +32,12 @@ export default function CategoryProduct({
 }: ICategoryProductProps) {
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
-
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isloading, setIsloading] = useState(false);
   const [categoryId, setCategoryId] = useState<string>();
   const [indexPage, setIndexPage] = useState<number>(1);
+
+  const productId = searchParams.get('productId');
 
   const fetchRolesList = () => {
     return categoryService
@@ -56,11 +60,9 @@ export default function CategoryProduct({
 
   const handelOnSelect = () => {
     if (!categoryId) {
-      // Display an error message or take appropriate action for category not selected
       toast.error(<TostMessage errorList={['Please select a category']} />);
       return;
     }
-
     setIsloading(true);
     setProductsData({ ...productsData, categoryId: categoryId });
     const body = {
@@ -85,8 +87,11 @@ export default function CategoryProduct({
       weightUnit: productsData?.weightUnit,
       currency: productsData?.currency,
     };
-    productService
-      .addNewproduct(body)
+
+    const api = productId
+      ? productService.editProduct(productId, body)
+      : productService.addNewproduct(body);
+    api
       .then(() => {
         productMutate();
         setProductsData(null);
@@ -105,7 +110,7 @@ export default function CategoryProduct({
 
   useEffect(() => {
     setCategoryId(productsData?.categoryId);
-  }, []);
+  }, [productsData, productId]);
 
   return (
     <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
@@ -113,35 +118,39 @@ export default function CategoryProduct({
         dataLength={dataList?.length || 0}
         next={handleLoadMore}
         hasMore={hasMore}
-        loader={<div></div>}
+        loader={<CategoryListSkeleton />}
         scrollableTarget="scrollableDiv">
-        {(dataList as ICategoryList[]).map((Category) => (
-          <div
-            className={classNames(
-              { 'border-primary-Variant': categoryId === Category?._id },
-              'my-4 rounded-2xl border-2 p-4'
-            )}
-            key={Category?._id}
-            onClick={() => {
-              setCategoryId(Category?._id);
-            }}>
-            <div className="flex cursor-pointer items-center gap-5">
-              <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="2xl" />
-              <div className="">
-                <div className="flex gap-5">
-                  <p className="text-sm text-Grey-500">English name:</p>
-                  <p className="text-sm text-Grey-900">{Category?.name?.en}</p>
-                </div>
-                <div className="flex gap-5">
-                  <p className="text-sm text-Grey-500">Arabic name:</p>
-                  <p className="text-sm text-Grey-900">{Category?.name?.ar}</p>
+        {(dataList as ICategoryList[]).map((Category) => {
+          return (
+            <div
+              key={Category?._id}
+              className={classNames(
+                {
+                  'border-primary-Variant': categoryId === Category?._id,
+                },
+                'my-4 rounded-2xl border-2 p-4'
+              )}
+              onClick={() => {
+                setCategoryId(Category?._id);
+              }}>
+              <div className="flex cursor-pointer items-center gap-5">
+                <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="2xl" />
+                <div className="">
+                  <div className="flex gap-5">
+                    <p className="text-sm text-Grey-500">English name:</p>
+                    <p className="text-sm text-Grey-900">{Category?.name?.en}</p>
+                  </div>
+                  <div className="flex gap-5">
+                    <p className="text-sm text-Grey-500">Arabic name:</p>
+                    <p className="text-sm text-Grey-900">{Category?.name?.ar}</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
 
-        {categoryloading && <div></div>}
+        {categoryloading && <CategoryListSkeleton />}
       </InfiniteScroll>
       <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
         <div>
@@ -171,7 +180,7 @@ export default function CategoryProduct({
             type="submit"
             className="h-[48px]"
             onClick={() => handelOnSelect()}>
-            submit
+            {productId ? 'Edit' : 'Submit'}
           </Button>
         </div>
       </div>

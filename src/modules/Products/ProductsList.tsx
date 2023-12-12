@@ -1,12 +1,12 @@
-import { useState } from 'react';
 import { Button, MainAvatar } from '@UI/index';
+import productService from '@services/product.service';
+import { IProductList } from '@servicesTypes/product.type';
+import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
-import productService from '@services/product.service';
-import { IProductList } from '@servicesTypes/product.type';
-import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
 import PopOverMenuProducts from './_Components/Products/PopOverMenuProducts';
+import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
 import ProductsSheerContent from './_Components/Products/ProductsSheerContent';
 import {
   Table,
@@ -20,7 +20,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/componen
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function Products() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [openProducSheet, setOpenProductSheet] = useState(false);
   const [indexPage, setIndexPage] = useState<number>(1);
 
@@ -44,6 +44,12 @@ export default function Products() {
     setIndexPage,
     productloading
   );
+
+  useEffect(() => {
+    if (openProducSheet === false) {
+      setSearchParams({});
+    }
+  }, [openProducSheet]);
 
   return (
     <div>

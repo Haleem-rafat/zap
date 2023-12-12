@@ -9,13 +9,12 @@ import { ICustomError, IResponsePayload } from '@app/api/api-types';
 
 import { AxiosError } from 'axios';
 import useSWR, { KeyedMutator } from 'swr';
-import rolesService from '@services/roles.service';
-import { IRoleList } from '@servicesTypes/role.types';
 
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useSearchParams } from 'react-router-dom';
 import categoryService from '@services/category.service';
 import { ICategoryList } from '@servicesTypes/category.types';
+import { useSearchParams } from 'react-router-dom';
+import { Skeleton } from '@/shadecn/components/ui/skeleton';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -25,7 +24,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
-import { Skeleton } from '@/shadecn/components/ui/skeleton';
 
 interface ICategoryFormProps {
   setOpenCategorySheet: Dispatch<SetStateAction<boolean>>;

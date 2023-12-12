@@ -99,7 +99,6 @@ export default function MeasureForm({
     }));
 
   const fromField = [
-    ...productService.measureFormFields,
     {
       key: 'brand',
       label: 'Select brand',
@@ -137,6 +136,7 @@ export default function MeasureForm({
       options: applicationSiteOptions,
       isLoading: applicationSiteListIsloading,
     },
+    ...productService.measureFormFields,
   ];
 
   const handelOnSubmit = (values) => {

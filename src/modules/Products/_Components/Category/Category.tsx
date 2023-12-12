@@ -12,6 +12,7 @@ import { ICustomError, IResponsePayload } from '@app/api/api-types';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { HiOutlineMagnifyingGlass } from 'react-icons/hi2';
 import CategoryListSkeleton from './categoryListSkeleton';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
@@ -35,13 +36,14 @@ export default function CategoryProduct({
   const [searchParams, setSearchParams] = useSearchParams();
   const [isloading, setIsloading] = useState(false);
   const [categoryId, setCategoryId] = useState<string>();
+  const [serchName, setSerchName] = useState<string>();
   const [indexPage, setIndexPage] = useState<number>(1);
 
   const productId = searchParams.get('productId');
 
   const fetchRolesList = () => {
     return categoryService
-      .categoryList({ page: indexPage, limit: 20, status: 'active' })
+      .categoryList({ page: indexPage, limit: 20, status: 'active', search: serchName })
       .then(({ payload }) => payload);
   };
 
@@ -49,7 +51,7 @@ export default function CategoryProduct({
     data: categoryDataList,
     isLoading: categoryloading,
     mutate: categoryMutate,
-  } = useSWR(['category-list', indexPage], fetchRolesList);
+  } = useSWR(['category-list', indexPage, serchName], fetchRolesList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     categoryDataList,
@@ -114,6 +116,14 @@ export default function CategoryProduct({
 
   return (
     <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+      <div className="flex h-[44px] w-full items-center overflow-hidden rounded-xl bg-[#F6F6F696] px-2 ">
+        <HiOutlineMagnifyingGlass size={20} />
+        <input
+          onChange={(e) => setSerchName(e?.target?.value)}
+          placeholder="Search"
+          className="flex-grow border-none bg-transparent outline-0 ring-0 focus-within:ring-0"
+        />
+      </div>
       <InfiniteScroll
         dataLength={dataList?.length || 0}
         next={handleLoadMore}

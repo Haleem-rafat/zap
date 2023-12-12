@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
+import { Select } from '@radix-ui/react-select';
 import PopOverMenuProducts from './_Components/Products/PopOverMenuProducts';
 import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
 import ProductsSheerContent from './_Components/Products/ProductsSheerContent';
@@ -18,6 +19,13 @@ import {
 } from '@/shadecn/components/ui/table';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import {
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shadecn/components/ui/select';
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -45,10 +53,31 @@ export default function Products() {
     productloading
   );
 
-  useEffect(() => {
-    if (openProducSheet === false) {
-      setSearchParams({});
+  const stateValue = [
+    {
+      value: 'ARCHIVE',
+      label: 'Archive',
+    },
+    {
+      value: 'UNARCHIVE',
+      label: 'Un Archive',
+    },
+  ];
+
+  const handelCategoryStatus = (value, id) => {
+    if (value === 'ARCHIVE') {
+      productService.archiveProduct(id).then(() => {
+        productMutate();
+      });
+    } else if (value === 'UNARCHIVE') {
+      productService.unArchiveProduct(id).then(() => {
+        productMutate();
+      });
     }
+  };
+
+  useEffect(() => {
+    !openProducSheet && setSearchParams({});
   }, [openProducSheet]);
 
   return (
@@ -75,6 +104,7 @@ export default function Products() {
                 <TableHead>Brand</TableHead>
                 <TableHead>Price</TableHead>
                 <TableHead>Stoke</TableHead>
+                <TableHead>Status</TableHead>
                 <TableHead>Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -93,6 +123,24 @@ export default function Products() {
                   <TableCell>{product?.brand.name?.en}</TableCell>
                   <TableCell>{product?.price + product?.currency}</TableCell>
                   <TableCell>{product?.quantityInStock}</TableCell>
+                  <TableCell>
+                    <Select
+                      defaultValue={product.isArchived ? stateValue[0].value : stateValue[1].value}
+                      onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
+                      <SelectTrigger className="w-[150px]">
+                        <SelectValue placeholder="Select state" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {stateValue?.map((e) => (
+                            <SelectItem key={e?.value} value={e?.value}>
+                              {e?.label}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
                   <TableCell>
                     <PopOverMenuProducts
                       productId={product._id}

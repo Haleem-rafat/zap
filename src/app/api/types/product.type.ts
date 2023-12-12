@@ -21,6 +21,7 @@ export interface IProductList {
   createdAt: string;
   video?: string;
   hyperLink?: string;
+  isArchived: boolean;
 }
 
 export interface IApplicationSite {

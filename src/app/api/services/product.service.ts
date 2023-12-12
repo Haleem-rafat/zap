@@ -42,12 +42,22 @@ class ProductService {
     const { data } = await api.post(EAPI.PRODUCT, body);
     return data;
   }
+
   public async editProduct(productId, body) {
     const { data } = await api.patch(`${EAPI.PRODUCT_DETAILS}/${productId}`, body);
     return data;
   }
 
-  // Brand
+  public async archiveProduct(productId) {
+    const { data } = await api.patch(`${EAPI.PRODUCT_ARCHIVE}/${productId}`);
+    return data;
+  }
+  public async unArchiveProduct(productId) {
+    const { data } = await api.patch(`${EAPI.PRODUCT_UN_ARCHIVE}/${productId}`);
+    return data;
+  }
+
+  // other options
   public async brandList(): Promise<ICustomResponse<any>> {
     const { data } = await api.get(EAPI.BRAND);
     return data;

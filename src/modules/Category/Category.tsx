@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
-import useSWR from 'swr';
+import useSWRMutation from 'swr/mutation';
 
 import categoryService from '@services/category.service';
 import { ICategoryList } from '@servicesTypes/category.types';
@@ -29,25 +29,27 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shadecn/components/ui/select';
+import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 
 export default function Category() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [openCategorySheet, setOpenCategorySheet] = useState(false);
+  const [status, setstatus] = useState<string>('');
   const [indexPage, setIndexPage] = useState<number>(1);
 
   const categoryId = searchParams.get('categoryId');
 
-  const fetchRolesList = () => {
+  const fetchCategoryList = (_, { arg }: { arg: { status: string } }) => {
     return categoryService
-      .categoryList({ page: indexPage, limit: 20 })
+      .categoryList({ page: indexPage, limit: 20, status: arg?.status ? arg.status : undefined })
       .then(({ payload }) => payload);
   };
 
   const {
     data: categoryDataList,
-    isLoading: categoryloading,
-    mutate: categoryMutate,
-  } = useSWR(['category-list', indexPage], fetchRolesList);
+    isMutating: categoryloading,
+    trigger: categoryMutate,
+  } = useSWRMutation(['category-list', indexPage, status], fetchCategoryList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     categoryDataList,
@@ -63,22 +65,30 @@ export default function Category() {
     },
     {
       value: 'UNARCHIVE',
-      label: 'Un Archive',
+      label: 'Active',
     },
   ];
 
   const handelCategoryStatus = (value, id) => {
     if (value === 'ARCHIVE') {
       categoryService.archiveCategory(id).then(() => {
-        categoryMutate();
+        categoryMutate({ status: 'active' });
       });
     } else if (value === 'UNARCHIVE') {
       categoryService.unArchiveCategory(id).then(() => {
-        categoryMutate();
+        categoryMutate({ status: 'archived' });
       });
     }
   };
 
+  const handleCategoryStatusChange = (newCategoryStatus: string) => {
+    setstatus(newCategoryStatus);
+    categoryMutate({ status: newCategoryStatus });
+  };
+
+  useEffect(() => {
+    categoryMutate();
+  }, []);
   useEffect(() => {
     !openCategorySheet && setSearchParams({});
   }, [openCategorySheet]);
@@ -91,60 +101,87 @@ export default function Category() {
           <Button onClick={() => setOpenCategorySheet(true)}>+ Add new Category</Button>
         </div>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+      <Tabs defaultValue="" className="mb-5">
+        <TabsList>
+          <TabsTrigger
+            value=""
+            disabled={categoryloading}
+            onClick={() => status === '' && handleCategoryStatusChange('')}>
+            All
+          </TabsTrigger>
+          <TabsTrigger
+            value="active"
+            disabled={categoryloading}
+            onClick={() => handleCategoryStatusChange('active')}>
+            Active
+          </TabsTrigger>
+          <TabsTrigger
+            value="archived"
+            disabled={categoryloading}
+            onClick={() => handleCategoryStatusChange('archived')}>
+            Archive
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
         <InfiniteScroll
           dataLength={dataList?.length || 0}
           next={handleLoadMore}
           hasMore={hasMore}
           loader={<CategoryListSkeleton />}
           scrollableTarget="scrollableDiv">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Picture</TableHead>
-                <TableHead>English name</TableHead>
-                <TableHead>Arabic name</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(dataList as ICategoryList[]).map((Category) => (
-                <TableRow key={Category._id}>
-                  <TableCell>
-                    <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="lg" />
-                  </TableCell>
-                  <TableCell>{Category.name.en}</TableCell>
-                  <TableCell>{Category.name.ar}</TableCell>
-                  <TableCell>
-                    <Select
-                      defaultValue={Category.isArchived ? stateValue[0].value : stateValue[1].value}
-                      onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
-                      <SelectTrigger className="w-[150px]">
-                        <SelectValue placeholder="Select state" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {stateValue?.map((e) => (
-                            <SelectItem key={e?.value} value={e?.value}>
-                              {e?.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
-                  <TableCell>
-                    <PopOverMenuCategory
-                      Category={Category}
-                      setOpenCategorySheet={setOpenCategorySheet}
-                    />
-                  </TableCell>
+          {categoryloading ? (
+            <CategoryListSkeleton />
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Picture</TableHead>
+                  <TableHead>English name</TableHead>
+                  <TableHead>Arabic name</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {categoryloading && <CategoryListSkeleton />}
+              </TableHeader>
+              <TableBody>
+                {(dataList as ICategoryList[]).map((Category) => (
+                  <TableRow key={Category._id}>
+                    <TableCell>
+                      <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="lg" />
+                    </TableCell>
+                    <TableCell>{Category.name.en}</TableCell>
+                    <TableCell>{Category.name.ar}</TableCell>
+                    <TableCell>
+                      <Select
+                        defaultValue={
+                          Category.isArchived ? stateValue[0].value : stateValue[1].value
+                        }
+                        onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
+                        <SelectTrigger className="w-[150px]">
+                          <SelectValue placeholder="Select state" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {stateValue?.map((e) => (
+                              <SelectItem key={e?.value} value={e?.value}>
+                                {e?.label}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                    <TableCell>
+                      <PopOverMenuCategory
+                        Category={Category}
+                        setOpenCategorySheet={setOpenCategorySheet}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </InfiniteScroll>
       </div>
 

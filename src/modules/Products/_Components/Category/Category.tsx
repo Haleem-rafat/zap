@@ -41,7 +41,7 @@ export default function CategoryProduct({
 
   const fetchRolesList = () => {
     return categoryService
-      .categoryList({ page: indexPage, limit: 20 })
+      .categoryList({ page: indexPage, limit: 20, status: 'active' })
       .then(({ payload }) => payload);
   };
 

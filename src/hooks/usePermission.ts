@@ -42,7 +42,5 @@ export const usePermission = ({
     return false;
   }
 
-  console.log('has permission', permissions[role][action]);
-  console.log('has permission', permissions);
   return permissions[role][action];
 };

@@ -79,13 +79,17 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
   const form = useForm({
     resolver: yupResolver(adminShcima),
     defaultValues: {
-      roleId: null,
+      roleId: '',
       firstName: '',
       lastName: '',
       email: '',
       permissions: getDefaultPermissions(false),
     },
   });
+
+  const allFieldValues = form.watch();
+  const hasData = Object.values(allFieldValues).some((value) => !!value);
+  console.log({ hasData });
 
   function getDefaultPermissions(isSelectAll: boolean) {
     const defaultPermissions = {};
@@ -97,7 +101,6 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       });
     });
 
-    console.log(defaultPermissions);
     return defaultPermissions;
   }
 

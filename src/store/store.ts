@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from '@store/slices/auth.slice';
+import hasDataReducer from '@store/slices/hasData.slice';
 
 const store = configureStore({
   reducer: {
     auth: authReducer,
+    hasData: hasDataReducer,
   },
 });
 

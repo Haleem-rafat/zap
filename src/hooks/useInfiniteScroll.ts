@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 function useInfiniteScroll(swrData, swrMutate, setPageIndex, isLoading) {
   const [dataList, setDataList] = useState<any[]>([]);
 
-  console.log(swrData);
-
   const hasMore = swrData ? swrData?.page < swrData?.pages : false;
 
   const handleLoadMore = () => {

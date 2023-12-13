@@ -19,6 +19,7 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function Roles() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -26,6 +27,11 @@ export default function Roles() {
   const [indexPage, setIndexPage] = useState<number>(1);
 
   const roleId = searchParams.get('roleId');
+
+  const canCreate = usePermission({
+    role: EPermissionRole.ADMIN_ROLES,
+    action: EPermissionAction.CREATE,
+  });
 
   const fetchRolesList = () => {
     return rolesService.rolesList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
@@ -53,7 +59,9 @@ export default function Roles() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Roles</h1>
         <div>
-          <Button onClick={() => setOpenRolesSheet(true)}>+ Add new Roles</Button>
+          <Button disable={!canCreate} onClick={() => setOpenRolesSheet(true)}>
+            + Add new Roles
+          </Button>
         </div>
       </div>
       <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>

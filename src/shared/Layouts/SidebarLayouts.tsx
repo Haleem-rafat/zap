@@ -8,22 +8,82 @@ import { IoAnalyticsSharp } from 'react-icons/io5';
 import { TbCategory, TbClipboardList } from 'react-icons/tb';
 import { CgProfile } from 'react-icons/cg';
 import { NavLink } from 'react-router-dom';
-
-const navItems = [
-  { label: 'Dashboard', link: ROUTES.DASHBOARD, icon: <IoAnalyticsSharp size={20} /> },
-  { label: 'Users', link: ROUTES.USERS, icon: <FaUsers size={20} /> },
-  { label: 'Orders', link: ROUTES.ORDERS, icon: <TbClipboardList size={20} /> },
-  { label: 'Category', link: ROUTES.CATEGORY, icon: <TbCategory size={20} /> },
-  { label: 'Products', link: ROUTES.PRODUCT, icon: <BsBoxSeam size={20} /> },
-  { label: 'Offers', link: ROUTES.OFFERS, icon: <BiSolidOffer size={20} /> },
-];
-const navItemsManagment = [
-  { label: 'Roles', link: ROUTES.ROLES, icon: <FaUserCheck size={20} /> },
-  { label: 'Admins', link: ROUTES.ADMINS, icon: <FaUserShield size={20} /> },
-  { label: 'Profile', link: ROUTES.PROFILE, icon: <CgProfile size={20} /> },
-];
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function SidebarLayouts() {
+  const navItems = [
+    {
+      label: 'Dashboard',
+      link: ROUTES.DASHBOARD,
+      icon: <IoAnalyticsSharp size={20} />,
+    },
+    {
+      label: 'Users',
+      link: ROUTES.USERS,
+      icon: <FaUsers size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.USERS,
+        action: EPermissionAction.READ,
+      }),
+    },
+    {
+      label: 'Orders',
+      link: ROUTES.ORDERS,
+      icon: <TbClipboardList size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.ORDERS,
+        action: EPermissionAction.READ,
+      }),
+    },
+    {
+      label: 'Category',
+      link: ROUTES.CATEGORY,
+      icon: <TbCategory size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.CATEGORIES,
+        action: EPermissionAction.READ,
+      }),
+    },
+    {
+      label: 'Products',
+      link: ROUTES.PRODUCT,
+      icon: <BsBoxSeam size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.PRODUCTS,
+        action: EPermissionAction.READ,
+      }),
+    },
+    {
+      label: 'Offers',
+      link: ROUTES.OFFERS,
+      icon: <BiSolidOffer size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.OFFERS,
+        action: EPermissionAction.READ,
+      }),
+    },
+  ];
+  const navItemsManagment = [
+    {
+      label: 'Roles',
+      link: ROUTES.ROLES,
+      icon: <FaUserCheck size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.ADMIN_ROLES,
+        action: EPermissionAction.READ,
+      }),
+    },
+    {
+      label: 'Admins',
+      link: ROUTES.ADMINS,
+      icon: <FaUserShield size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.ADMINS,
+        action: EPermissionAction.READ,
+      }),
+    },
+    { label: 'Profile', link: ROUTES.PROFILE, icon: <CgProfile size={20} />, canAccess: true },
+  ];
   return (
     <aside
       className={classNames(
@@ -39,9 +99,11 @@ export default function SidebarLayouts() {
               to={item.link}
               key={item.label}
               className={({ isActive }): string =>
-                classNames('flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ', {
-                  'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
-                })
+                classNames(
+                  'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ',
+                  { 'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive },
+                  { hidden: !item.canAccess }
+                )
               }>
               {item.icon}
               {item.label}
@@ -58,9 +120,11 @@ export default function SidebarLayouts() {
                 to={item.link}
                 key={item.label}
                 className={({ isActive }): string =>
-                  classNames('flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ', {
-                    'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
-                  })
+                  classNames(
+                    'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ',
+                    { 'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive },
+                    { hidden: !item.canAccess }
+                  )
                 }>
                 {item.icon}
                 {item.label}

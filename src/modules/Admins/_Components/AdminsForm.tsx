@@ -89,7 +89,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
 
   function getDefaultPermissions(isSelectAll: boolean) {
     const defaultPermissions = {};
-    permissions.forEach((permission) => {
+    permissions?.forEach((permission) => {
       defaultPermissions[permission.name] = {};
       permission.actions.forEach((action) => {
         // Set default value to false for all actions
@@ -97,6 +97,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       });
     });
 
+    console.log(defaultPermissions);
     return defaultPermissions;
   }
 
@@ -105,8 +106,8 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
   const setTrueValues = Object.fromEntries(actions.map((action) => [action, true]));
   const setFalseValues = Object.fromEntries(actions.map((action) => [action, false]));
   const handleSelectRow = (field) => {
-    const fieldName = field.name.split('.')[1];
-    let permissionsValue = form.getValues('permissions');
+    const fieldName = field?.name?.split('.')[1];
+    let permissionsValue = form?.getValues('permissions');
 
     // Set the new values for the selected category
     permissionsValue = {
@@ -116,11 +117,14 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
 
     // Filter the permissionsValue to include only the actions present in your permissions data
     const filteredPermissionsValue = {};
-    permissions.forEach((permission) => {
-      filteredPermissionsValue[permission.name] = {};
-      permission.actions.forEach((action) => {
-        filteredPermissionsValue[permission.name][action] =
-          permissionsValue[permission.name][action];
+    permissions?.forEach((permission) => {
+      filteredPermissionsValue[permission?.name] = {};
+      permission?.actions?.forEach((action) => {
+        // Check if permissionsValue[permission?.name] is defined before accessing its properties
+        if (permissionsValue[permission?.name]) {
+          filteredPermissionsValue[permission?.name][action] =
+            permissionsValue[permission?.name][action];
+        }
       });
     });
 
@@ -178,9 +182,10 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
       const isAllTrue = Object.values(updatedPermissions[permission]).every(
         (value) => value === true
       );
-      form.setValue(`permissions.${permission}.selectRow` as any, isAllTrue || false);
+      form.setValue(`permissions.${permission}.selectRow` as any, isAllTrue);
     });
   }, [adminData]);
+
   useEffect(() => {
     form.reset();
   }, []);

@@ -13,6 +13,8 @@ import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { KeyedMutator } from 'swr';
+import classNames from 'classnames';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface IRole {
   name: string;
@@ -30,13 +32,21 @@ export default function PopOverMenuRoles({
   roleMutate,
   setOpenRolesSheet,
 }: IPopOverMenuRolesProps): JSX.Element {
-  const dispatch = useDispatch();
   const [showDeletModal, setShowDeleteModal] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
   const [, setSearchParams] = useSearchParams();
+
+  const canUpdate = usePermission({
+    role: EPermissionRole.ADMIN_ROLES,
+    action: EPermissionAction.UPDATE,
+  });
+  const canDelete = usePermission({
+    role: EPermissionRole.ADMIN_ROLES,
+    action: EPermissionAction.DELETE,
+  });
 
   const handelDeleteTask = async (roleId) => {
     setLoading(true);
@@ -73,21 +83,27 @@ export default function PopOverMenuRoles({
               setSearchParams({ roleId: role._id });
               setOpenRolesSheet(true);
             }}
-            className="flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ">
+            className={classNames(
+              'flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ',
+              { hidden: !canUpdate }
+            )}>
             <HiOutlinePencil size={20} />
             <p>Edit role</p>
           </button>
           <button
             onClick={() => setShowDeleteModal(true)}
             type="button"
-            className="flex cursor-pointer items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold text-red-500 hover:bg-slate-100">
+            className={classNames(
+              'flex cursor-pointer items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold text-red-500 hover:bg-slate-100',
+              { hidden: !canDelete }
+            )}>
             <BsFillTrash3Fill size={20} />
             <p>Delete role</p>
           </button>
         </Popover.Content>
       </Popover.Root>
 
-      <MainModal open={showDeletModal} onClose={() => setShowDeleteModal(false)}>
+      <MainModal open={showDeletModal} onOpenChange={() => setShowDeleteModal(false)}>
         <div className=" text-center">
           <BiSolidError className="mx-auto text-red-500" size={80} />
           <div className="text-center">

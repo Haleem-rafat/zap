@@ -35,7 +35,7 @@ class AuthService {
   }
 
   /** SETTERS */
-  setToken({ newAccessToken, newRefreshToken }: TTokensObject): void {
+  async setToken({ newAccessToken, newRefreshToken }: TTokensObject) {
     if (!newAccessToken) localStorage.removeItem(ELocalStorageKeys.ACCESS_TOKEN);
     if (!newRefreshToken) localStorage.removeItem(ELocalStorageKeys.REFRESH_TOKEN);
 
@@ -44,6 +44,10 @@ class AuthService {
 
     localStorage.setItem(ELocalStorageKeys.ACCESS_TOKEN, newAccessToken);
     localStorage.setItem(ELocalStorageKeys.REFRESH_TOKEN, newRefreshToken);
+
+    const decoded = await this.getDecodedToken();
+    if (decoded)
+      localStorage.setItem(ELocalStorageKeys.PERMISSIONS, JSON.stringify(decoded?.permissions));
   }
 
   /** GETTERS */
@@ -130,6 +134,7 @@ class AuthService {
   public logout(): void {
     this.setToken({ newAccessToken: '', newRefreshToken: '' });
     localStorage.removeItem(ELocalStorageKeys.ZAD_USER);
+    localStorage.removeItem(ELocalStorageKeys.PERMISSIONS);
   }
 
   async refreshToken(): Promise<string | null> {

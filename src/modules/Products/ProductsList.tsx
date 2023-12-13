@@ -1,4 +1,4 @@
-import { Button, MainAvatar } from '@UI/index';
+import { Button, MainAvatar, TostMessage } from '@UI/index';
 import productService from '@services/product.service';
 import { IProductList } from '@servicesTypes/product.type';
 import { useEffect, useState } from 'react';
@@ -6,7 +6,13 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import { Select } from '@radix-ui/react-select';
-import PopOverMenuProducts from './_Components/Products/PopOverMenuProducts';
+import { ImSpinner3 } from 'react-icons/im';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import { toast } from 'react-toastify';
+import i18n from '@app/locales/i18n';
+import classNames from 'classnames';
+import PopOverMenuProducts from './_Components/PopOverMenuProducts';
 import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
 import ProductsSheerContent from './_Components/Products/ProductsSheerContent';
 import {
@@ -26,13 +32,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shadecn/components/ui/select';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function Products() {
+  const lang = i18n.language as 'en' | 'ar';
   const [searchParams, setSearchParams] = useSearchParams();
   const [openProducSheet, setOpenProductSheet] = useState(false);
   const [indexPage, setIndexPage] = useState<number>(1);
+  const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
 
   const productId = searchParams.get('productId');
+
+  const canCreate = usePermission({
+    role: EPermissionRole.PRODUCTS,
+    action: EPermissionAction.CREATE,
+  });
 
   const fetchRolesList = () => {
     return productService
@@ -60,19 +74,40 @@ export default function Products() {
     },
     {
       value: 'UNARCHIVE',
-      label: 'Un Archive',
+      label: 'Active',
     },
   ];
 
   const handelCategoryStatus = (value, id) => {
+    setIsloadingValue(true);
     if (value === 'ARCHIVE') {
-      productService.archiveProduct(id).then(() => {
-        productMutate();
-      });
+      productService
+        .archiveProduct(id)
+        .then(() => {
+          productMutate();
+          toast.success('This product has been archived');
+        })
+        .catch((error: AxiosError<ICustomError>) => {
+          if (error.response?.data) {
+            const errorList = [error.response?.data?.localizedMessage[lang]];
+            toast.error(<TostMessage errorList={errorList} />);
+          } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+        })
+        .finally(() => setIsloadingValue(false));
     } else if (value === 'UNARCHIVE') {
-      productService.unArchiveProduct(id).then(() => {
-        productMutate();
-      });
+      productService
+        .unArchiveProduct(id)
+        .then(() => {
+          productMutate();
+          toast.success('This product has been activated');
+        })
+        .catch((error: AxiosError<ICustomError>) => {
+          if (error.response?.data) {
+            const errorList = [error.response?.data?.localizedMessage[lang]];
+            toast.error(<TostMessage errorList={errorList} />);
+          } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+        })
+        .finally(() => setIsloadingValue(false));
     }
   };
 
@@ -85,7 +120,9 @@ export default function Products() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Products</h1>
         <div>
-          <Button onClick={() => setOpenProductSheet(true)}>+ Add new product</Button>
+          <Button disable={!canCreate} onClick={() => setOpenProductSheet(true)}>
+            + Add new product
+          </Button>
         </div>
       </div>
       <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
@@ -127,14 +164,31 @@ export default function Products() {
                     <Select
                       defaultValue={product.isArchived ? stateValue[0].value : stateValue[1].value}
                       onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
-                      <SelectTrigger className="w-[150px]">
+                      <SelectTrigger
+                        className={classNames('w-[150px]', {
+                          '!text-success': product?.isArchived === false,
+                          '!text-error': product?.isArchived === true,
+                        })}>
                         <SelectValue placeholder="Select state" />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectGroup>
                           {stateValue?.map((e) => (
-                            <SelectItem key={e?.value} value={e?.value}>
-                              {e?.label}
+                            <SelectItem
+                              key={e?.value}
+                              value={e?.value}
+                              className={classNames('w-[150px]', {
+                                '!text-success': e?.value === stateValue[1].value,
+                                '!text-error': e?.value === stateValue[0].value,
+                              })}>
+                              {isloadingValue ? (
+                                <div className="flex items-center gap-2 text-primary-Variant">
+                                  <ImSpinner3 size={15} className="animate-spin " />
+                                  <p>loading...</p>
+                                </div>
+                              ) : (
+                                e?.label
+                              )}
                             </SelectItem>
                           ))}
                         </SelectGroup>

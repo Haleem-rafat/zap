@@ -10,9 +10,11 @@ import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
 import classNames from 'classnames';
+import { ImSpinner3 } from 'react-icons/im';
 import AdminsForm from './_Components/AdminsForm';
 import PopOverMenuAdmins from './_Components/PopOverMenuAdmins';
 import AdminListSkeleton from './_Components/AdminListSkeleton';
+
 import {
   Table,
   TableBody,
@@ -32,6 +34,7 @@ import {
 
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function Admins() {
   const [openAdminsSheet, setOpenAdminsSheet] = useState(false);
@@ -40,6 +43,11 @@ export default function Admins() {
   const [isLoading, setLoading] = useState(false);
   const adminId = searchParams.get('adminId');
   const lang = i18n.language as 'en' | 'ar';
+
+  const canCreate = usePermission({
+    role: EPermissionRole.ADMINS,
+    action: EPermissionAction.CREATE,
+  });
 
   const fetchAdminList = () => {
     return adminService.adminList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
@@ -62,7 +70,7 @@ export default function Admins() {
     adminService
       .toggleAdminStatus(status, id)
       .then(() => {
-        toast.success('This action has been activated');
+        toast.success('This admin has been activated');
         adminMutate();
       })
       .catch((error: AxiosError<ICustomError>) => {
@@ -92,7 +100,9 @@ export default function Admins() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Admins</h1>
         <div>
-          <Button onClick={() => setOpenAdminsSheet(true)}>+ Add new Admins</Button>
+          <Button disable={!canCreate} onClick={() => setOpenAdminsSheet(true)}>
+            + Add new Admins
+          </Button>
         </div>
       </div>
       <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
@@ -139,7 +149,14 @@ export default function Admins() {
                               })}
                               key={e?.value}
                               value={e?.value}>
-                              {e?.label}
+                              {isLoading ? (
+                                <div className="flex items-center gap-2 text-primary-Variant">
+                                  <ImSpinner3 size={15} className="animate-spin " />
+                                  <p>loading...</p>
+                                </div>
+                              ) : (
+                                e?.label
+                              )}
                             </SelectItem>
                           ))}
                         </SelectGroup>

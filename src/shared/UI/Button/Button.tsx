@@ -43,7 +43,8 @@ const Button: React.FC<ButtonProps> = ({
           'pointer-events-none opacity-70': disable || loading,
           'text-gray-disable outline-gray-disable pointer-events-none bg-white':
             disable && variant === 'secondary',
-          'bg-gray-disable pointer-events-none text-white': disable && variant === 'primary',
+          'pointer-events-none cursor-not-allowed bg-gray-500 text-white':
+            disable && variant === 'primary',
         },
         className
       )}

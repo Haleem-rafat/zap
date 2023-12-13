@@ -5,7 +5,13 @@ import useSWRMutation from 'swr/mutation';
 
 import categoryService from '@services/category.service';
 import { ICategoryList } from '@servicesTypes/category.types';
-import { Button, MainAvatar } from '@UI/index';
+import { Button, MainAvatar, TostMessage } from '@UI/index';
+import { ImSpinner3 } from 'react-icons/im';
+import classNames from 'classnames';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import i18n from '@app/locales/i18n';
 import CategoryForm from './_Components/CategoryForm';
 import CategoryListSkeleton from './_Components/CategoryListSkeleton';
 import PopOverMenuCategory from './_Components/PopOverMenuCategory';
@@ -30,23 +36,31 @@ import {
   SelectValue,
 } from '@/shadecn/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function Category() {
+  const lang = i18n.language as 'en' | 'ar';
   const [searchParams, setSearchParams] = useSearchParams();
   const [openCategorySheet, setOpenCategorySheet] = useState(false);
   const [status, setstatus] = useState<string>('');
   const [indexPage, setIndexPage] = useState<number>(1);
+  const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
 
   const categoryId = searchParams.get('categoryId');
   const search = searchParams.get('search');
 
+  const canCreate = usePermission({
+    role: EPermissionRole.CATEGORIES,
+    action: EPermissionAction.CREATE,
+  });
+
   const fetchCategoryList = (_, { arg }: { arg: { status?: string; search?: string } }) => {
     return categoryService
       .categoryList({
-        search: arg?.search ? arg.search : undefined,
+        search: arg?.search ? arg?.search : undefined,
         page: indexPage,
         limit: 20,
-        status: arg?.status ? arg.status : undefined,
+        status: arg?.status ? arg?.status : undefined,
       })
       .then(({ payload }) => payload);
   };
@@ -76,18 +90,39 @@ export default function Category() {
   ];
 
   const handelCategoryStatus = (value, id) => {
+    setIsloadingValue(true);
     if (value === 'ARCHIVE') {
-      categoryService.archiveCategory(id).then(() => {
-        categoryMutate({ status: 'active' });
-      });
+      categoryService
+        .archiveCategory(id)
+        .then(() => {
+          toast.success('This category has been activated');
+          categoryMutate({ status: 'active' });
+        })
+        .catch((error: AxiosError<ICustomError>) => {
+          if (error.response?.data) {
+            const errorList = [error.response?.data?.localizedMessage[lang]];
+            toast.error(<TostMessage errorList={errorList} />);
+          } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+        })
+        .finally(() => setIsloadingValue(false));
     } else if (value === 'UNARCHIVE') {
-      categoryService.unArchiveCategory(id).then(() => {
-        categoryMutate({ status: 'archived' });
-      });
+      categoryService
+        .unArchiveCategory(id)
+        .then(() => {
+          toast.success('This category has been archived');
+          categoryMutate({ status: 'archived' });
+        })
+        .catch((error: AxiosError<ICustomError>) => {
+          if (error.response?.data) {
+            const errorList = [error.response?.data?.localizedMessage[lang]];
+            toast.error(<TostMessage errorList={errorList} />);
+          } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+        })
+        .finally(() => setIsloadingValue(false));
     }
   };
 
-  const handleCategoryStatusChange = (newCategoryStatus: string) => {
+  const handleCategoryStatusTabsChange = (newCategoryStatus: string) => {
     setstatus(newCategoryStatus);
     categoryMutate({ status: newCategoryStatus });
   };
@@ -105,7 +140,9 @@ export default function Category() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Categories</h1>
         <div>
-          <Button onClick={() => setOpenCategorySheet(true)}>+ Add new Category</Button>
+          <Button disable={!canCreate} onClick={() => setOpenCategorySheet(true)}>
+            + Add new Category
+          </Button>
         </div>
       </div>
       <Tabs defaultValue="" className="mb-5">
@@ -113,19 +150,19 @@ export default function Category() {
           <TabsTrigger
             value=""
             disabled={categoryloading}
-            onClick={() => status === '' && handleCategoryStatusChange('')}>
+            onClick={() => handleCategoryStatusTabsChange(undefined)}>
             All
           </TabsTrigger>
           <TabsTrigger
             value="active"
             disabled={categoryloading}
-            onClick={() => handleCategoryStatusChange('active')}>
+            onClick={() => handleCategoryStatusTabsChange('active')}>
             Active
           </TabsTrigger>
           <TabsTrigger
             value="archived"
             disabled={categoryloading}
-            onClick={() => handleCategoryStatusChange('archived')}>
+            onClick={() => handleCategoryStatusTabsChange('archived')}>
             Archive
           </TabsTrigger>
         </TabsList>
@@ -164,14 +201,31 @@ export default function Category() {
                           Category.isArchived ? stateValue[0].value : stateValue[1].value
                         }
                         onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
-                        <SelectTrigger className="w-[150px]">
+                        <SelectTrigger
+                          className={classNames('w-[150px]', {
+                            '!text-success': Category?.isArchived === false,
+                            '!text-error': Category?.isArchived === true,
+                          })}>
                           <SelectValue placeholder="Select state" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectGroup>
                             {stateValue?.map((e) => (
-                              <SelectItem key={e?.value} value={e?.value}>
-                                {e?.label}
+                              <SelectItem
+                                key={e?.value}
+                                value={e?.value}
+                                className={classNames('w-[150px]', {
+                                  '!text-success': e?.value === stateValue[1].value,
+                                  '!text-error': e?.value === stateValue[0].value,
+                                })}>
+                                {isloadingValue ? (
+                                  <div className="flex items-center gap-2 text-primary-Variant">
+                                    <ImSpinner3 size={15} className="animate-spin " />
+                                    <p>loading...</p>
+                                  </div>
+                                ) : (
+                                  e?.label
+                                )}
                               </SelectItem>
                             ))}
                           </SelectGroup>

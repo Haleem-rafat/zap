@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { BiDotsVerticalRounded } from 'react-icons/bi';
 import { HiOutlinePencil } from 'react-icons/hi2';
 import { useSearchParams } from 'react-router-dom';
+import classNames from 'classnames';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface IPopOverMenuProductsProps {
   productId: string;
@@ -18,6 +20,11 @@ export default function PopOverMenuProducts({
   const lang = i18n.language as 'en' | 'ar';
 
   const [, setSearchParams] = useSearchParams();
+
+  const canUpdate = usePermission({
+    role: EPermissionRole.PRODUCTS,
+    action: EPermissionAction.UPDATE,
+  });
 
   return (
     <>
@@ -34,7 +41,10 @@ export default function PopOverMenuProducts({
               setSearchParams({ productId });
               setOpenProductSheet(true);
             }}
-            className="flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ">
+            className={classNames(
+              'flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ',
+              { hidden: !canUpdate }
+            )}>
             <HiOutlinePencil size={20} />
             <p>Edit product</p>
           </button>

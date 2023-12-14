@@ -138,7 +138,7 @@ export default function Products() {
                 <TableHead>Image</TableHead>
                 <TableHead>Brand</TableHead>
                 <TableHead>Name</TableHead>
-                {/* <TableHead>Size</TableHead> */}
+                <TableHead>Size</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead>Stoke</TableHead>
                 <TableHead>Status</TableHead>
@@ -158,7 +158,7 @@ export default function Products() {
                   </TableCell>
                   <TableCell>{product?.brand.name?.en}</TableCell>
                   <TableCell>{product?.title?.en}</TableCell>
-                  {/* <TableCell>{product?.title?.en}</TableCell> */}
+                  <TableCell>{`${product?.weight} ${product?.weightUnit}`}</TableCell>
                   <TableCell>{product?.category.name.en}</TableCell>
                   <TableCell>{product?.quantityInStock}</TableCell>
                   <TableCell>
@@ -196,7 +196,7 @@ export default function Products() {
                       </SelectContent>
                     </Select>
                   </TableCell>
-                  <TableCell>{product?.price + product?.currency}</TableCell>
+                  <TableCell>{`${product?.price} ${product?.currency}`}</TableCell>
                   <TableCell>
                     <PopOverMenuProducts
                       productId={product._id}

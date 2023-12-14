@@ -130,8 +130,8 @@ class ProductService {
       placeholder: 'Enter quantity in stock',
       min: 1,
     },
-    { key: 'weight', label: 'Weight', type: 'number', placeholder: 'Enter weight', min: 1 },
-    { key: 'weightUnit', label: 'Weight unit', type: 'text', placeholder: 'Enter Weight unit' },
+    { key: 'weight', label: 'Size', type: 'number', placeholder: 'Enter weight', min: 1 },
+    { key: 'weightUnit', label: 'Size unit', type: 'text', placeholder: 'Enter Weight unit' },
   ];
 }
 

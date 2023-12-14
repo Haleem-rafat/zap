@@ -180,7 +180,7 @@ export default function Category() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Picture</TableHead>
+                  <TableHead>Image</TableHead>
                   <TableHead>English name</TableHead>
                   <TableHead>Arabic name</TableHead>
                   <TableHead>Status</TableHead>

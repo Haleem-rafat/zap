@@ -113,7 +113,9 @@ export default function ProductsSheerContent({
     <div className="h-[calc(100vh] mt-6 overflow-hidden">
       <Stepper active={step} stepperDate={stepperDate} />
       <div className="h-[calc(100vh-100px)]">
-        {(!productsData && !productId) || (productsData && productId) ? (
+        {(productsData && !productId) ||
+        (!productsData && !productId) ||
+        (productsData && productId) ? (
           componentsSteps[step] ?? componentsSteps[0]
         ) : (
           <AdminFormSkeleton />

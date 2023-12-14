@@ -118,7 +118,7 @@ export default function Products() {
   return (
     <div>
       <div className="my-10 flex items-center justify-between">
-        <h1 className="text-2xl">Products</h1>
+        <h1 className="text-2xl">Product Master List</h1>
         <div>
           <Button disable={!canCreate} onClick={() => setOpenProductSheet(true)}>
             + Add new product
@@ -135,13 +135,14 @@ export default function Products() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Picture</TableHead>
-                <TableHead>Title</TableHead>
-                <TableHead>Category</TableHead>
+                <TableHead>Image</TableHead>
                 <TableHead>Brand</TableHead>
-                <TableHead>Price</TableHead>
+                <TableHead>Name</TableHead>
+                {/* <TableHead>Size</TableHead> */}
+                <TableHead>Category</TableHead>
                 <TableHead>Stoke</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead>Price</TableHead>
                 <TableHead>Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -155,10 +156,10 @@ export default function Products() {
                       size="lg"
                     />
                   </TableCell>
-                  <TableCell>{product?.title?.en}</TableCell>
-                  <TableCell>{product?.category.name.en}</TableCell>
                   <TableCell>{product?.brand.name?.en}</TableCell>
-                  <TableCell>{product?.price + product?.currency}</TableCell>
+                  <TableCell>{product?.title?.en}</TableCell>
+                  {/* <TableCell>{product?.title?.en}</TableCell> */}
+                  <TableCell>{product?.category.name.en}</TableCell>
                   <TableCell>{product?.quantityInStock}</TableCell>
                   <TableCell>
                     <Select
@@ -195,6 +196,7 @@ export default function Products() {
                       </SelectContent>
                     </Select>
                   </TableCell>
+                  <TableCell>{product?.price + product?.currency}</TableCell>
                   <TableCell>
                     <PopOverMenuProducts
                       productId={product._id}

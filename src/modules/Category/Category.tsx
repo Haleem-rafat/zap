@@ -191,7 +191,9 @@ export default function Category() {
                 {(dataList as ICategoryList[]).map((Category) => (
                   <TableRow key={Category._id}>
                     <TableCell>
-                      <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="lg" />
+                      <a href={Category.pictureUrl} target="_blank" rel="noreferrer">
+                        <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="lg" />
+                      </a>
                     </TableCell>
                     <TableCell>{Category.name.en}</TableCell>
                     <TableCell>{Category.name.ar}</TableCell>

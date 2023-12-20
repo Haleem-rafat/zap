@@ -33,6 +33,9 @@ export enum EAPI {
   PRODUCT_UN_ARCHIVE = '/products/admin/product/unarchive',
   PRODUCT_PRE_SIGNED_URL = '/products/admin/product/pre-signed-url',
 
+  // offer
+  OFFERS = '/products/admin/offers',
+
   // brand
   BRAND = '/products/admin/brand',
   APPLICATION_SITE = '/products/admin/application-Site',

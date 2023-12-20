@@ -1,0 +1,59 @@
+import { EAPI } from '@constants/endpoints';
+import * as Yup from 'yup';
+import api from '..';
+
+class OffersService {
+  public async addNewOffer(body) {
+    const { data } = await api.post(EAPI.OFFERS, body);
+    return data;
+  }
+
+  //  Schemas
+  public addOfferschemas = Yup.object().shape({
+    name: Yup.string().trim().required('Name can not be empty'),
+    discountType: Yup.object().required('Discount type can not be empty'),
+    discount: Yup.number().required('Discount can not be empty'),
+    startDate: Yup.string().required('Start date can not be empty'),
+    expiryDate: Yup.string().required('Expiry date can not be empty'),
+  });
+  // form filds
+  public offerFormFields = [
+    {
+      key: 'name',
+      label: 'Offer name',
+      type: 'text',
+      placeholder: 'Enter offer name',
+    },
+    {
+      key: 'discountType',
+      label: 'Discount type',
+      type: 'select',
+      placeholder: 'Selct discount type',
+      options: [
+        { label: 'Percentage', value: 'percentage' },
+        { label: 'Fixed amount', value: 'fixedAmount' },
+      ],
+    },
+    {
+      key: 'discount',
+      label: 'Discount',
+      type: 'number',
+      min: 1,
+      placeholder: 'Enter discount',
+    },
+    {
+      key: 'startDate',
+      label: 'Start date',
+      type: 'date',
+      placeholder: 'Enter start date',
+    },
+    {
+      key: 'expiryDate',
+      label: 'Expiry date',
+      type: 'date',
+      placeholder: 'Enter expiry date',
+    },
+  ];
+}
+
+export default Object.freeze(new OffersService());

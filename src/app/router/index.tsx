@@ -11,13 +11,13 @@ import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
 
 import Admins from '@/modules/Admins/Admins';
 import Roles from '@/modules/Roles/Roles';
-import Users from '@/modules/Users/Users';
 import Verification from '@/modules/Auth/Verification';
 import Category from '@/modules/Category/Category';
 import Products from '@/modules/Products/ProductsList';
 import ErrorComponent from '@/shared/Layouts/ErrorComponent';
 import Profile from '@/modules/Profile/Profile';
 import ClinicsList from '@/modules/Clinics/ClinicsList';
+import OffersList from '@/modules/Offers/OffersList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -76,7 +76,7 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.OFFERS,
-        element: <Products />,
+        element: <OffersList />,
       },
       {
         path: ROUTES.OFFERS,

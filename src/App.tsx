@@ -38,7 +38,7 @@ const App = (): React.ReactElement => {
   return (
     <div>
       <SidebarLayouts />
-      <div className="ml-[270px] flex items-center justify-between bg-white py-6">
+      <div className="fixed  flex w-full items-center justify-between bg-white py-6 pl-[270px]">
         <div className="mx-8 flex h-[44px] w-[444px] items-center overflow-hidden rounded-xl bg-[#F6F6F696] px-2 ">
           <HiOutlineMagnifyingGlass size={20} />
           <input
@@ -55,7 +55,7 @@ const App = (): React.ReactElement => {
           />
         </div>
       </div>
-      <div className="ml-[270px] flex h-[100vh] grow flex-col gap-3 bg-background px-12">
+      <div className="ml-[270px] flex h-[100vh] grow flex-col gap-3 bg-background px-12 pt-28">
         <Outlet />
       </div>
     </div>

@@ -4,9 +4,13 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { MainAvatar } from '@UI/index';
+import { Button, MainAvatar, MainModal, TostMessage } from '@UI/index';
 import { ImSpinner3 } from 'react-icons/im';
 import classNames from 'classnames';
+import { IclinicsList } from '@servicesTypes/clinics.types';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import {
   Select,
@@ -25,16 +29,21 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import { Textarea } from '@/shadecn/components/ui/textarea';
 
 export default function ClinicsList() {
   const lang = i18n.language as 'en' | 'ar';
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [indexPage, setIndexPage] = useState<number>(1);
+  const [openRejectReasonModel, setOpenRejectReasonModel] = useState<boolean>(false);
+  const [clinicId, setClinicId] = useState<string>('');
+  const [rejectReason, setRejectReason] = useState<string>('');
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
+  const search = searchParams.get('search');
 
   const fetchClinicsList = () => {
     return clinicsService
-      .clinicsList({ page: indexPage, limit: 20 })
+      .clinicsList({ page: indexPage, limit: 20, search })
       .then(({ payload }) => payload);
   };
 
@@ -42,7 +51,7 @@ export default function ClinicsList() {
     data: clinicsDataList,
     isLoading: clinicsLoading,
     mutate: clinicsMutate,
-  } = useSWR(['Clinics-List', indexPage], fetchClinicsList);
+  } = useSWR(['clinics-List', indexPage, search], fetchClinicsList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     clinicsDataList,
@@ -51,9 +60,58 @@ export default function ClinicsList() {
     clinicsLoading
   );
 
-  console.log('====================================');
-  console.log(clinicsDataList);
-  console.log('====================================');
+  const stateValue = ['approved', 'rejected', 'pending'];
+
+  const handelClinicsStatus = (state, id) => {
+    setIsloadingValue(true);
+    setClinicId(id);
+    if (state === 'rejected') {
+      setOpenRejectReasonModel(true);
+      return;
+    }
+    const body = { clinicAdminApproveStatus: state };
+
+    clinicsService
+      .clinicsUpdateApproval(id, body)
+      .then(() => {
+        clinicsMutate();
+        toast.success('This clinic has been updated status');
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => setIsloadingValue(false));
+  };
+
+  const handleRejectReasonSubmit = () => {
+    setIsloadingValue(true);
+    if (!rejectReason) {
+      toast.error('Please enter a rejection reason');
+      return;
+    }
+    setOpenRejectReasonModel(false);
+    const body = {
+      clinicAdminApproveStatus: 'rejected',
+      clinicAdminRejectionReason: rejectReason,
+    };
+
+    clinicsService
+      .clinicsUpdateApproval(clinicId, body)
+      .then(() => {
+        clinicsMutate();
+        toast.success('This clinic has been updated status');
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => setIsloadingValue(false));
+  };
 
   return (
     <div>
@@ -72,12 +130,14 @@ export default function ClinicsList() {
               <TableRow>
                 <TableHead>Image</TableHead>
                 <TableHead>Name</TableHead>
-                <TableHead>license</TableHead>
+                <TableHead>License</TableHead>
+                <TableHead>Website</TableHead>
+                <TableHead>Documents</TableHead>
                 <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {dataList.map((clinic) => (
+              {(dataList as IclinicsList[]).map((clinic) => (
                 <TableRow key={clinic._id}>
                   <TableCell>
                     <a href={clinic?.profilePictureUrl} target="_blank" rel="noreferrer">
@@ -90,20 +150,41 @@ export default function ClinicsList() {
                   </TableCell>
                   <TableCell>{clinic?.name}</TableCell>
                   <TableCell>
-                    {' '}
-                    <a href={clinic?.license} target="_blank" rel="noreferrer">
-                      license
+                    <a
+                      href={clinic?.license}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-primary-Variant underline">
+                      License
                     </a>
                   </TableCell>
-                  <TableCell>{clinic?.clinicAdminApproveStatus}</TableCell>
                   <TableCell>
-                    {/* <Select
-                      defaultValue={product.isArchived ? stateValue[0].value : stateValue[1].value}
-                      onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
+                    <a
+                      href={clinic?.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-primary-Variant underline">
+                      Website link
+                    </a>
+                  </TableCell>
+                  <TableCell>
+                    {clinic?.trnDocuments?.map((e, index) => (
+                      <li key={index} className="text-primary-Variant underline">
+                        <a href={e} target="_blank" rel="noreferrer">
+                          documents #{index + 1}
+                        </a>
+                      </li>
+                    ))}
+                  </TableCell>
+                  <TableCell>
+                    <Select
+                      defaultValue={clinic?.clinicAdminApproveStatus}
+                      onValueChange={(e) => handelClinicsStatus(e, clinic?._id)}>
                       <SelectTrigger
-                        className={classNames('w-[150px]', {
-                          '!text-success': product?.isArchived === false,
-                          '!text-error': product?.isArchived === true,
+                        className={classNames('w-[150px] capitalize', {
+                          '!text-success': clinic?.clinicAdminApproveStatus === 'approved',
+                          '!text-black': clinic?.clinicAdminApproveStatus === 'pending',
+                          '!text-error': clinic?.clinicAdminApproveStatus === 'rejected',
                         })}>
                         <SelectValue placeholder="Select state" />
                       </SelectTrigger>
@@ -111,11 +192,12 @@ export default function ClinicsList() {
                         <SelectGroup>
                           {stateValue?.map((e) => (
                             <SelectItem
-                              key={e?.value}
-                              value={e?.value}
-                              className={classNames('w-[150px]', {
-                                '!text-success': e?.value === stateValue[1].value,
-                                '!text-error': e?.value === stateValue[0].value,
+                              key={e}
+                              value={e}
+                              className={classNames('w-[150px] capitalize', {
+                                '!text-success': e === 'approved',
+                                '!text-black': e === 'pending',
+                                '!text-error': e === 'rejected',
                               })}>
                               {isloadingValue ? (
                                 <div className="flex items-center gap-2 text-primary-Variant">
@@ -123,13 +205,13 @@ export default function ClinicsList() {
                                   <p>loading...</p>
                                 </div>
                               ) : (
-                                e?.label
+                                e
                               )}
                             </SelectItem>
                           ))}
                         </SelectGroup>
                       </SelectContent>
-                    </Select> */}
+                    </Select>
                   </TableCell>
                 </TableRow>
               ))}
@@ -138,6 +220,19 @@ export default function ClinicsList() {
           {clinicsLoading && <ProductsListSkeleton />}
         </InfiniteScroll>
       </div>
+      <MainModal open={openRejectReasonModel}>
+        <div>
+          <p className="p-2  font-bold text-primary">Rejected reason</p>
+          <Textarea
+            placeholder="Enter rejected reason"
+            value={rejectReason}
+            onChange={(e) => setRejectReason(e?.target?.value)}
+          />
+          <Button onClick={() => handleRejectReasonSubmit()} className="mt-4">
+            Submit
+          </Button>
+        </div>
+      </MainModal>
     </div>
   );
 }

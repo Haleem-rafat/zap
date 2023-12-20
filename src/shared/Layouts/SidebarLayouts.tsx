@@ -98,7 +98,7 @@ export default function SidebarLayouts() {
       className={classNames(
         ' flex shrink-0 grow-0 flex-col ',
         'shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
-        'fixed  h-screen w-[270px] overflow-hidden px-6 py-3 max-sm:w-[85px]'
+        'fixed z-10 h-screen w-[270px] overflow-hidden px-6 py-3 max-sm:w-[85px]'
       )}>
       <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
       <div className="no-scrollbar overflow-y-scroll">

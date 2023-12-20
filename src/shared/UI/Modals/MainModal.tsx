@@ -32,9 +32,7 @@ export default function MainModal({
       <DialogContent className="!rounded-2xl">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          <DialogDescription className={(classNames('max-h-[80dvh] overflow-auto p-3'), className)}>
-            {children}
-          </DialogDescription>
+          <DialogDescription className={(classNames(''), className)}>{children}</DialogDescription>
         </DialogHeader>
       </DialogContent>
     </Dialog>

@@ -17,6 +17,7 @@ import Category from '@/modules/Category/Category';
 import Products from '@/modules/Products/ProductsList';
 import ErrorComponent from '@/shared/Layouts/ErrorComponent';
 import Profile from '@/modules/Profile/Profile';
+import ClinicsList from '@/modules/Clinics/ClinicsList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -58,6 +59,10 @@ export const router = createBrowserRouter([
         element: <ErrorComponent error="soon" />,
       },
       {
+        path: ROUTES.CLINiCS,
+        element: <ClinicsList />,
+      },
+      {
         path: ROUTES.ORDERS,
         element: <ErrorComponent error="soon" />,
       },
@@ -67,6 +72,10 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.PRODUCT,
+        element: <Products />,
+      },
+      {
+        path: ROUTES.OFFERS,
         element: <Products />,
       },
       {

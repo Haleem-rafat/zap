@@ -48,7 +48,7 @@ export default function Products() {
     action: EPermissionAction.CREATE,
   });
 
-  const fetchRolesList = () => {
+  const fetchProductsList = () => {
     return productService
       .productList({ page: indexPage, limit: 20 })
       .then(({ payload }) => payload);
@@ -58,7 +58,7 @@ export default function Products() {
     data: productDataList,
     isLoading: productloading,
     mutate: productMutate,
-  } = useSWR(['product-list', indexPage], fetchRolesList);
+  } = useSWR(['product-list', indexPage], fetchProductsList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     productDataList,
@@ -150,11 +150,13 @@ export default function Products() {
               {(dataList as IProductList[]).map((product) => (
                 <TableRow key={product._id}>
                   <TableCell>
-                    <MainAvatar
-                      name={product?.title?.en}
-                      src={product && product?.images[0]}
-                      size="lg"
-                    />
+                    <a href={product?.images[0]} target="_blank" rel="noreferrer">
+                      <MainAvatar
+                        name={product?.title?.en}
+                        src={product && product?.images[0]}
+                        size="lg"
+                      />
+                    </a>
                   </TableCell>
                   <TableCell>{product?.brand.name?.en}</TableCell>
                   <TableCell>{product?.title?.en}</TableCell>

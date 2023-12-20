@@ -3,7 +3,7 @@ import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { BiSolidOffer } from 'react-icons/bi';
 import { BsBoxSeam } from 'react-icons/bs';
-import { FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
+import { FaHospitalUser, FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
 import { IoAnalyticsSharp } from 'react-icons/io5';
 import { TbCategory, TbClipboardList } from 'react-icons/tb';
 import { CgProfile } from 'react-icons/cg';
@@ -23,6 +23,15 @@ export default function SidebarLayouts() {
       icon: <FaUsers size={20} />,
       canAccess: usePermission({
         role: EPermissionRole.USERS,
+        action: EPermissionAction.READ,
+      }),
+    },
+    {
+      label: 'Clinics',
+      link: ROUTES.CLINiCS,
+      icon: <FaHospitalUser size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.CLINICS,
         action: EPermissionAction.READ,
       }),
     },
@@ -58,7 +67,7 @@ export default function SidebarLayouts() {
       link: ROUTES.OFFERS,
       icon: <BiSolidOffer size={20} />,
       canAccess: usePermission({
-        role: EPermissionRole.OFFERS,
+        role: EPermissionRole.PRODUCTS,
         action: EPermissionAction.READ,
       }),
     },

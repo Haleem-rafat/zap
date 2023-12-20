@@ -14,6 +14,7 @@ export enum ROUTES {
   CATEGORY = '/category',
   PRODUCT = '/product',
   OFFERS = '/offers',
+  OFFERS_DETAILS = '/offers/details/:offerId',
 
   ROLES = '/roles',
   ADMINS = '/admins',

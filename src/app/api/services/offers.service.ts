@@ -8,6 +8,28 @@ class OffersService {
     return data;
   }
 
+  public async offerList(params) {
+    const { data } = await api.get(EAPI.OFFERS, { params });
+    return data;
+  }
+
+  public async offerById(offerId) {
+    const { data } = await api.get(`${EAPI.OFFERS}/${offerId}/details`);
+    return data;
+  }
+  public async offerProductsById(offerId, params) {
+    const { data } = await api.get(`${EAPI.OFFERS}/${offerId}/products`, { params });
+    return data;
+  }
+  public async addProductsInOfferDetails(offerId, body) {
+    const { data } = await api.post(`${EAPI.OFFERS}/${offerId}/products`, body);
+    return data;
+  }
+  public async deleteProductsInOfferDetails(offerId, body) {
+    const { data } = await api.delete(`${EAPI.OFFERS}/${offerId}/products`, { data: body });
+    return data;
+  }
+
   //  Schemas
   public addOfferschemas = Yup.object().shape({
     name: Yup.string().trim().required('Name can not be empty'),
@@ -16,6 +38,7 @@ class OffersService {
     startDate: Yup.string().required('Start date can not be empty'),
     expiryDate: Yup.string().required('Expiry date can not be empty'),
   });
+
   // form filds
   public offerFormFields = [
     {

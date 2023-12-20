@@ -6,9 +6,11 @@ import SelctProducts from './SelctProducts';
 
 interface IAddOfferSheetContentProps {
   setOpenOfferSheet: Dispatch<SetStateAction<boolean>>;
+  offerMutate: any;
 }
 export default function AddOfferSheetContent({
   setOpenOfferSheet,
+  offerMutate,
 }: IAddOfferSheetContentProps): JSX.Element {
   const [offerData, setOfferData] = useState<IOfferData>(null);
   const [step, setStep] = useState<number>(0);
@@ -20,10 +22,6 @@ export default function AddOfferSheetContent({
   const nextStep = (): void => {
     setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
   };
-
-  console.log('====================================');
-  console.log(offerData);
-  console.log('====================================');
 
   const componentsSteps = [
     <OfferForm
@@ -37,6 +35,7 @@ export default function AddOfferSheetContent({
       key="SelctProducts"
       prevStep={prevStep}
       nextStep={nextStep}
+      offerMutate={offerMutate}
       offerData={offerData}
       setOfferData={setOfferData}
       setOpenOfferSheet={setOpenOfferSheet}

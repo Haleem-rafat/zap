@@ -18,6 +18,7 @@ import ErrorComponent from '@/shared/Layouts/ErrorComponent';
 import Profile from '@/modules/Profile/Profile';
 import ClinicsList from '@/modules/Clinics/ClinicsList';
 import OffersList from '@/modules/Offers/OffersList';
+import OfferDetails from '@/modules/Offers/_View/OfferDetails';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -77,6 +78,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.OFFERS,
         element: <OffersList />,
+      },
+      {
+        path: ROUTES.OFFERS_DETAILS,
+        element: <OfferDetails />,
       },
       {
         path: ROUTES.OFFERS,

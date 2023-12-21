@@ -64,10 +64,10 @@ export default function ProductCard({
         <p className="h-[36px] text-sm font-medium">{title}</p>
         <div className="flex items-center gap-x-2 pt-2 text-sm">
           <p className=" font-semibold text-primary-Variant">
-            {price} {currency}
+            {priceAfterDiscount} {currency}
           </p>
           <p className="font-light text-placeholder line-through">
-            {priceAfterDiscount} {currency}
+            {price} {currency}
           </p>
         </div>
       </div>

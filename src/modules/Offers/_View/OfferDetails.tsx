@@ -108,7 +108,7 @@ export default function OfferDetails() {
                 price={product?.price}
                 currency={product?.currency}
                 priceAfterDiscount={product?.priceAfterDiscount}
-                 offerProductMutate={offerProductMutate}
+                offerProductMutate={offerProductMutate}
               />
             ))}
           </div>

@@ -121,14 +121,14 @@ export default function OffersList() {
                     <TableCell>{offer?.name}</TableCell>
                     <TableCell>{offer?.discount}</TableCell>
                     <TableCell>{offer?.discountType}</TableCell>
-                    <TableCell>{moment(offer?.startDate).format('LL')}</TableCell>
-                    <TableCell>{moment(offer?.expiryDate).format('LL')}</TableCell>
+                    <TableCell>{moment(offer?.startDate).utc().format('LL')}</TableCell>
+                    <TableCell>{moment(offer?.expiryDate).utc().format('LL')}</TableCell>
                     <TableCell
                       className="cursor-pointer"
                       onClick={() =>
                         navigate(generatePath(ROUTES.OFFERS_DETAILS, { offerId: offer?._id }))
                       }>
-                      <FaEye size={30} />
+                      <FaEye size={20} />
                     </TableCell>
                   </TableRow>
                 ))}

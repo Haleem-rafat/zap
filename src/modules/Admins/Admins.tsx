@@ -49,6 +49,11 @@ export default function Admins() {
     action: EPermissionAction.CREATE,
   });
 
+  const canUpdate = usePermission({
+    role: EPermissionRole.ADMINS,
+    action: EPermissionAction.UPDATE,
+  });
+
   const fetchAdminList = () => {
     return adminService.adminList({ page: indexPage, limit: 20 }).then(({ payload }) => payload);
   };
@@ -105,7 +110,7 @@ export default function Admins() {
           </Button>
         </div>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
         <InfiniteScroll
           dataLength={dataList?.length || 0}
           next={handleLoadMore}
@@ -130,6 +135,7 @@ export default function Admins() {
                   <TableCell>{admin?.role?.name}</TableCell>
                   <TableCell className="px-8 text-start">
                     <Select
+                      disabled={!canUpdate}
                       defaultValue={admin?.status}
                       onValueChange={(e) => handleAdminStatus(e, admin?._id)}>
                       <SelectTrigger

@@ -23,6 +23,9 @@ const MainDatePicker = ({
   field,
   disabled = false,
 }: IMainDatePickerProps): JSX.Element => {
+  const unixTimestamp = 1703681520;
+  const test = moment(field?.value);
+
   return (
     <FormItem className={cn({ 'pointer-events-none  opacity-50': disabled })}>
       <Popover.Root>
@@ -54,6 +57,7 @@ const MainDatePicker = ({
               mode="single"
               selected={field?.value}
               onSelect={(value) => field?.onChange(value)}
+              initialFocus
             />
           </div>
         </Popover.Content>

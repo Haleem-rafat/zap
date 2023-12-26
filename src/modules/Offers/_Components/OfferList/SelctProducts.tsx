@@ -11,6 +11,7 @@ import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import { useTranslation } from 'react-i18next';
 import { IOfferData } from '@servicesTypes/offer.types';
+import moment from 'moment';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import CategoryListSkeleton from '@/modules/Products/_Components/Category/categoryListSkeleton';
 
@@ -88,7 +89,7 @@ export default function SelctProducts({
   };
 
   return (
-    <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+    <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
       <InfiniteScroll
         dataLength={dataList?.length || 0}
         next={handleLoadMore}

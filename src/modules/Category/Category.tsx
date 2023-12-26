@@ -96,7 +96,7 @@ export default function Category() {
         .archiveCategory(id)
         .then(() => {
           toast.success('This category has been activated');
-          categoryMutate({ status: 'active' });
+          categoryMutate();
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -110,7 +110,7 @@ export default function Category() {
         .unArchiveCategory(id)
         .then(() => {
           toast.success('This category has been archived');
-          categoryMutate({ status: 'archived' });
+          categoryMutate();
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -199,9 +199,7 @@ export default function Category() {
                     <TableCell>{Category.name.ar}</TableCell>
                     <TableCell>
                       <Select
-                        defaultValue={
-                          Category.isArchived ? stateValue[0].value : stateValue[1].value
-                        }
+                        value={Category.isArchived ? stateValue[0].value : stateValue[1].value}
                         onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
                         <SelectTrigger
                           className={classNames('w-[150px]', {

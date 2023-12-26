@@ -115,7 +115,7 @@ export default function CategoryProduct({
   }, [productsData, productId]);
 
   return (
-    <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+    <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
       <div className="flex h-[44px] w-full items-center overflow-hidden rounded-xl bg-[#F6F6F696] px-2 ">
         <HiOutlineMagnifyingGlass size={20} />
         <input

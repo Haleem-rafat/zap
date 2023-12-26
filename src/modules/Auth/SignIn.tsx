@@ -45,7 +45,11 @@ export default function SignIn() {
       .login(values)
       .then((data) => {
         dispatch(loginAction(data));
-        toast.success(`Welcome ${data.firstName + data.lastName} to Zap Admin`);
+        toast.success(
+          ` "Welcome back, ${
+            data.firstName + data.lastName
+          } You have successfully signed in to the admin dashboard." `
+        );
         navigate(ROUTES.CATEGORY);
       })
       .catch((error: AxiosError<ICustomError>) => {

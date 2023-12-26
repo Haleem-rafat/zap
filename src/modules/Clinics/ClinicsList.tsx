@@ -1,6 +1,6 @@
 import i18n from '@app/locales/i18n';
 import clinicsService from '@services/clinics.service';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import InfiniteScroll from 'react-infinite-scroll-component';
@@ -30,6 +30,7 @@ import {
 } from '@/shadecn/components/ui/table';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { Textarea } from '@/shadecn/components/ui/textarea';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function ClinicsList() {
   const lang = i18n.language as 'en' | 'ar';
@@ -40,6 +41,11 @@ export default function ClinicsList() {
   const [rejectReason, setRejectReason] = useState<string>('');
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
   const search = searchParams.get('search');
+
+  const canUpdate = usePermission({
+    role: EPermissionRole.CLINICS,
+    action: EPermissionAction.UPDATE,
+  });
 
   const fetchClinicsList = () => {
     return clinicsService
@@ -65,6 +71,7 @@ export default function ClinicsList() {
   const handelClinicsStatus = (state, id) => {
     setIsloadingValue(true);
     setClinicId(id);
+
     if (state === 'rejected') {
       setOpenRejectReasonModel(true);
       return;
@@ -87,15 +94,19 @@ export default function ClinicsList() {
   };
 
   const handleRejectReasonSubmit = () => {
+    clinicsMutate();
     setIsloadingValue(true);
-    if (!rejectReason) {
+    const trimmedRejectReason = rejectReason.trim();
+    if (!trimmedRejectReason) {
       toast.error('Please enter a rejection reason');
+      setIsloadingValue(false);
       return;
     }
+
     setOpenRejectReasonModel(false);
     const body = {
       clinicAdminApproveStatus: 'rejected',
-      clinicAdminRejectionReason: rejectReason,
+      clinicAdminRejectionReason: trimmedRejectReason,
     };
 
     clinicsService
@@ -113,12 +124,19 @@ export default function ClinicsList() {
       .finally(() => setIsloadingValue(false));
   };
 
+  useEffect(() => {
+    if (openRejectReasonModel === false) {
+      setIsloadingValue(false);
+      clinicsMutate();
+    }
+  }, [openRejectReasonModel === false]);
+
   return (
     <div>
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Clinics</h1>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 230px)', overflow: 'auto' }}>
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
         <InfiniteScroll
           dataLength={dataList?.length || 0}
           next={handleLoadMore}
@@ -178,8 +196,11 @@ export default function ClinicsList() {
                   </TableCell>
                   <TableCell>
                     <Select
-                      defaultValue={clinic?.clinicAdminApproveStatus}
-                      onValueChange={(e) => handelClinicsStatus(e, clinic?._id)}>
+                      disabled={!canUpdate}
+                      value={clinic?.clinicAdminApproveStatus}
+                      onValueChange={(e) => {
+                        handelClinicsStatus(e, clinic?._id);
+                      }}>
                       <SelectTrigger
                         className={classNames('w-[150px] capitalize', {
                           '!text-success': clinic?.clinicAdminApproveStatus === 'approved',
@@ -201,7 +222,7 @@ export default function ClinicsList() {
                               })}>
                               {isloadingValue ? (
                                 <div className="flex items-center gap-2 text-primary-Variant">
-                                  <ImSpinner3 size={15} className="animate-spin " />
+                                  <ImSpinner3 size={15} className="animate-spin" />
                                   <p>loading...</p>
                                 </div>
                               ) : (
@@ -220,9 +241,9 @@ export default function ClinicsList() {
           {clinicsLoading && <ProductsListSkeleton />}
         </InfiniteScroll>
       </div>
-      <MainModal open={openRejectReasonModel}>
+      <MainModal open={openRejectReasonModel} onOpenChange={() => setOpenRejectReasonModel(false)}>
         <div>
-          <p className="p-2  font-bold text-primary">Rejected reason</p>
+          <p className="p-2 font-bold text-primary">Rejected reason</p>
           <Textarea
             placeholder="Enter rejected reason"
             value={rejectReason}

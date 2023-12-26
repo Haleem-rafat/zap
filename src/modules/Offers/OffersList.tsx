@@ -1,19 +1,16 @@
-import { useEffect, useState } from 'react';
 import { Button } from '@UI/index';
+import { ROUTES } from '@constants/routes';
 import offersService from '@services/offers.service';
-import useSWRMutation from 'swr/mutation';
-import InfiniteScroll from 'react-infinite-scroll-component';
 import { IOfferList } from '@servicesTypes/offer.types';
 import moment from 'moment';
+import { useState } from 'react';
 import { FaEye } from 'react-icons/fa';
+import InfiniteScroll from 'react-infinite-scroll-component';
 import { generatePath, useNavigate } from 'react-router-dom';
-import { ROUTES } from '@constants/routes';
+import useSWR from 'swr';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import AddOfferSheetContent from './_Components/OfferList/AddOfferSheetContent';
-import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
-import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import {
   Table,
   TableBody,
@@ -22,6 +19,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function OffersList() {
   const navigate = useNavigate();
@@ -34,21 +34,21 @@ export default function OffersList() {
     action: EPermissionAction.CREATE,
   });
 
-  const fetchCategoryList = (_, { arg }: { arg: { status: string } }) => {
+  const fetchCategoryList = () => {
     return offersService
       .offerList({
         page: indexPage,
         limit: 20,
-        status: arg?.status,
+        status: status,
       })
       .then(({ payload }) => payload);
   };
 
   const {
     data: offerDataList,
-    isMutating: offerloading,
-    trigger: offerMutate,
-  } = useSWRMutation(['offers-list', indexPage, status], fetchCategoryList);
+    isLoading: offerloading,
+    mutate: offerMutate,
+  } = useSWR(['offers-list', indexPage, status], fetchCategoryList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     offerDataList,
@@ -58,13 +58,9 @@ export default function OffersList() {
   );
 
   const handleOfferStatusTabsChange = (newOfferStatus: string) => {
+    setIndexPage(1);
     setstatus(newOfferStatus);
-    offerMutate({ status: newOfferStatus });
   };
-
-  useEffect(() => {
-    offerMutate({ status: 'active' });
-  }, []);
 
   return (
     <div>
@@ -94,7 +90,7 @@ export default function OffersList() {
         </TabsList>
       </Tabs>
 
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
         <InfiniteScroll
           dataLength={dataList?.length || 0}
           next={handleLoadMore}
@@ -116,8 +112,8 @@ export default function OffersList() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {(dataList as IOfferList[]).map((offer) => (
-                  <TableRow key={offer._id}>
+                {(dataList as IOfferList[])?.map((offer) => (
+                  <TableRow key={offer?._id}>
                     <TableCell>{offer?.name}</TableCell>
                     <TableCell>{offer?.discount}</TableCell>
                     <TableCell>{offer?.discountType}</TableCell>

@@ -84,8 +84,8 @@ export default function Products() {
       productService
         .archiveProduct(id)
         .then(() => {
-          productMutate();
           toast.success('This product has been archived');
+          productMutate();
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -98,8 +98,8 @@ export default function Products() {
       productService
         .unArchiveProduct(id)
         .then(() => {
-          productMutate();
           toast.success('This product has been activated');
+          productMutate();
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -165,7 +165,7 @@ export default function Products() {
                   <TableCell>{product?.quantityInStock}</TableCell>
                   <TableCell>
                     <Select
-                      defaultValue={product.isArchived ? stateValue[0].value : stateValue[1].value}
+                      value={product.isArchived ? stateValue[0].value : stateValue[1].value}
                       onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
                       <SelectTrigger
                         className={classNames('w-[150px]', {

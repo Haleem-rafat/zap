@@ -38,6 +38,17 @@ export default function MainAttachmentUpload({
   const [progress, setProgress] = useState(13);
   const [filePreviews, setFilePreviews] = useState([]);
 
+  useEffect(() => {
+    if (field?.value) {
+      setFilePreviews(field?.value);
+      setCloudURLs(field?.value);
+    }
+  }, []);
+
+  useEffect(() => {
+    field.onChange(cloudURLs);
+  }, [cloudURLs]);
+
   const { getRootProps, getInputProps, open } = useDropzone({
     accept: { 'image/png': ['.png'], 'image/jpg': ['.jpg', '.jpeg'], 'application/pdf': ['.pdf'] },
     multiple: true,
@@ -102,17 +113,6 @@ export default function MainAttachmentUpload({
   };
 
   useEffect(() => {
-    if (field?.value) {
-      setFilePreviews(field?.value);
-      setCloudURLs(field?.value);
-    }
-  }, []);
-
-  useEffect(() => {
-    field.onChange(cloudURLs);
-  }, [cloudURLs]);
-
-  useEffect(() => {
     if (isLoading) {
       const timer = setTimeout(() => setProgress(100), 900);
       return () => clearTimeout(timer);
@@ -133,9 +133,9 @@ export default function MainAttachmentUpload({
               <p className="text-sm  text-primary-Variant">This might takes a few seconds.</p>
             </div>
           </div>
-        ) : filePreviews.length > 0 ? (
+        ) : filePreviews?.length > 0 ? (
           <div>
-            {filePreviews.map((preview, index) => (
+            {filePreviews?.map((preview, index) => (
               <div
                 key={index}
                 className="my-1 flex  items-center justify-between gap-y-1 rounded-lg bg-gray-100 px-4 py-1">
@@ -170,7 +170,7 @@ export default function MainAttachmentUpload({
           </div>
         )}
 
-        {filePreviews.length > 0 && (
+        {filePreviews?.length > 0 && (
           <Button
             className="w-fit p-0 pt-2 text-sm font-semibold"
             onClick={open}

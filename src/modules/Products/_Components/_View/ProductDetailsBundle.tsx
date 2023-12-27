@@ -1,5 +1,5 @@
 import { ROUTES } from '@constants/routes';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import useSWR from 'swr';
 
@@ -10,11 +10,14 @@ import { IoArrowBackCircleOutline } from 'react-icons/io5';
 
 import productService from '@services/product.service';
 import { IProductListBundle } from '@servicesTypes/product.type';
+import ProductsSheerContent from '../Products/ProductsSheerContent';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import MainSkeleton from '@/modules/Offers/_Components/ProductsInOfferDetails/MainSkeleton';
 
 export default function ProductDetailsBundle() {
   const lang = i18n.language as 'en' | 'ar';
   const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
   const { productId } = useParams();
   const [openProductSheet, setOpenProductSheet] = useState<boolean>(false);
 
@@ -50,7 +53,13 @@ export default function ProductDetailsBundle() {
           <h1 className=" text-2xl">Bundle details</h1>
         </div>
         <div>
-          <Button onClick={() => setOpenProductSheet(true)}>Edit Bundle</Button>
+          <Button
+            onClick={() => {
+              setOpenProductSheet(true);
+              setSearchParams({ isBundel: 'true' });
+            }}>
+            Edit Bundle
+          </Button>
         </div>
       </div>
       <div>
@@ -74,27 +83,29 @@ export default function ProductDetailsBundle() {
       </div>
       <div className="mt-5">
         <p className="font-semibold text-black">Item Products in Bundle</p>
-        {productByIdData?.itemProducts?.map((product) => (
-          <ProductCard
-            key={product?._id}
-            productId={product?._id}
-            image={product && product?.images[0]}
-            title={product?.title[lang]}
-          />
-        ))}
+        <div className="flex gap-5">
+          {productByIdData?.itemProducts?.map((product) => (
+            <ProductCard
+              key={product?._id}
+              productId={product?._id}
+              image={product && product?.images[0]}
+              title={product?.title[lang]}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* <Sheet open={openProductSheet} onOpenChange={() => setOpenProductSheet(false)}>
+      <Sheet open={openProductSheet} onOpenChange={() => setOpenProductSheet(false)}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Add product in {`" ${offerByIdData?.name} "`} offer</SheetTitle>
-            <AddProductInOffer
+            <SheetTitle>Edit bundel</SheetTitle>
+            <ProductsSheerContent
               setOpenProductSheet={setOpenProductSheet}
-              offerProductMutate={offerProductMutate}
+              productMutate={productByIdMutate}
             />
           </SheetHeader>
         </SheetContent>
-      </Sheet> */}
+      </Sheet>
     </div>
   );
 }

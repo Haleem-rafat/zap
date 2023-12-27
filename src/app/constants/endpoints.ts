@@ -28,6 +28,8 @@ export enum EAPI {
 
   // product
   PRODUCT = '/products/admin/product',
+  PRODUCT_ITEMS = '/products/admin/product/item',
+  PRODUCT_BUNDLE = '/products/admin/product/bundle',
   PRODUCT_DETAILS = '/products/admin/product/details',
   PRODUCT_ARCHIVE = '/products/admin/product/archive',
   PRODUCT_UN_ARCHIVE = '/products/admin/product/unarchive',

@@ -130,6 +130,7 @@ export default function ProductsListBundlesTable({
                 <TableCell>{`${product?.price} ${product?.currency}`}</TableCell>
                 <TableCell>
                   <PopOverMenuProducts
+                    isBundel
                     productId={product?._id}
                     setOpenProductSheet={setOpenProductSheet}
                   />
@@ -138,7 +139,9 @@ export default function ProductsListBundlesTable({
                   className="cursor-pointer"
                   onClick={() =>
                     navigate(
-                      generatePath(ROUTES.PRODUCT_BUNDLE_DETAILS, { productId: product?._id })
+                      generatePath(ROUTES.PRODUCT_BUNDLE_DETAILS, {
+                        productId: product?._id,
+                      })
                     )
                   }>
                   <FaEye size={20} />

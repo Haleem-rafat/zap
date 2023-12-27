@@ -4,7 +4,11 @@ import useSWR, { KeyedMutator } from 'swr';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { ICategoryList } from '@servicesTypes/category.types';
 import { Button, MainAvatar, TostMessage } from '@UI/index';
-import { IProductList, IProductStoredData } from '@servicesTypes/product.type';
+import {
+  IProductListBundle,
+  IProductListItems,
+  IProductStoredData,
+} from '@servicesTypes/product.type';
 import classNames from 'classnames';
 import productService from '@services/product.service';
 import { AxiosError } from 'axios';
@@ -21,7 +25,9 @@ interface ICategoryProductProps {
   productsData: IProductStoredData;
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
   setProductsData: Dispatch<SetStateAction<IProductStoredData>>;
-  productMutate: KeyedMutator<IResponsePayload<IProductList>>;
+  productMutate:
+    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IProductListBundle>;
 }
 
 export default function CategoryProduct({
@@ -82,7 +88,7 @@ export default function CategoryProduct({
         ar: productsData?.descriptionAr,
       },
       images: productsData?.images?.map((e) => e),
-      video: productsData?.video,
+      video: productsData?.video || undefined,
       price: productsData?.price,
       quantityInStock: productsData?.quantityInStock,
       weight: productsData?.weight,
@@ -91,8 +97,8 @@ export default function CategoryProduct({
     };
 
     const api = productId
-      ? productService.editProduct(productId, body)
-      : productService.addNewproduct(body);
+      ? productService.editItemsProduct(productId, body)
+      : productService.addNewItemsproduct(body);
     api
       .then(() => {
         productMutate();
@@ -178,7 +184,7 @@ export default function CategoryProduct({
         <div className="flex gap-5 ">
           <Button
             variant="secondary"
-            className="h-[48px]"
+            className="h-[48px] w-fit"
             onClick={() => {
               prevStep();
               setProductsData(productsData);
@@ -188,7 +194,7 @@ export default function CategoryProduct({
           <Button
             loading={isloading}
             type="submit"
-            className="h-[48px]"
+            className="h-[48px] !w-44"
             onClick={() => handelOnSelect()}>
             {productId ? 'Edit' : 'Submit'}
           </Button>

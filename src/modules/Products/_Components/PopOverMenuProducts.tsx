@@ -8,11 +8,13 @@ import classNames from 'classnames';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface IPopOverMenuProductsProps {
+  isBundel?: boolean;
   productId: string;
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
 }
 
 export default function PopOverMenuProducts({
+  isBundel = false,
   productId,
   setOpenProductSheet,
 }: IPopOverMenuProductsProps): JSX.Element {
@@ -38,7 +40,7 @@ export default function PopOverMenuProducts({
           <button
             type="button"
             onClick={() => {
-              setSearchParams({ productId });
+              setSearchParams({ productId, isBundel: isBundel ? 'true' : 'false' });
               setOpenProductSheet(true);
             }}
             className={classNames(

@@ -65,6 +65,19 @@ export interface IProductStoredData {
   categoryId?: string;
 }
 
+export interface IProductBundelStoredData {
+  titleEn: string;
+  titleAr: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  quantityInStock: number;
+  price: number;
+  currency: string;
+  images?: string[];
+  video?: string;
+  itemProducts?: string[];
+}
+
 export interface IProductListBundle {
   _id: string;
   itemProducts: IItemProduct[];
@@ -82,6 +95,7 @@ export interface IProductListBundle {
   createdAt: string;
   isInOffer: boolean;
   appliedOffer?: IAppliedOffer;
+  video?: string;
 }
 
 export interface IItemProduct {

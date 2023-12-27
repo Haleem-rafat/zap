@@ -1,8 +1,8 @@
 import { EAPI } from '@constants/endpoints';
-import { IRoleList } from '@servicesTypes/role.types';
 import * as Yup from 'yup';
 import axios from 'axios';
-import { IProductList } from '@servicesTypes/product.type';
+
+import { IProductListBundle, IProductListItems } from '@servicesTypes/product.type';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
@@ -28,23 +28,33 @@ class ProductService {
     return cloudURL;
   }
 
-  public async productList(params): Promise<ICustomResponse<IProductList>> {
+  public async productList(params): Promise<ICustomResponse<IProductListItems>> {
     const { data } = await api.get(EAPI.PRODUCT, { params });
     return data;
   }
 
-  public async productById(productId): Promise<ICustomResponse<IProductList>> {
+  public async productById(
+    productId
+  ): Promise<ICustomResponse<IProductListItems | IProductListBundle>> {
     const { data } = await api.get(`${EAPI.PRODUCT_DETAILS}/${productId}`);
     return data;
   }
 
-  public async addNewproduct(body) {
-    const { data } = await api.post(EAPI.PRODUCT, body);
+  public async addNewItemsproduct(body) {
+    const { data } = await api.post(EAPI.PRODUCT_ITEMS, body);
+    return data;
+  }
+  public async editItemsProduct(productId, body) {
+    const { data } = await api.patch(`${EAPI.PRODUCT_ITEMS}/${productId}/details`, body);
     return data;
   }
 
-  public async editProduct(productId, body) {
-    const { data } = await api.patch(`${EAPI.PRODUCT_DETAILS}/${productId}`, body);
+  public async addNewBundleproduct(body) {
+    const { data } = await api.post(EAPI.PRODUCT_BUNDLE, body);
+    return data;
+  }
+  public async editBundelProduct(productId, body) {
+    const { data } = await api.patch(`${EAPI.PRODUCT_BUNDLE}/${productId}/details`, body);
     return data;
   }
 
@@ -92,6 +102,7 @@ class ProductService {
     video: Yup.string().notRequired(),
     hyperLink: Yup.string().trim().notRequired(),
   });
+
   public addMeasureProductSchemas = Yup.object().shape({
     quantityInStock: Yup.number().required('Quantity in stock can not be empty'),
     weight: Yup.number().required('weight can not be empty'),
@@ -100,6 +111,18 @@ class ProductService {
     applicationSite: Yup.object().required('Application Site can not be empty'),
     degreeOfPenetration: Yup.object().required('Category Site can not be empty'),
     ingredients: Yup.array().required('Ingredients Site can not be empty'),
+  });
+
+  public AddProductBundelSchemas = Yup.object().shape({
+    titleEn: Yup.string().trim().required('English title can not be empty'),
+    titleAr: Yup.string().trim().required('Arabic title can not be empty'),
+    descriptionEn: Yup.string().trim().required('English description can not be empty'),
+    descriptionAr: Yup.string().trim().required('Arabic description can not be empty'),
+    quantityInStock: Yup.number().required('Quantity in stock can not be empty'),
+    price: Yup.number().required('Price can not be empty'),
+    currency: Yup.string().trim().required('Currency can not be empty'),
+    images: Yup.array().required('Images can not be empty'),
+    video: Yup.string().notRequired(),
   });
 
   //form_fields_product_info
@@ -132,6 +155,32 @@ class ProductService {
     },
     { key: 'weight', label: 'Size', type: 'number', placeholder: 'Enter weight', min: 1 },
     { key: 'weightUnit', label: 'Size unit', type: 'text', placeholder: 'Enter Weight unit' },
+  ];
+
+  public AddProductBundelFields = [
+    { key: 'titleEn', label: 'English title', type: 'text', placeholder: 'Enter English title' },
+    { key: 'titleAr', label: 'Arabic title', type: 'text', placeholder: 'Enter Arabic title' },
+    {
+      key: 'descriptionEn',
+      label: 'English description',
+      type: 'textarea',
+      placeholder: 'Enter English description',
+    },
+    {
+      key: 'descriptionAr',
+      label: 'Arabic description',
+      type: 'textarea',
+      placeholder: 'Enter Arabic description',
+    },
+    {
+      key: 'quantityInStock',
+      label: 'Stock',
+      type: 'number',
+      placeholder: 'Enter quantity in stock',
+      min: 1,
+    },
+    { key: 'price', label: 'Price', type: 'number', placeholder: 'Enter Price', min: 1 },
+    { key: 'currency', label: 'Currency', type: 'text', placeholder: 'Enter currency' },
   ];
 }
 

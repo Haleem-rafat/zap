@@ -1,18 +1,17 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { Stepper } from '@UI/index';
-import useSWR, { KeyedMutator } from 'swr';
 import { IResponsePayload } from '@app/api/api-types';
-import { IProductList, IProductStoredData } from '@servicesTypes/product.type';
-import { useSearchParams } from 'react-router-dom';
-import productService from '@services/product.service';
-import MeasureForm from '../Measure/MeasureForm';
-import CategoryProduct from '../Category/Category';
-import ProductForm from './ProductForm';
-import AdminFormSkeleton from '@/modules/Admins/_Components/AdminFormSkeleton';
+import { IProductListBundle, IProductListItems } from '@servicesTypes/product.type';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { KeyedMutator } from 'swr';
+import { useParams, useSearchParams } from 'react-router-dom';
+import AddPrductItems from './AddPrductItems';
+import AddProductBundle from './AddProductBundle';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 
 interface IProductsSheerContentProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
-  productMutate: KeyedMutator<IResponsePayload<IProductList>>;
+  productMutate:
+    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IProductListBundle>;
 }
 
 export default function ProductsSheerContent({
@@ -20,107 +19,44 @@ export default function ProductsSheerContent({
   productMutate,
 }: IProductsSheerContentProps): JSX.Element {
   const [searchParams] = useSearchParams();
-  const [productsData, setProductsData] = useState<IProductStoredData | null>(null);
-  const [step, setStep] = useState<number>(0);
-
-  const productId = searchParams.get('productId');
-  const stepperDate = [{ name: 'Info' }, { name: 'Measure' }, { name: 'Category' }];
-
-  const prevStep = (): void => {
-    setStep((prevIndex) => (prevIndex < 1 ? step : step - 1));
-  };
-  const nextStep = (): void => {
-    setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
-  };
-
-  const {
-    data: productIdByIdData,
-    isLoading: productIdIsLoading,
-    mutate: productIdMutate,
-  } = useSWR(
-    ['product-by-id', productId],
-    () =>
-      productId &&
-      productService.productById(productId).then(({ payload }) => payload?.data as IProductList)
-  );
-
-  useEffect(() => {
-    if (productIdByIdData && productId) {
-      setProductsData({
-        titleEn: productIdByIdData?.title?.en,
-        titleAr: productIdByIdData?.title?.ar,
-        descriptionEn: productIdByIdData?.description?.en,
-        descriptionAr: productIdByIdData?.description?.ar,
-        price: productIdByIdData?.price,
-        quantityInStock: productIdByIdData?.quantityInStock,
-        weight: productIdByIdData?.weight,
-        weightUnit: productIdByIdData?.weightUnit,
-        currency: productIdByIdData?.currency,
-        images: productIdByIdData?.images?.map((e) => e),
-        video: productIdByIdData?.video,
-        applicationSite: {
-          label: productIdByIdData?.applicationSite?.name?.en,
-          value: productIdByIdData?.applicationSite?._id,
-        },
-        brand: { label: productIdByIdData?.brand?.name?.en, value: productIdByIdData?.brand?._id },
-        degreeOfPenetration: {
-          label: productIdByIdData?.degreeOfPenetration?.name?.en,
-          value: productIdByIdData?.degreeOfPenetration?._id,
-        },
-        ingredients: productIdByIdData?.ingredients?.map((e) => ({
-          label: e?.name?.en,
-          value: e?._id,
-        })),
-        categoryId: productIdByIdData?.category?._id,
-        hyperLink: productIdByIdData?.hyperLink,
-      });
-    }
-  }, [productIdByIdData]);
-
-  useEffect(() => {
-    productIdMutate();
-  }, [productId]);
-
-  const componentsSteps = [
-    <ProductForm
-      key="ProductFormrInfo"
-      nextStep={nextStep}
-      productsData={productsData}
-      setProductsData={setProductsData}
-      setOpenProductSheet={setOpenProductSheet}
-    />,
-    <MeasureForm
-      key="MeasureForm"
-      nextStep={nextStep}
-      prevStep={prevStep}
-      productsData={productsData}
-      setProductsData={setProductsData}
-      setOpenProductSheet={setOpenProductSheet}
-    />,
-    <CategoryProduct
-      key="CategoryProduct"
-      prevStep={prevStep}
-      productMutate={productMutate}
-      productsData={productsData}
-      setProductsData={setProductsData}
-      setOpenProductSheet={setOpenProductSheet}
-    />,
-  ];
-
-  if (productIdIsLoading && !productsData) return <AdminFormSkeleton />;
+  const productIdprams = searchParams.get('productId');
+  const { productId } = useParams();
+  const isBundel = searchParams.get('isBundel');
 
   return (
-    <div className="h-[calc(100vh] mt-6 overflow-hidden">
-      <Stepper active={step} stepperDate={stepperDate} />
-      <div className="h-[calc(100vh-100px)]">
-        {(productsData && !productId) ||
-        (!productsData && !productId) ||
-        (productsData && productId) ? (
-          componentsSteps[step] ?? componentsSteps[0]
-        ) : (
-          <AdminFormSkeleton />
-        )}
-      </div>
+    <div className="h-[calc(100vh)] overflow-hidden">
+      <Tabs value={JSON.parse(isBundel) ? 'bundle' : 'item'} className="mb-5 ">
+        <TabsList className="h-10 w-full rounded-lg">
+          <TabsTrigger
+            disabled={productIdprams && productId && true}
+            className="h-8 w-full "
+            value="item">
+            Items
+          </TabsTrigger>
+          <TabsTrigger
+            disabled={productIdprams && productId && true}
+            className="h-8 w-full "
+            value="bundle">
+            Bundles
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="item">
+          <div className=" rounded-xl border px-4 ">
+            <AddPrductItems
+              productMutate={productMutate}
+              setOpenProductSheet={setOpenProductSheet}
+            />
+          </div>
+        </TabsContent>
+        <TabsContent value="bundle">
+          <div className=" rounded-xl border px-4 ">
+            <AddProductBundle
+              productMutate={productMutate}
+              setOpenProductSheet={setOpenProductSheet}
+            />
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

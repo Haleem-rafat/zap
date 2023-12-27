@@ -232,14 +232,14 @@ export default function MeasureForm({
             <div className="flex gap-5 ">
               <Button
                 variant="secondary"
-                className="h-[48px]"
+                className="h-[48px] w-fit"
                 onClick={() => {
                   prevStep();
                   setProductsData(productsData);
                 }}>
                 Back to Info
               </Button>
-              <Button type="submit" className="h-[48px] ">
+              <Button type="submit" className="h-[48px] !w-44 ">
                 Next
               </Button>
             </div>

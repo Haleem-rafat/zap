@@ -84,13 +84,13 @@ export default function MainVideoUpload({
 
   useEffect(() => {
     if (field?.value) {
-      setFilePreview(field?.value);
-      setCloudURL(field?.value);
+      setFilePreview(field?.value || '');
+      setCloudURL(field?.value || '');
     }
   }, []);
 
   useEffect(() => {
-    field.onChange(cloudURL);
+    field.onChange(cloudURL || '');
   }, [cloudURL]);
 
   useEffect(() => {
@@ -146,18 +146,6 @@ export default function MainVideoUpload({
             </div>
           </div>
         )}
-
-        {/* {filePreview && (
-          <Button
-            className="w-fit p-0 pt-2 text-sm font-semibold"
-            onClick={open}
-            loading={false}
-            isHeight={false}
-            type="button"
-            variant="tertiary">
-            {textButton}
-          </Button>
-        )} */}
       </div>
       <p className="text-[0.8rem] font-medium text-red-500">{fileRejection}</p>
       <FormMessage />

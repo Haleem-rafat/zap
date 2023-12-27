@@ -1,38 +1,21 @@
-import { Button, MainAvatar, TostMessage } from '@UI/index';
-import productService from '@services/product.service';
-import { IProductList } from '@servicesTypes/product.type';
-import { useEffect, useState } from 'react';
-import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
-import useSWR from 'swr';
-import { Select } from '@radix-ui/react-select';
-import { ImSpinner3 } from 'react-icons/im';
-import { AxiosError } from 'axios';
-import { ICustomError } from '@app/api/api-types';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+
+import useSWR from 'swr';
+import productService from '@services/product.service';
+import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
-import classNames from 'classnames';
-import PopOverMenuProducts from './_Components/PopOverMenuProducts';
-import ProductsListSkeleton from './_Components/Products/ProductsListSkeleton';
+
+import { Button, TostMessage } from '@UI/index';
 import ProductsSheerContent from './_Components/Products/ProductsSheerContent';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/shadecn/components/ui/table';
+import ProductsListItmesTable from './_Components/ProductsTables/ProductsListItmesTable';
+import ProductsListBundlesTable from './_Components/ProductsTables/ProductsListBundlesTable';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
-import useInfiniteScroll from '@/hooks/useInfiniteScroll';
-import {
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/shadecn/components/ui/select';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function Products() {
   const lang = i18n.language as 'en' | 'ar';
@@ -40,6 +23,7 @@ export default function Products() {
   const [openProducSheet, setOpenProductSheet] = useState(false);
   const [indexPage, setIndexPage] = useState<number>(1);
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
+  const [tabsStatus, setTabsStatus] = useState<string>('item');
 
   const productId = searchParams.get('productId');
 
@@ -50,7 +34,7 @@ export default function Products() {
 
   const fetchProductsList = () => {
     return productService
-      .productList({ page: indexPage, limit: 20 })
+      .productList({ page: indexPage, limit: 20, productType: tabsStatus })
       .then(({ payload }) => payload);
   };
 
@@ -58,7 +42,7 @@ export default function Products() {
     data: productDataList,
     isLoading: productloading,
     mutate: productMutate,
-  } = useSWR(['product-list', indexPage], fetchProductsList);
+  } = useSWR(['product-list', indexPage, tabsStatus], fetchProductsList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     productDataList,
@@ -66,17 +50,6 @@ export default function Products() {
     setIndexPage,
     productloading
   );
-
-  const stateValue = [
-    {
-      value: 'ARCHIVE',
-      label: 'Archive',
-    },
-    {
-      value: 'UNARCHIVE',
-      label: 'Active',
-    },
-  ];
 
   const handelCategoryStatus = (value, id) => {
     setIsloadingValue(true);
@@ -111,6 +84,11 @@ export default function Products() {
     }
   };
 
+  const handleProductTabsChange = (newTabStatus: string) => {
+    setIndexPage(1);
+    setTabsStatus(newTabStatus);
+  };
+
   useEffect(() => {
     !openProducSheet && setSearchParams({});
   }, [openProducSheet]);
@@ -125,93 +103,46 @@ export default function Products() {
           </Button>
         </div>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
-        <InfiniteScroll
-          dataLength={dataList?.length || 0}
-          next={handleLoadMore}
-          hasMore={hasMore}
-          loader={<ProductsListSkeleton />}
-          scrollableTarget="scrollableDiv">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Image</TableHead>
-                <TableHead>Brand</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Size</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Stoke</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(dataList as IProductList[]).map((product) => (
-                <TableRow key={product._id}>
-                  <TableCell>
-                    <a href={product?.images[0]} target="_blank" rel="noreferrer">
-                      <MainAvatar
-                        name={product?.title?.en}
-                        src={product && product?.images[0]}
-                        size="lg"
-                      />
-                    </a>
-                  </TableCell>
-                  <TableCell>{product?.brand.name?.en}</TableCell>
-                  <TableCell>{product?.title?.en}</TableCell>
-                  <TableCell>{`${product?.weight} ${product?.weightUnit}`}</TableCell>
-                  <TableCell>{product?.category.name.en}</TableCell>
-                  <TableCell>{product?.quantityInStock}</TableCell>
-                  <TableCell>
-                    <Select
-                      value={product.isArchived ? stateValue[0].value : stateValue[1].value}
-                      onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
-                      <SelectTrigger
-                        className={classNames('w-[150px]', {
-                          '!text-success': product?.isArchived === false,
-                          '!text-error': product?.isArchived === true,
-                        })}>
-                        <SelectValue placeholder="Select state" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {stateValue?.map((e) => (
-                            <SelectItem
-                              key={e?.value}
-                              value={e?.value}
-                              className={classNames('w-[150px]', {
-                                '!text-success': e?.value === stateValue[1].value,
-                                '!text-error': e?.value === stateValue[0].value,
-                              })}>
-                              {isloadingValue ? (
-                                <div className="flex items-center gap-2 text-primary-Variant">
-                                  <ImSpinner3 size={15} className="animate-spin " />
-                                  <p>loading...</p>
-                                </div>
-                              ) : (
-                                e?.label
-                              )}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
-                  <TableCell>{`${product?.price} ${product?.currency}`}</TableCell>
-                  <TableCell>
-                    <PopOverMenuProducts
-                      productId={product._id}
-                      setOpenProductSheet={setOpenProductSheet}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {productloading && <ProductsListSkeleton />}
-        </InfiniteScroll>
-      </div>
+
+      <Tabs defaultValue="item" className="mb-5">
+        <TabsList>
+          <TabsTrigger
+            value="item"
+            disabled={productloading}
+            onClick={() => handleProductTabsChange('item')}>
+            Items
+          </TabsTrigger>
+          <TabsTrigger
+            value="bundle"
+            disabled={productloading}
+            onClick={() => handleProductTabsChange('bundle')}>
+            Bundles
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="item">
+          <ProductsListItmesTable
+            dataList={dataList}
+            handleLoadMore={handleLoadMore}
+            hasMore={hasMore}
+            isloadingValue={isloadingValue}
+            productloading={productloading}
+            setOpenProductSheet={setOpenProductSheet}
+            handelCategoryStatus={handelCategoryStatus}
+          />
+        </TabsContent>
+        <TabsContent value="bundle">
+          <ProductsListBundlesTable
+            dataList={dataList}
+            handleLoadMore={handleLoadMore}
+            hasMore={hasMore}
+            isloadingValue={isloadingValue}
+            productloading={productloading}
+            setOpenProductSheet={setOpenProductSheet}
+            handelCategoryStatus={handelCategoryStatus}
+          />
+        </TabsContent>
+      </Tabs>
 
       <Sheet open={openProducSheet} onOpenChange={() => setOpenProductSheet(false)}>
         <SheetContent>

@@ -1,0 +1,146 @@
+import React, { Dispatch, SetStateAction } from 'react';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { MainAvatar } from '@UI/index';
+import { IProductListItems } from '@servicesTypes/product.type';
+import classNames from 'classnames';
+import { ImSpinner3 } from 'react-icons/im';
+import ProductsListSkeleton from '../Products/ProductsListSkeleton';
+import PopOverMenuProducts from '../PopOverMenuProducts';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shadecn/components/ui/table';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shadecn/components/ui/select';
+
+interface IProductsListItmesTableProps {
+  dataList: IProductListItems[];
+  handleLoadMore: () => void;
+  hasMore: boolean;
+  handelCategoryStatus: (value: any, id: any) => void;
+  isloadingValue: boolean;
+  setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
+  productloading: boolean;
+}
+
+export default function ProductsListItmesTable({
+  dataList,
+  handleLoadMore,
+  hasMore,
+  handelCategoryStatus,
+  isloadingValue,
+  setOpenProductSheet,
+  productloading,
+}: IProductsListItmesTableProps): JSX.Element {
+  const stateValue = [
+    {
+      value: 'ARCHIVE',
+      label: 'Archive',
+    },
+    {
+      value: 'UNARCHIVE',
+      label: 'Active',
+    },
+  ];
+
+  return (
+    <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+      <InfiniteScroll
+        dataLength={dataList?.length || 0}
+        next={handleLoadMore}
+        hasMore={hasMore}
+        loader={<ProductsListSkeleton />}
+        scrollableTarget="scrollableDiv">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Image</TableHead>
+              <TableHead>Brand</TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Size</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead>Stoke</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Price</TableHead>
+              <TableHead>Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {(dataList as IProductListItems[])?.map((product) => (
+              <TableRow key={product?._id}>
+                <TableCell>
+                  <a href={product?.images[0]} target="_blank" rel="noreferrer">
+                    <MainAvatar
+                      name={product?.title?.en}
+                      src={product && product?.images[0]}
+                      size="lg"
+                    />
+                  </a>
+                </TableCell>
+                <TableCell>{product?.brand?.name?.en}</TableCell>
+                <TableCell>{product?.title?.en}</TableCell>
+                <TableCell>{`${product?.weight} ${product?.weightUnit}`}</TableCell>
+                <TableCell>{product?.category?.name?.en}</TableCell>
+                <TableCell>{product?.quantityInStock}</TableCell>
+                <TableCell>
+                  <Select
+                    disabled
+                    value={product.isArchived ? stateValue[0].value : stateValue[1].value}
+                    onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
+                    <SelectTrigger
+                      className={classNames('w-[150px]', {
+                        '!text-success': product?.isArchived === false,
+                        '!text-error': product?.isArchived === true,
+                      })}>
+                      <SelectValue placeholder="Select state" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {stateValue?.map((e) => (
+                          <SelectItem
+                            key={e?.value}
+                            value={e?.value}
+                            className={classNames('w-[150px]', {
+                              '!text-success': e?.value === stateValue[1].value,
+                              '!text-error': e?.value === stateValue[0].value,
+                            })}>
+                            {isloadingValue ? (
+                              <div className="flex items-center gap-2 text-primary-Variant">
+                                <ImSpinner3 size={15} className="animate-spin " />
+                                <p>loading...</p>
+                              </div>
+                            ) : (
+                              e?.label
+                            )}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </TableCell>
+                <TableCell>{`${product?.price} ${product?.currency}`}</TableCell>
+                <TableCell>
+                  <PopOverMenuProducts
+                    productId={product._id}
+                    setOpenProductSheet={setOpenProductSheet}
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        {productloading && <ProductsListSkeleton />}
+      </InfiniteScroll>
+    </div>
+  );
+}

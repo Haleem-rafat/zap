@@ -8,17 +8,14 @@ import moment from 'moment';
 import useSWR from 'swr';
 
 import { IoArrowBackCircleOutline } from 'react-icons/io5';
-import { Button } from '@UI/index';
+import { Button, ProductCard, RowDetailsItems } from '@UI/index';
 import { useState } from 'react';
 import i18n from '@app/locales/i18n';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { OfferDetailItem } from '../_Components/ProductsInOfferDetails/OfferDetailItem';
-import ProductCard from '../_Components/ProductsInOfferDetails/ProductCard';
 import MainSkeleton from '../_Components/ProductsInOfferDetails/MainSkeleton';
 import CardSkeleton from '../_Components/ProductsInOfferDetails/CardSkeleton';
 import AddProductInOffer from '../_Components/ProductsInOfferDetails/AddProductInOffer';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
-import { Skeleton } from '@/shadecn/components/ui/skeleton';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 
 export default function OfferDetails() {
@@ -83,9 +80,9 @@ export default function OfferDetails() {
         </div>
       </div>
       <div className="rounded-xl bg-white p-8 shadow">
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between">
           {offerByIdItems?.map((offer, index) => (
-            <OfferDetailItem key={index} label={offer?.label} value={offer?.value} />
+            <RowDetailsItems key={index} label={offer?.label} value={offer?.value} />
           ))}
         </div>
       </div>
@@ -109,6 +106,7 @@ export default function OfferDetails() {
                 currency={product?.currency}
                 priceAfterDiscount={product?.priceAfterDiscount}
                 offerProductMutate={offerProductMutate}
+                isDelete
               />
             ))}
           </div>

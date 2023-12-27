@@ -4,6 +4,8 @@ export { default as MainModal } from './Modals/MainModal';
 export { default as TostMessage } from './Toast/TostMessage';
 export { default as MainAvatar } from './MainAvatar/MainAvatar';
 export { default as Stepper } from './Stepper/Stepper';
+export { default as RowDetailsItems } from './RowDetailsItems/RowDetailsItems';
+export { default as ProductCard } from './ProductCard/ProductCard';
 
 // form
 export { default as MinaSelect } from './MainSelect/MinaSelect';

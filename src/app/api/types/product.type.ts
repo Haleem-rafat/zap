@@ -2,7 +2,7 @@ import { IOption } from '@UI/MainSelect/MinaSelect';
 import { ILocalizedText } from '../api-types';
 import { ICategoryList } from './category.types';
 
-export interface IProductList {
+export interface IProductListItems {
   _id: string;
   title: ILocalizedText;
   description: ILocalizedText;
@@ -63,4 +63,37 @@ export interface IProductStoredData {
   ingredients?: IOption[];
 
   categoryId?: string;
+}
+
+export interface IProductListBundle {
+  _id: string;
+  itemProducts: IItemProduct[];
+  title: ILocalizedText;
+  description: ILocalizedText;
+  currency: string;
+  price: number;
+  images: string[];
+  quantityInStock: number;
+  isArchived: boolean;
+  isArchivedByCategory: boolean;
+  isArchivedByAdmin: boolean;
+  productType: string;
+  dynamicLink: string;
+  createdAt: string;
+  isInOffer: boolean;
+  appliedOffer?: IAppliedOffer;
+}
+
+export interface IItemProduct {
+  _id: string;
+  title: ILocalizedText;
+  images: string[];
+  productType: string;
+}
+
+export interface IAppliedOffer {
+  discount: number;
+  discountType: string;
+  name: string;
+  priceAfterDiscount: number;
 }

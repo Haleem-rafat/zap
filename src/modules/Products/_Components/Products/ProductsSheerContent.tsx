@@ -22,19 +22,22 @@ export default function ProductsSheerContent({
   const productIdprams = searchParams.get('productId');
   const { productId } = useParams();
   const isBundel = searchParams.get('isBundel');
+  const [tabs, setTabs] = useState('item');
 
   return (
     <div className="h-[calc(100vh)] overflow-hidden">
-      <Tabs value={JSON.parse(isBundel) ? 'bundle' : 'item'} className="mb-5 ">
+      <Tabs value={JSON.parse(isBundel) ? 'bundle' : tabs} className="mb-5 ">
         <TabsList className="h-10 w-full rounded-lg">
           <TabsTrigger
-            disabled={productIdprams && productId && true}
+            disabled={productIdprams || productId ? true : false}
+            onClick={() => setTabs('item')}
             className="h-8 w-full "
             value="item">
             Items
           </TabsTrigger>
           <TabsTrigger
-            disabled={productIdprams && productId && true}
+            disabled={productIdprams || productId ? true : false}
+            onClick={() => setTabs('bundle')}
             className="h-8 w-full "
             value="bundle">
             Bundles

@@ -28,7 +28,7 @@ export default function SidebarLayouts() {
     },
     {
       label: 'Clinics',
-      link: ROUTES.CLINiCS,
+      link: ROUTES.CLINICS,
       icon: <FaHospitalUser size={20} />,
       canAccess: usePermission({
         role: EPermissionRole.CLINICS,

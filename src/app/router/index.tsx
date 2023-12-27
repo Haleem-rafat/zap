@@ -61,7 +61,7 @@ export const router = createBrowserRouter([
         element: <ErrorComponent error="soon" />,
       },
       {
-        path: ROUTES.CLINiCS,
+        path: ROUTES.CLINICS,
         element: <ClinicsList />,
       },
       {

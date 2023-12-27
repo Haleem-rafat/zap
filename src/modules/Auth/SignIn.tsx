@@ -50,7 +50,7 @@ export default function SignIn() {
             data.firstName + data.lastName
           } You have successfully signed in to the admin dashboard." `
         );
-        navigate(ROUTES.CATEGORY);
+        navigate(ROUTES.CLINICS);
       })
       .catch((error: AxiosError<ICustomError>) => {
         if (error.response?.data) {

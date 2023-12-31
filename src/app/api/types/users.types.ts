@@ -23,9 +23,43 @@ export interface IUeserDoctor {
   username: string;
   clinicsCount: number;
   assignedClinic?: IAssignedClinic;
+  doctorUserAdminApproveStatus: string;
+  doctorUserClinicApproveStatus: string;
+  dhaLicenseDocuments: string[];
+  createdAt: string;
+  updatedAt: string;
+  phoneNumber: string;
+  dynamicLink: string;
+  ownedClinics?: IOwnedClinic[];
 }
 
 export interface IAssignedClinic {
   _id: string;
   name: string;
+  clinicOwner: IclinicOwner;
+}
+
+export interface IclinicOwner {
+  _id: string;
+  name: string;
+  userType: string;
+  username: string;
+}
+
+export interface IOwnedClinic {
+  _id: string;
+  clinicOwner: string;
+  name: string;
+  profilePictureUrl: string;
+  license: string;
+  trnDocuments: string[];
+  location: Location;
+  clinicAdminApproveStatus: string;
+  isApproved: boolean;
+  preAssignedDoctors: any[];
+  deletedAt: any;
+  suspendedAt: any;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
 }

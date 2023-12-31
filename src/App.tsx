@@ -1,16 +1,15 @@
 import { useAppSelector } from '@hooks';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Navigate, Outlet, useLoaderData, useSearchParams } from 'react-router-dom';
-import { ROUTES } from '@constants/routes';
 import { UserLoginDropDowen } from '@UI/index';
+import { ROUTES } from '@constants/routes';
 import adminService from '@services/admin.service';
-import useSWR from 'swr';
 import { HiOutlineMagnifyingGlass } from 'react-icons/hi2';
-import { selectAuth } from './store/slices/auth.slice';
-import SidebarLayouts from './shared/Layouts/SidebarLayouts';
+import { Navigate, Outlet, useLoaderData, useSearchParams } from 'react-router-dom';
+import useSWR from 'swr';
 import { IAdmin } from './modules/Admins/_Components/AdminsForm';
+import SidebarLayouts from './shared/Layouts/SidebarLayouts';
+import { selectAuth } from './store/slices/auth.slice';
 
 const App = (): React.ReactElement => {
   const { i18n } = useTranslation();

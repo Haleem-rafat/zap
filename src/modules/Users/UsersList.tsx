@@ -1,4 +1,3 @@
-import i18n from '@app/locales/i18n';
 import usersService from '@services/users.service';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -16,7 +15,7 @@ export default function UsersList() {
 
   const fetchProductsList = () => {
     return usersService
-      .UsersList({ page: indexPage, limit: 20, userType: tabsStatus, search })
+      .usersList({ page: indexPage, limit: 20, userType: tabsStatus, search })
       .then(({ payload }) => payload);
   };
 

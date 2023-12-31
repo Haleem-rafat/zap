@@ -1,11 +1,10 @@
-import React, { Dispatch, SetStateAction, useState } from 'react';
+import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { MainAvatar, TostMessage } from '@UI/index';
-import { IProductListBundle, IProductListItems } from '@servicesTypes/product.type';
+import { Button, MainAvatar, MainModal, TostMessage } from '@UI/index';
 import classNames from 'classnames';
 import { ImSpinner3 } from 'react-icons/im';
 import { FaEye } from 'react-icons/fa';
-import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
+import { generatePath, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@constants/routes';
 import { IUeserClinicOwner, IUeserDoctor } from '@servicesTypes/users.types';
 import { Tabs } from '@radix-ui/react-tabs';
@@ -33,6 +32,7 @@ import {
 } from '@/shadecn/components/ui/select';
 import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
 import { TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
+import { Textarea } from '@/shadecn/components/ui/textarea';
 
 interface IClincOwnerTableProps {
   dataList: IUeserDoctor[];
@@ -42,6 +42,17 @@ interface IClincOwnerTableProps {
   usersDataMutate: KeyedMutator<IResponsePayload<IUeserClinicOwner | IUeserDoctor>>;
 }
 
+const stateValue = [
+  {
+    value: 'approved',
+    label: 'Approved',
+  },
+  {
+    value: 'rejected',
+    label: 'Rejected',
+  },
+];
+
 export default function UserDoctorTable({
   dataList,
   handleLoadMore,
@@ -50,7 +61,6 @@ export default function UserDoctorTable({
   usersDataMutate,
 }: IClincOwnerTableProps): JSX.Element {
   const lang = i18n.language as 'en' | 'ar';
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [tabChange, setTabChange] = useState('private');
   const [userId, setUserId] = useState<string>('');
@@ -123,16 +133,12 @@ export default function UserDoctorTable({
       .finally(() => setIsloadingValue(false));
   };
 
-  const stateValue = [
-    {
-      value: 'approved',
-      label: 'Approved',
-    },
-    {
-      value: 'rejected',
-      label: 'Rejected',
-    },
-  ];
+  useEffect(() => {
+    if (openRejectReasonModel === false) {
+      setIsloadingValue(false);
+      usersDataMutate();
+    }
+  }, [openRejectReasonModel === false]);
 
   return (
     <>
@@ -153,7 +159,7 @@ export default function UserDoctorTable({
             </TabsTrigger>
           </TabsList>
         </Tabs>
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={filteredDataList.length || 0}
             next={handleLoadMore}
@@ -168,7 +174,7 @@ export default function UserDoctorTable({
                   <TableHead>Email</TableHead>
                   <TableHead>Type</TableHead>
                   {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
-                  <TableHead>Actions</TableHead>
+                  {tabChange === 'private' && <TableHead>Actions</TableHead>}
                   <TableHead>View details</TableHead>
                 </TableRow>
               </TableHeader>
@@ -176,9 +182,9 @@ export default function UserDoctorTable({
                 {(filteredDataList as IUeserDoctor[])?.map((user) => (
                   <TableRow key={user?._id}>
                     <TableCell>
-                      {/* <a href={user?.} target="_blank" rel="noreferrer"> */}
-                      <MainAvatar name={user?.name} src={''} size="lg" />
-                      {/* </a> */}
+                      <a href={user?.profilePictureUrl} target="_blank" rel="noreferrer">
+                        <MainAvatar name={user?.name} src={user?.profilePictureUrl} size="lg" />
+                      </a>
                     </TableCell>
                     <TableCell>{user?.name}</TableCell>
                     <TableCell>{user?.email}</TableCell>
@@ -186,42 +192,50 @@ export default function UserDoctorTable({
                     {tabChange === 'linkedToClinic' && (
                       <TableCell>{user?.assignedClinic?.name}</TableCell>
                     )}
-                    <TableCell>
-                      <Select
-                        value={user.isApproved ? stateValue[0].value : stateValue[1].value}
-                        onValueChange={(e) => handelClinicsStatus(e, user?._id)}>
-                        <SelectTrigger
-                          className={classNames('w-[150px]', {
-                            '!text-success': user.isApproved === true,
-                            '!text-error': user.isApproved === false,
-                          })}>
-                          <SelectValue placeholder="Select state" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            {stateValue?.map((e) => (
-                              <SelectItem
-                                key={e?.value}
-                                value={e?.value}
-                                className={classNames('w-[150px]', {
-                                  '!text-success': e?.value === stateValue[0].value,
-                                  '!text-error': e?.value === stateValue[1].value,
-                                })}>
-                                {isloadingValue ? (
-                                  <div className="flex items-center gap-2 text-primary-Variant">
-                                    <ImSpinner3 size={15} className="animate-spin " />
-                                    <p>loading...</p>
-                                  </div>
-                                ) : (
-                                  e?.label
-                                )}
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
+                    {tabChange === 'private' && (
+                      <TableCell>
+                        <Select
+                          value={user.isApproved ? stateValue[0].value : stateValue[1].value}
+                          onValueChange={(e) => handelClinicsStatus(e, user?._id)}>
+                          <SelectTrigger
+                            className={classNames('w-[150px]', {
+                              '!text-success': user.isApproved === true,
+                              '!text-error': user.isApproved === false,
+                            })}>
+                            <SelectValue placeholder="Select state" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {stateValue?.map((e) => (
+                                <SelectItem
+                                  key={e?.value}
+                                  value={e?.value}
+                                  className={classNames('w-[150px]', {
+                                    '!text-success': e?.value === stateValue[0].value,
+                                    '!text-error': e?.value === stateValue[1].value,
+                                  })}>
+                                  {isloadingValue ? (
+                                    <div className="flex items-center gap-2 text-primary-Variant">
+                                      <ImSpinner3 size={15} className="animate-spin " />
+                                      <p>loading...</p>
+                                    </div>
+                                  ) : (
+                                    e?.label
+                                  )}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </TableCell>
+                    )}
+                    <TableCell
+                      className="cursor-pointer"
+                      onClick={() =>
+                        navigate(generatePath(ROUTES.USER_DETAILS, { userId: user?._id }))
+                      }>
+                      <FaEye size={20} />
                     </TableCell>
-                    {/* <TableCell>{`${product?.price} ${product?.currency}`}</TableCell> */}
                   </TableRow>
                 ))}
               </TableBody>
@@ -230,6 +244,19 @@ export default function UserDoctorTable({
           </InfiniteScroll>
         </div>
       </div>
+      <MainModal open={openRejectReasonModel} onOpenChange={() => setOpenRejectReasonModel(false)}>
+        <div>
+          <p className="p-2 font-bold text-primary">Rejected reason</p>
+          <Textarea
+            placeholder="Enter rejected reason"
+            value={rejectReason}
+            onChange={(e) => setRejectReason(e?.target?.value)}
+          />
+          <Button onClick={() => handleRejectReasonSubmit()} className="mt-4">
+            Submit
+          </Button>
+        </div>
+      </MainModal>
     </>
   );
 }

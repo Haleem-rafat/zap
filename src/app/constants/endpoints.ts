@@ -19,6 +19,7 @@ export enum EAPI {
 
   // users
   USERS = '/users/admin/users',
+  USERS_DOCTOR = '/users/admin/doctors',
 
   // Clinics
   CLINICS = '/clinics/admin/clinics',

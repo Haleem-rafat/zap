@@ -67,8 +67,7 @@ export default function UserClincOwnerTable({
               <TableHead>Name</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Type</TableHead>
-              <TableHead>Clinic name</TableHead>
-              <TableHead>Actions</TableHead>
+              <TableHead>Number of clinic</TableHead>
               <TableHead>View details</TableHead>
             </TableRow>
           </TableHeader>
@@ -84,43 +83,13 @@ export default function UserClincOwnerTable({
                 <TableCell>{user?.email}</TableCell>
                 <TableCell>{user?.userType}</TableCell>
                 <TableCell>{user?.clinicsCount}</TableCell>
-                {/* <TableCell>
-                  <Select
-                    disabled
-                    value={user.isApproved ? stateValue[0].value : stateValue[1].value}
-                    onValueChange={(e) => handelCategoryStatus(e, user?._id)}>
-                    <SelectTrigger
-                      className={classNames('w-[150px]', {
-                        '!text-success': user?.isApproved === false,
-                        '!text-error': user?.isApproved === true,
-                      })}>
-                      <SelectValue placeholder="Select state" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {stateValue?.map((e) => (
-                          <SelectItem
-                            key={e?.value}
-                            value={e?.value}
-                            className={classNames('w-[150px]', {
-                              '!text-success': e?.value === stateValue[1].value,
-                              '!text-error': e?.value === stateValue[0].value,
-                            })}>
-                            {isloadingValue ? (
-                              <div className="flex items-center gap-2 text-primary-Variant">
-                                <ImSpinner3 size={15} className="animate-spin " />
-                                <p>loading...</p>
-                              </div>
-                            ) : (
-                              e?.label
-                            )}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </TableCell> */}
-                {/* <TableCell>{`${product?.price} ${product?.currency}`}</TableCell> */}
+                <TableCell
+                  className="cursor-pointer"
+                  onClick={() =>
+                    navigate(generatePath(ROUTES.USER_DETAILS, { userId: user?._id }))
+                  }>
+                  <FaEye size={20} />
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

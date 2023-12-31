@@ -17,6 +17,9 @@ export enum EAPI {
   ROLES = '/admins/admin/roles',
   DELETE_ROLE = '/admins/admin/roles',
 
+  // users
+  USERS = '/users/admin/users',
+
   // Clinics
   CLINICS = '/clinics/admin/clinics',
 

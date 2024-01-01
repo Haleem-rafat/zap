@@ -125,8 +125,6 @@ export default function UsersDetails() {
       </div>
     );
 
-  console.log(userByIdData);
-
   return (
     <>
       <div className="my-10 flex  items-center justify-between">
@@ -261,13 +259,13 @@ export default function UsersDetails() {
             <div className="mt-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
               <h1 className="text-textGray1 pt-6 text-lg font-bold">Assigned Clinic</h1>
               {/* row one */}
-              <div className=" flex justify-between">
+              <div className=" flex justify-between border-b">
                 <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
                 <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
                   {userByIdData?.assignedClinic?.clinicOwner?.name}
                 </p>
               </div>
-              <div className=" flex justify-between">
+              <div className=" flex justify-between border-b">
                 <p className="py-3 text-lg font-medium text-Grey-500">User name:</p>
                 <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
                   {userByIdData?.assignedClinic?.clinicOwner?.username}

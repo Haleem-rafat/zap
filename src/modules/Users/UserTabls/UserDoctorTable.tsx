@@ -33,6 +33,7 @@ import {
 import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
 import { TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import { Textarea } from '@/shadecn/components/ui/textarea';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface IClincOwnerTableProps {
   dataList: IUeserDoctor[];
@@ -67,6 +68,11 @@ export default function UserDoctorTable({
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
   const [rejectReason, setRejectReason] = useState<string>('');
   const [openRejectReasonModel, setOpenRejectReasonModel] = useState<boolean>(false);
+
+  const canUpdate = usePermission({
+    role: EPermissionRole.USERS,
+    action: EPermissionAction.UPDATE,
+  });
 
   const filteredDataList = dataList.filter((user) => {
     if (tabChange === 'private' && user.doctorType === 'private') {
@@ -195,6 +201,7 @@ export default function UserDoctorTable({
                     {tabChange === 'private' && (
                       <TableCell>
                         <Select
+                          disabled={!canUpdate}
                           value={user.isApproved ? stateValue[0].value : stateValue[1].value}
                           onValueChange={(e) => handelClinicsStatus(e, user?._id)}>
                           <SelectTrigger

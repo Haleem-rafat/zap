@@ -8,9 +8,16 @@ import { IoAnalyticsSharp } from 'react-icons/io5';
 import { TbCategory, TbClipboardList } from 'react-icons/tb';
 import { CgProfile } from 'react-icons/cg';
 import { NavLink } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
-export default function SidebarLayouts() {
+interface ISidebarLayoutsProps {
+  isSidebarOpen: boolean;
+  setSidebarOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISidebarLayoutsProps) {
   const navItems = [
     {
       label: 'Dashboard',
@@ -91,57 +98,137 @@ export default function SidebarLayouts() {
         action: EPermissionAction.READ,
       }),
     },
-    { label: 'Profile', link: ROUTES.PROFILE, icon: <CgProfile size={20} />, canAccess: true },
+    {
+      label: 'Profile',
+      link: ROUTES.PROFILE,
+      icon: <CgProfile size={20} />,
+      canAccess: usePermission({
+        role: EPermissionRole.ADMINS,
+        action: EPermissionAction.READ,
+      }),
+    },
   ];
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
+
   return (
-    <aside
-      className={classNames(
-        ' flex shrink-0 grow-0 flex-col ',
-        'shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
-        'fixed z-10 h-screen w-[270px] overflow-hidden px-6 py-3 max-sm:w-[85px]'
-      )}>
-      <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
-      <div className="no-scrollbar overflow-y-scroll">
-        <div className=" flex flex-col gap-2  ">
-          {navItems?.map((item) => (
-            <NavLink
-              to={item.link}
-              key={item.label}
-              className={({ isActive }): string =>
-                classNames(
-                  'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ',
-                  { 'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive },
-                  { hidden: !item.canAccess }
-                )
-              }>
-              {item.icon}
-              {item.label}
-            </NavLink>
-          ))}
-        </div>
-        <div>
-          <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">
-            Managment
-          </p>
-          <div className="flex flex-col gap-2  ">
-            {navItemsManagment?.map((item) => (
-              <NavLink
-                to={item.link}
-                key={item.label}
-                className={({ isActive }): string =>
-                  classNames(
-                    'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary ',
-                    { 'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive },
-                    { hidden: !item.canAccess }
-                  )
-                }>
-                {item.icon}
-                {item.label}
-              </NavLink>
-            ))}
+    <AnimatePresence>
+      {isSidebarOpen ? (
+        <>
+          <div
+            onClick={closeSidebar}
+            className="z-9 fixed inset-0 bg-black opacity-50"
+            style={{ zIndex: 10 }}></div>
+          <motion.aside
+            key="sidebar"
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className={classNames(
+              'flex flex-col bg-white shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
+              'fixed z-10 h-screen w-[270px] overflow-hidden px-6 py-3 lg:static lg:ml-0 lg:w-[270px] lg:translate-x-0 lg:shadow-none'
+            )}>
+            <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
+            <div className="no-scrollbar overflow-y-scroll">
+              <div className="flex flex-col gap-2  ">
+                {navItems?.map((item) => (
+                  <NavLink
+                    to={item.link}
+                    key={item.label}
+                    onClick={closeSidebar}
+                    className={({ isActive }): string =>
+                      classNames(
+                        'flex w-[206px] gap-4 overflow-hidden rounded-lg px-6 py-4 text-primary',
+                        { 'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive },
+                        { hidden: !item.canAccess }
+                      )
+                    }>
+                    {item.icon}
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+              <div>
+                <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">
+                  Management
+                </p>
+                <div className="flex flex-col gap-2  ">
+                  {navItemsManagment?.map((item) => (
+                    <NavLink
+                      to={item.link}
+                      key={item.label}
+                      onClick={closeSidebar}
+                      className={({ isActive }): string =>
+                        classNames(
+                          'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary',
+                          { 'bg-primary-Variant/20 font-semibold text-primary-Variant': isActive },
+                          { hidden: !item.canAccess }
+                        )
+                      }>
+                      {item.icon}
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.aside>
+        </>
+      ) : (
+        <aside
+          className={classNames(
+            'hidden shrink-0 grow-0 flex-col md:flex ',
+            'shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
+            'fixed z-10 h-screen w-[270px] overflow-hidden px-6 py-3 '
+          )}>
+          <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
+          <div className="no-scrollbar overflow-y-scroll">
+            <div className="flex flex-col gap-2  ">
+              {navItems?.map((item) => (
+                <NavLink
+                  to={item.link}
+                  key={item.label}
+                  onClick={closeSidebar}
+                  className={({ isActive }): string =>
+                    classNames(
+                      'flex w-[206px] gap-4 overflow-hidden rounded-lg px-6 py-4 text-primary',
+                      { 'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive },
+                      { hidden: !item.canAccess }
+                    )
+                  }>
+                  {item.icon}
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+            <div>
+              <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">
+                Management
+              </p>
+              <div className="flex flex-col gap-2  ">
+                {navItemsManagment?.map((item) => (
+                  <NavLink
+                    to={item.link}
+                    key={item.label}
+                    onClick={closeSidebar}
+                    className={({ isActive }): string =>
+                      classNames(
+                        'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary',
+                        { 'bg-primary-Variant/20 font-semibold text-primary-Variant': isActive },
+                        { hidden: !item.canAccess }
+                      )
+                    }>
+                    {item.icon}
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </aside>
+        </aside>
+      )}
+    </AnimatePresence>
   );
 }

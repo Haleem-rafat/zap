@@ -181,8 +181,8 @@ export default function UsersDetails() {
           </div>
         )}
       </div>
-      <div className="flex gap-10">
-        <div className="dark:bg-darkMood-whitBlack  w-full rounded-xl bg-white px-6 shadow-md">
+      <div className="flex flex-col gap-10 lg:flex-row">
+        <div className="dark:bg-darkMood-whitBlack h-fit  w-full rounded-xl bg-white px-6 shadow-md">
           <h1 className="text-textGray1 pt-6 text-lg font-bold">User info</h1>
           {/* row one */}
           <div className="flex items-center gap-2 border-b-[1px]">
@@ -281,11 +281,11 @@ export default function UsersDetails() {
           )}
 
           {userByIdData?.userType === 'clinicOwner' && (
-            <div className="h-fit w-full rounded-xl bg-white px-6 shadow-md">
+            <div className="max-h-[30rem] w-full overflow-y-scroll rounded-xl bg-white px-6 shadow-md">
               <h1 className="text-textGray1 pt-6 text-lg font-bold">Owned clinics</h1>
               {/* row one */}
               {userByIdData?.ownedClinics?.map((e) => (
-                <div key={e?._id}>
+                <div className=" border-b border-black" key={e?._id}>
                   <div className=" flex justify-between border-b">
                     <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
                     <p className="text-textGray1 py-3 pb-4 text-lg font-normal">{e?.name}</p>
@@ -302,7 +302,7 @@ export default function UsersDetails() {
                       </a>
                     </p>
                   </div>
-                  <div className=" flex justify-between border-b">
+                  <div className=" flex justify-between">
                     <p className="py-3 text-lg font-medium text-Grey-500">Documents:</p>
                     {e?.trnDocuments?.map((i, index) => (
                       <li key={i} className="text-textGray1 py-3 pb-4 text-lg font-normal">

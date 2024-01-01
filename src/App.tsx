@@ -58,7 +58,7 @@ const App = (): React.ReactElement => {
         </div>
       </div>
 
-      <div className="ml-0 flex h-[100vh] grow flex-col gap-3 bg-background px-4 pt-28 sm:px-12 md:ml-[270px]">
+      <div className="ml-0 flex h-[100vh] grow flex-col gap-3 overflow-y-scroll bg-background px-4 pt-28 sm:px-12 md:ml-[270px]">
         <div className="md:hidden">
           <button
             type="button"

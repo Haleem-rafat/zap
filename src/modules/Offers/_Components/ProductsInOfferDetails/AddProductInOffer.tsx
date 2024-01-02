@@ -1,20 +1,19 @@
-import productService from '@services/product.service';
-import { Dispatch, SetStateAction, useState } from 'react';
-import useSWR, { KeyedMutator } from 'swr';
-import InfiniteScroll from 'react-infinite-scroll-component';
-import classNames from 'classnames';
 import { Button, MainAvatar, TostMessage } from '@UI/index';
-import { IProductListItems } from '@servicesTypes/product.type';
-import { toast } from 'react-toastify';
-import offersService from '@services/offers.service';
-import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
+import offersService from '@services/offers.service';
+import productService from '@services/product.service';
+import { IProductListItems } from '@servicesTypes/product.type';
+import { AxiosError } from 'axios';
+import classNames from 'classnames';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IOfferData } from '@servicesTypes/offer.types';
+import InfiniteScroll from 'react-infinite-scroll-component';
 import { useParams } from 'react-router-dom';
-import useInfiniteScroll from '@/hooks/useInfiniteScroll';
-import CategoryListSkeleton from '@/modules/Products/_Components/Category/categoryListSkeleton';
+import { toast } from 'react-toastify';
+import useSWR, { KeyedMutator } from 'swr';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
+import CategoryListSkeleton from '@/modules/Products/_Components/Category/categoryListSkeleton';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 interface ISelctProductsProps {
   offerProductMutate: KeyedMutator<any>;
@@ -50,7 +49,6 @@ export default function AddProductInOffer({
     setIndexPage,
     productloading
   );
- 
 
   const handelOnSelect = () => {
     if (productId?.length === 0) {

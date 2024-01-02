@@ -27,14 +27,14 @@ const MainDatePicker = ({
   const test = moment(field?.value);
 
   return (
-    <FormItem className={cn({ 'pointer-events-none  opacity-50': disabled })}>
+    <FormItem className={cn({ 'pointer-events-none w-full opacity-50': disabled })}>
       <Popover.Root>
         <Popover.Trigger>
           <Button
             type="button"
             variant={'outline'}
             className={cn(
-              'h-[48px] w-[443px] justify-start rounded-full border-placeholder font-normal hover:bg-transparent ',
+              'h-[48px] w-[330px] justify-start rounded-full border-placeholder font-normal hover:bg-transparent md:w-[443px] ',
               !field?.value && 'text-muted-foreground'
             )}>
             {field?.value ? (

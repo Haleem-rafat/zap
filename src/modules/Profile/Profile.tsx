@@ -23,7 +23,6 @@ import { Input } from '@/shadecn/components/ui/input';
 const Profile = () => {
   const [isView, setIsView] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<null | File>(null);
   const [imageUrl, setImageUrl] = useState('');
   const lang = i18n.language as 'en' | 'ar';
 
@@ -45,19 +44,6 @@ const Profile = () => {
       profilePictureUrl: '',
     },
   });
-  const handleAddPicture = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    setIsLoading(true);
-
-    const target = e.target as HTMLInputElement;
-    if (target.files && target.files.length > 0) {
-      const selectedFile = target.files[0];
-      setSelectedImage(selectedFile as File);
-      const cloudUrl = await profileService.uploadImage(selectedFile);
-      setImageUrl(cloudUrl);
-      setIsLoading(false);
-    }
-  };
-
   const handelOnSubmit = (values) => {
     setIsLoading(true);
     const profilePicture = imageUrl ? imageUrl : adminInfo.data.profilePictureUrl;
@@ -85,14 +71,16 @@ const Profile = () => {
   }, [adminInfo]);
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-start ">
+    <div className=" ">
+      <div className="my-10 flex items-center justify-between">
+        <h1 className="text-2xl">Profile</h1>
+      </div>
       {!adminInfo ? (
         <ProfileSkeleton />
       ) : (
-        <div className="w-[40rem] ">
+        <div className="w-full rounded-md bg-white p-8 shadow-sm md:w-[400px]">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(handelOnSubmit)} className="mt-5">
-              {/* <div className="flex w-full justify-center "> */}
               <FormField
                 control={form.control}
                 name="profilePictureUrl"
@@ -108,7 +96,6 @@ const Profile = () => {
                   />
                 )}
               />
-              {/* </div> */}
               {formFields
                 .filter((field) => (!isView ? field.name !== 'email' : field))
                 .map((formField) => (

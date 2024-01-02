@@ -1,6 +1,7 @@
 import { Button, MainModal, TostMessage } from '@UI/index';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
+import { truncateString } from '@app/utils/truncateString';
 import offersService from '@services/offers.service';
 import { AxiosError } from 'axios';
 import { useState } from 'react';
@@ -78,7 +79,7 @@ export default function ProductCard({
         <img className="h-full w-full rounded-lg object-cover" src={image} />
       </div>
       <div>
-        <p className="h-[36px] text-sm font-medium">{title}</p>
+        <p className="h-[36px] text-clip text-sm font-medium">{truncateString(title, 50)}</p>
         <div className="flex items-center gap-x-2 pt-2 text-sm">
           <p className=" font-semibold text-primary-Variant">
             {priceAfterDiscount} {currency}

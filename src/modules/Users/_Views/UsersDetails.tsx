@@ -127,7 +127,7 @@ export default function UsersDetails() {
 
   return (
     <>
-      <div className="my-10 flex  items-center justify-between">
+      <div className="my-10 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
@@ -137,7 +137,7 @@ export default function UsersDetails() {
           <h1 className="text-2xl">Users details</h1>
         </div>
       </div>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between">
         <div className="flex items-center">
           <p className="text-xl font-medium text-red-950">User ID:</p>
           <p className="px-2">{userByIdData?._id}</p>

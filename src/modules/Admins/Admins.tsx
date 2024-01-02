@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { Button, TostMessage } from '@UI/index';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import useSWR from 'swr';
 import adminService from '@services/admin.service';
 import InfiniteScroll from 'react-infinite-scroll-component';
@@ -32,9 +32,9 @@ import {
   SelectValue,
 } from '@/shadecn/components/ui/select';
 
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 
 export default function Admins() {
   const [openAdminsSheet, setOpenAdminsSheet] = useState(false);

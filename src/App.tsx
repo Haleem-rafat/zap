@@ -40,33 +40,37 @@ const App = (): React.ReactElement => {
   return (
     <div>
       <SidebarLayouts isSidebarOpen={isSidebarOpen} setSidebarOpen={setSidebarOpen} />
-      <div className="fixed flex w-full flex-col-reverse items-start justify-between gap-2 bg-white py-6 pl-0 sm:flex-row sm:items-center md:pl-[270px]">
-        <div className="mx-8 flex h-auto w-auto items-center overflow-hidden rounded-xl bg-[#F6F6F696] px-2 sm:h-[44px] md:w-[444px] ">
-          <HiOutlineMagnifyingGlass size={20} />
-          <input
-            onChange={(e) => setSearchParams({ search: e?.target?.value })}
-            placeholder="Search"
-            className="flex-grow border-none bg-transparent outline-0 ring-0 focus-within:ring-0"
-          />
-        </div>
-        <div>
-          <UserLoginDropDowen
-            name={`${auth?.firstName} ${auth?.lastName}`}
-            imag={''}
-            email={auth?.email}
-          />
+      <div className=" fixed flex w-full bg-white py-6 pl-0 sm:flex-row sm:items-center md:pl-[270px]">
+        <div className="flex w-full justify-between gap-2">
+          <div className="px-4 md:hidden">
+            <button
+              type="button"
+              className="mt-10 flex h-10 w-10 items-center justify-center rounded-md bg-primary-Variant text-white sm:mt-0"
+              onClick={() => setSidebarOpen(true)}>
+              <GoSidebarCollapse size={25} />
+            </button>
+          </div>
+          <div className="flex w-full flex-col-reverse justify-between gap-4 sm:flex-row">
+            <div className="mx-8 flex h-auto w-auto items-center overflow-hidden rounded-xl bg-[#F6F6F696] px-2 sm:h-[44px] md:w-[444px] ">
+              <HiOutlineMagnifyingGlass size={20} />
+              <input
+                onChange={(e) => setSearchParams({ search: e?.target?.value })}
+                placeholder="Search"
+                className="flex-grow border-none bg-transparent outline-0 ring-0 focus-within:ring-0"
+              />
+            </div>
+            <div>
+              <UserLoginDropDowen
+                name={`${auth?.firstName} ${auth?.lastName}`}
+                imag={''}
+                email={auth?.email}
+              />
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="ml-0 flex h-[100vh] grow flex-col gap-3 overflow-y-scroll bg-background px-4 pt-28 sm:px-12 md:ml-[270px]">
-        <div className="md:hidden">
-          <button
-            type="button"
-            className="mt-10 flex h-10 w-10 items-center justify-center rounded-md bg-primary-Variant text-white sm:mt-0"
-            onClick={() => setSidebarOpen(true)}>
-            <GoSidebarCollapse size={25} />
-          </button>
-        </div>
+      <div className="ml-0 flex h-[100vh] grow flex-col gap-3 overflow-y-scroll bg-background px-4 pt-32 sm:px-12 md:ml-[270px]">
         <Outlet />
       </div>
     </div>

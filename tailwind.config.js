@@ -20,7 +20,7 @@ module.exports = {
       fontFamily: {},
       colors: {
         background: {
-          DEFAULT:"#FDFDFD;"
+          DEFAULT: '#FDFDFD',
         },
         primary: {
           DEFAULT: '#10002E',

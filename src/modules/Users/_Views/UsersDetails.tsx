@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import i18n from '@app/locales/i18n';
 import { IoArrowBackCircleOutline } from 'react-icons/io5';
 import { ROUTES } from '@constants/routes';
+import { formatEnumsText } from '@app/utils/format-enums-text';
 import {
   Select,
   SelectContent,
@@ -22,6 +23,7 @@ import {
 } from '@/shadecn/components/ui/select';
 import { Textarea } from '@/shadecn/components/ui/textarea';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
+import { Badge } from '@/shadecn/components/ui/badge';
 const stateValue = [
   {
     value: 'approved',
@@ -222,7 +224,9 @@ export default function UsersDetails() {
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">User type:</p>
             <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
-              {userByIdData?.doctorType || userByIdData?.userType}
+              <Badge variant="secondary">
+                {formatEnumsText(userByIdData?.doctorType || userByIdData?.userType)}
+              </Badge>
             </p>
           </div>
           {/* row foure */}
@@ -274,7 +278,9 @@ export default function UsersDetails() {
               <div className=" flex justify-between">
                 <p className="py-3 text-lg font-medium text-Grey-500">Type:</p>
                 <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
-                  {userByIdData?.assignedClinic?.clinicOwner?.userType}
+                  <Badge variant="secondary">
+                    {formatEnumsText(userByIdData?.assignedClinic?.clinicOwner?.userType)}
+                  </Badge>
                 </p>
               </div>
             </div>
@@ -291,19 +297,19 @@ export default function UsersDetails() {
                     <p className="text-textGray1 py-3 pb-4 text-lg font-normal">{e?.name}</p>
                   </div>
                   <div className=" flex justify-between border-b">
-                    <p className="py-3 text-lg font-medium text-Grey-500">license:</p>
+                    <p className="py-3 text-lg font-medium text-Grey-500">Trade license:</p>
                     <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
                       <a
                         href={e?.license}
                         target="_blank"
                         rel="noreferrer"
                         className="py-2 text-primary-Variant underline">
-                        license
+                        Trade license
                       </a>
                     </p>
                   </div>
                   <div className=" flex justify-between">
-                    <p className="py-3 text-lg font-medium text-Grey-500">Documents:</p>
+                    <p className="py-3 text-lg font-medium text-Grey-500">TRN:</p>
                     {e?.trnDocuments?.map((i, index) => (
                       <li key={i} className="text-textGray1 py-3 pb-4 text-lg font-normal">
                         <a
@@ -311,7 +317,7 @@ export default function UsersDetails() {
                           target="_blank"
                           rel="noreferrer"
                           className="py-2 text-primary-Variant underline">
-                          documents {index + 1}
+                          TRN {index + 1}
                         </a>
                       </li>
                     ))}

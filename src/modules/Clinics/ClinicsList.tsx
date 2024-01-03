@@ -148,9 +148,9 @@ export default function ClinicsList() {
               <TableRow>
                 <TableHead>Image</TableHead>
                 <TableHead>Name</TableHead>
-                <TableHead>License</TableHead>
+                <TableHead>Trade license</TableHead>
                 <TableHead>Website</TableHead>
-                <TableHead>Documents</TableHead>
+                <TableHead>TRN</TableHead>
                 <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
@@ -189,7 +189,7 @@ export default function ClinicsList() {
                     {clinic?.trnDocuments?.map((e, index) => (
                       <li key={index} className="text-primary-Variant underline">
                         <a href={e} target="_blank" rel="noreferrer">
-                          documents #{index + 1}
+                          TRN #{index + 1}
                         </a>
                       </li>
                     ))}

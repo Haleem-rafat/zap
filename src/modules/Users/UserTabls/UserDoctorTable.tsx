@@ -14,6 +14,7 @@ import { toast } from 'react-toastify';
 import i18n from '@app/locales/i18n';
 import usersService from '@services/users.service';
 import { KeyedMutator } from 'swr';
+import { formatEnumsText } from '@app/utils/format-enums-text';
 import {
   Table,
   TableBody,
@@ -34,6 +35,7 @@ import ProductsListSkeleton from '@/modules/Products/_Components/Products/Produc
 import { TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import { Textarea } from '@/shadecn/components/ui/textarea';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import { Badge } from '@/shadecn/components/ui/badge';
 
 interface IClincOwnerTableProps {
   dataList: IUeserDoctor[];
@@ -194,7 +196,9 @@ export default function UserDoctorTable({
                     </TableCell>
                     <TableCell>{user?.name}</TableCell>
                     <TableCell>{user?.email}</TableCell>
-                    <TableCell>{user?.doctorType}</TableCell>
+                    <TableCell>
+                      <Badge variant="secondary">{formatEnumsText(user?.doctorType)}</Badge>
+                    </TableCell>
                     {tabChange === 'linkedToClinic' && (
                       <TableCell>{user?.assignedClinic?.name}</TableCell>
                     )}

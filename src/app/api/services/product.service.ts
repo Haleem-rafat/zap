@@ -28,7 +28,7 @@ class ProductService {
     return cloudURL;
   }
 
-  public async productList(params): Promise<ICustomResponse<IProductListItems>> {
+  public async productList(params): Promise<ICustomResponse<IProductListItems[]>> {
     const { data } = await api.get(EAPI.PRODUCT, { params });
     return data;
   }

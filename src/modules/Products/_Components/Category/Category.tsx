@@ -26,7 +26,7 @@ interface ICategoryProductProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
   setProductsData: Dispatch<SetStateAction<IProductStoredData>>;
   productMutate:
-    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IResponsePayload<IProductListItems[]>>
     | KeyedMutator<IProductListBundle>;
 }
 

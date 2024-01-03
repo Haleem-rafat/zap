@@ -4,7 +4,7 @@ import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class ClinicsService {
-  public async clinicsList(params): Promise<ICustomResponse<IclinicsList>> {
+  public async clinicsList(params): Promise<ICustomResponse<IclinicsList[]>> {
     const { data } = await api.get(EAPI.CLINICS, { params });
     return data;
   }

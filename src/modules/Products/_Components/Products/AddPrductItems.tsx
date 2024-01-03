@@ -17,7 +17,7 @@ import AdminFormSkeleton from '@/modules/Admins/_Components/AdminFormSkeleton';
 interface IAddPrductItemsProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
   productMutate:
-    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IResponsePayload<IProductListItems[]>>
     | KeyedMutator<IProductListBundle>;
 }
 

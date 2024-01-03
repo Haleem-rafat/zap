@@ -122,6 +122,7 @@ export default function Products() {
 
         <TabsContent value="item">
           <ProductsListItmesTable
+            productDataList={productDataList}
             dataList={dataList}
             handleLoadMore={handleLoadMore}
             hasMore={hasMore}
@@ -133,6 +134,7 @@ export default function Products() {
         </TabsContent>
         <TabsContent value="bundle">
           <ProductsListBundlesTable
+            productDataList={productDataList}
             dataList={dataList}
             handleLoadMore={handleLoadMore}
             hasMore={hasMore}

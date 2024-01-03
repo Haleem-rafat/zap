@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
 import PopOverMenuRoles from './_Components/PopOverMenuRoles';
 import RoleListSkeleton from './_Components/RoleListSkeleton';
 import RolesForm from './_Components/RolesForm';
@@ -64,38 +66,47 @@ export default function Roles() {
           </Button>
         </div>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
-        <InfiniteScroll
-          dataLength={dataList?.length || 0}
-          next={handleLoadMore}
-          hasMore={hasMore}
-          loader={<RoleListSkeleton />}
-          scrollableTarget="scrollableDiv">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name Role</TableHead>
-                <TableHead>Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(dataList as IRoleList[]).map((role) => (
-                <TableRow key={role._id}>
-                  <TableCell>{role.name}</TableCell>
-                  <TableCell>
-                    <PopOverMenuRoles
-                      role={role}
-                      setOpenRolesSheet={setOpenRolesSheet}
-                      roleMutate={roleMutate}
-                    />
-                  </TableCell>
+      {roleDataList?.data?.length === 0 ? (
+        <div className="my-10 flex items-center justify-center">
+          <div className="text-center">
+            <ReactSVG src={emtyState} />
+            <p className="pt-5">No results found</p>
+          </div>
+        </div>
+      ) : (
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+          <InfiniteScroll
+            dataLength={dataList?.length || 0}
+            next={handleLoadMore}
+            hasMore={hasMore}
+            loader={<RoleListSkeleton />}
+            scrollableTarget="scrollableDiv">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name Role</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {roleIsloading && <RoleListSkeleton />}
-        </InfiniteScroll>
-      </div>
+              </TableHeader>
+              <TableBody>
+                {(dataList as IRoleList[]).map((role) => (
+                  <TableRow key={role._id}>
+                    <TableCell>{role.name}</TableCell>
+                    <TableCell>
+                      <PopOverMenuRoles
+                        role={role}
+                        setOpenRolesSheet={setOpenRolesSheet}
+                        roleMutate={roleMutate}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            {roleIsloading && <RoleListSkeleton />}
+          </InfiniteScroll>
+        </div>
+      )}
 
       <Sheet open={openRolesSheet} onOpenChange={() => setOpenRolesSheet(false)}>
         <SheetContent>

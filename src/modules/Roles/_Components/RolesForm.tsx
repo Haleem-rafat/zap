@@ -27,7 +27,7 @@ import { Skeleton } from '@/shadecn/components/ui/skeleton';
 
 interface IRolesFormProps {
   setOpenRolesSheet: Dispatch<SetStateAction<boolean>>;
-  roleMutate: KeyedMutator<IResponsePayload<IRoleList>>;
+  roleMutate: KeyedMutator<IResponsePayload<IRoleList[]>>;
 }
 
 export default function RolesForm({ setOpenRolesSheet, roleMutate }: IRolesFormProps): JSX.Element {

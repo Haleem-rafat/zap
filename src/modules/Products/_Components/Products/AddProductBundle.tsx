@@ -17,7 +17,7 @@ import AdminFormSkeleton from '@/modules/Admins/_Components/AdminFormSkeleton';
 interface IAddProductBundleProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
   productMutate:
-    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IResponsePayload<IProductListItems[]>>
     | KeyedMutator<IProductListBundle>;
 }
 
@@ -29,11 +29,6 @@ export default function AddProductBundle({
   const productIdPrams = searchParams.get('productId');
   const { productId } = useParams();
   const stepperDate = [{ name: 'Bundel info' }, { name: 'Product items' }];
-
-  console.log('====================================');
-  console.log(productIdPrams);
-  console.log(productId);
-  console.log('====================================');
 
   const [productsBundleData, setProductsBundleData] = useState<IProductBundelStoredData | null>(
     null

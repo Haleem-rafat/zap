@@ -8,6 +8,8 @@ import { FaEye } from 'react-icons/fa';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { generatePath, useNavigate } from 'react-router-dom';
 import useSWR from 'swr';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import AddOfferSheetContent from './_Components/OfferList/AddOfferSheetContent';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
@@ -90,46 +92,55 @@ export default function OffersList() {
         </TabsList>
       </Tabs>
 
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
-        <InfiniteScroll
-          dataLength={dataList?.length || 0}
-          next={handleLoadMore}
-          hasMore={hasMore}
-          loader={<ProductsListSkeleton />}
-          scrollableTarget="scrollableDiv">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Discount</TableHead>
-                <TableHead>Discount type</TableHead>
-                <TableHead>Start date</TableHead>
-                <TableHead>Expiry date</TableHead>
-                <TableHead>View details</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(dataList as IOfferList[])?.map((offer) => (
-                <TableRow key={offer?._id}>
-                  <TableCell>{offer?.name}</TableCell>
-                  <TableCell>{offer?.discount}</TableCell>
-                  <TableCell>{offer?.discountType}</TableCell>
-                  <TableCell>{moment(offer?.startDate).utc().format('LL')}</TableCell>
-                  <TableCell>{moment(offer?.expiryDate).utc().format('LL')}</TableCell>
-                  <TableCell
-                    className="cursor-pointer"
-                    onClick={() =>
-                      navigate(generatePath(ROUTES.OFFERS_DETAILS, { offerId: offer?._id }))
-                    }>
-                    <FaEye size={20} />
-                  </TableCell>
+      {offerDataList?.data?.length === 0 ? (
+        <div className="my-10 flex items-center justify-center">
+          <div className="text-center">
+            <ReactSVG src={emtyState} />
+            <p className="pt-5">No results found</p>
+          </div>
+        </div>
+      ) : (
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
+          <InfiniteScroll
+            dataLength={dataList?.length || 0}
+            next={handleLoadMore}
+            hasMore={hasMore}
+            loader={<ProductsListSkeleton />}
+            scrollableTarget="scrollableDiv">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Discount</TableHead>
+                  <TableHead>Discount type</TableHead>
+                  <TableHead>Start date</TableHead>
+                  <TableHead>Expiry date</TableHead>
+                  <TableHead>View details</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {offerloading && <ProductsListSkeleton />}
-        </InfiniteScroll>
-      </div>
+              </TableHeader>
+              <TableBody>
+                {(dataList as IOfferList[])?.map((offer) => (
+                  <TableRow key={offer?._id}>
+                    <TableCell>{offer?.name}</TableCell>
+                    <TableCell>{offer?.discount}</TableCell>
+                    <TableCell>{offer?.discountType}</TableCell>
+                    <TableCell>{moment(offer?.startDate).utc().format('LL')}</TableCell>
+                    <TableCell>{moment(offer?.expiryDate).utc().format('LL')}</TableCell>
+                    <TableCell
+                      className="cursor-pointer"
+                      onClick={() =>
+                        navigate(generatePath(ROUTES.OFFERS_DETAILS, { offerId: offer?._id }))
+                      }>
+                      <FaEye size={20} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            {offerloading && <ProductsListSkeleton />}
+          </InfiniteScroll>
+        </div>
+      )}
       <Sheet open={openOfferSheet} onOpenChange={() => setOpenOfferSheet(false)}>
         <SheetContent>
           <SheetHeader>

@@ -11,6 +11,8 @@ import { IclinicsList } from '@servicesTypes/clinics.types';
 import { toast } from 'react-toastify';
 import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import {
   Select,
@@ -136,111 +138,121 @@ export default function ClinicsList() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Clinics</h1>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
-        <InfiniteScroll
-          dataLength={dataList?.length || 0}
-          next={handleLoadMore}
-          hasMore={hasMore}
-          loader={<ProductsListSkeleton />}
-          scrollableTarget="scrollableDiv">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Image</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Trade license</TableHead>
-                <TableHead>Website</TableHead>
-                <TableHead>TRN</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(dataList as IclinicsList[]).map((clinic) => (
-                <TableRow key={clinic._id}>
-                  <TableCell>
-                    <a href={clinic?.profilePictureUrl} target="_blank" rel="noreferrer">
-                      <MainAvatar
-                        name={clinic?.name}
-                        src={clinic && clinic?.profilePictureUrl}
-                        size="lg"
-                      />
-                    </a>
-                  </TableCell>
-                  <TableCell>{clinic?.name}</TableCell>
-                  <TableCell>
-                    <a
-                      href={clinic?.license}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-primary-Variant underline">
-                      License
-                    </a>
-                  </TableCell>
-                  <TableCell>
-                    <a
-                      href={clinic?.website}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-primary-Variant underline">
-                      Website link
-                    </a>
-                  </TableCell>
-                  <TableCell>
-                    {clinic?.trnDocuments?.map((e, index) => (
-                      <li key={index} className="text-primary-Variant underline">
-                        <a href={e} target="_blank" rel="noreferrer">
-                          TRN #{index + 1}
-                        </a>
-                      </li>
-                    ))}
-                  </TableCell>
-                  <TableCell>
-                    <Select
-                      disabled={!canUpdate}
-                      value={clinic?.clinicAdminApproveStatus}
-                      onValueChange={(e) => {
-                        handelClinicsStatus(e, clinic?._id);
-                      }}>
-                      <SelectTrigger
-                        className={classNames('w-[150px] capitalize', {
-                          '!text-success': clinic?.clinicAdminApproveStatus === 'approved',
-                          '!text-black': clinic?.clinicAdminApproveStatus === 'pending',
-                          '!text-error': clinic?.clinicAdminApproveStatus === 'rejected',
-                        })}>
-                        <SelectValue placeholder="Select state" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {stateValue?.map((e) => (
-                            <SelectItem
-                              key={e}
-                              value={e}
-                              className={classNames('w-[150px] capitalize', {
-                                '!text-success': e === 'approved',
-                                '!text-black': e === 'pending',
-                                '!text-error': e === 'rejected',
-                              })}>
-                              {isloadingValue ? (
-                                <div className="flex items-center gap-2 text-primary-Variant">
-                                  <ImSpinner3 size={15} className="animate-spin" />
-                                  <p>loading...</p>
-                                </div>
-                              ) : (
-                                e
-                              )}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
+      {clinicsDataList?.data?.length === 0 ? (
+        <div className="my-10 flex items-center justify-center">
+          <div className="text-center">
+            <ReactSVG src={emtyState} />
+            <p className="pt-5">No results found</p>
+          </div>
+        </div>
+      ) : (
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+          <InfiniteScroll
+            dataLength={dataList?.length || 0}
+            next={handleLoadMore}
+            hasMore={hasMore}
+            loader={<ProductsListSkeleton />}
+            scrollableTarget="scrollableDiv">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Image</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Trade license</TableHead>
+                  <TableHead>Website</TableHead>
+                  <TableHead>TRN</TableHead>
+                  <TableHead>Status</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {clinicsLoading && <ProductsListSkeleton />}
-        </InfiniteScroll>
-      </div>
+              </TableHeader>
+              <TableBody>
+                {(dataList as IclinicsList[]).map((clinic) => (
+                  <TableRow key={clinic._id}>
+                    <TableCell>
+                      <a href={clinic?.profilePictureUrl} target="_blank" rel="noreferrer">
+                        <MainAvatar
+                          name={clinic?.name}
+                          src={clinic && clinic?.profilePictureUrl}
+                          size="lg"
+                        />
+                      </a>
+                    </TableCell>
+                    <TableCell>{clinic?.name}</TableCell>
+                    <TableCell>
+                      <a
+                        href={clinic?.license}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-primary-Variant underline">
+                        License
+                      </a>
+                    </TableCell>
+                    <TableCell>
+                      <a
+                        href={clinic?.website}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-primary-Variant underline">
+                        Website link
+                      </a>
+                    </TableCell>
+                    <TableCell>
+                      {clinic?.trnDocuments?.map((e, index) => (
+                        <li key={index} className="text-primary-Variant underline">
+                          <a href={e} target="_blank" rel="noreferrer">
+                            TRN #{index + 1}
+                          </a>
+                        </li>
+                      ))}
+                    </TableCell>
+                    <TableCell>
+                      <Select
+                        disabled={!canUpdate}
+                        value={clinic?.clinicAdminApproveStatus}
+                        onValueChange={(e) => {
+                          handelClinicsStatus(e, clinic?._id);
+                        }}>
+                        <SelectTrigger
+                          className={classNames('w-[150px] capitalize', {
+                            '!text-success': clinic?.clinicAdminApproveStatus === 'approved',
+                            '!text-black': clinic?.clinicAdminApproveStatus === 'pending',
+                            '!text-error': clinic?.clinicAdminApproveStatus === 'rejected',
+                          })}>
+                          <SelectValue placeholder="Select state" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {stateValue?.map((e) => (
+                              <SelectItem
+                                key={e}
+                                value={e}
+                                className={classNames('w-[150px] capitalize', {
+                                  '!text-success': e === 'approved',
+                                  '!text-black': e === 'pending',
+                                  '!text-error': e === 'rejected',
+                                })}>
+                                {isloadingValue ? (
+                                  <div className="flex items-center gap-2 text-primary-Variant">
+                                    <ImSpinner3 size={15} className="animate-spin" />
+                                    <p>loading...</p>
+                                  </div>
+                                ) : (
+                                  e
+                                )}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            {clinicsLoading && <ProductsListSkeleton />}
+          </InfiniteScroll>
+        </div>
+      )}
+
       <MainModal open={openRejectReasonModel} onOpenChange={() => setOpenRejectReasonModel(false)}>
         <div>
           <p className="p-2 font-bold text-primary">Rejected reason</p>

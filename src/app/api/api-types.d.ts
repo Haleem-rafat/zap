@@ -40,6 +40,7 @@ declare interface IPagination {
 
 // NEW TYPES
 export interface IResponsePayload<T> {
+  length: number;
   data?: T[] | T;
   pages?: number;
   page?: number;

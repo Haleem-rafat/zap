@@ -24,7 +24,7 @@ export default function PopOverMenuAdmins({
 }: {
   admin: IadminList;
   setOpenAdminsSheet: React.Dispatch<SetStateAction<boolean>>;
-  adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
+  adminMutate: KeyedMutator<IResponsePayload<IadminList[]>>;
 }) {
   const [showDeletModal, setShowDeleteModal] = useState(false);
   const [isLoading, setLoading] = useState(false);

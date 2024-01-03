@@ -6,7 +6,7 @@ import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class CategoryService {
-  public async categoryList(params): Promise<ICustomResponse<ICategoryList>> {
+  public async categoryList(params): Promise<ICustomResponse<ICategoryList[]>> {
     const { data } = await api.get(EAPI.CATEGORY, { params });
     return data;
   }

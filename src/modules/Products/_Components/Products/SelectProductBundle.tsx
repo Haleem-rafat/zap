@@ -24,7 +24,7 @@ interface ISelctProductsProps {
   setProductsBundleData: React.Dispatch<React.SetStateAction<IProductBundelStoredData>>;
   setOpenProductSheet: React.Dispatch<React.SetStateAction<boolean>>;
   productMutate:
-    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IResponsePayload<IProductListItems[]>>
     | KeyedMutator<IProductListBundle>;
 }
 

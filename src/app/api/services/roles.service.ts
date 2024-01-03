@@ -5,7 +5,7 @@ import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class RolesService {
-  public async rolesList(params): Promise<ICustomResponse<IRoleList>> {
+  public async rolesList(params): Promise<ICustomResponse<IRoleList[]>> {
     const { data } = await api.get(EAPI.ROLES, { params });
     return data;
   }

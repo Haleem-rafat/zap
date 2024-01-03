@@ -22,7 +22,7 @@ interface IRole {
 }
 interface IPopOverMenuRolesProps {
   role: IRole;
-  roleMutate: KeyedMutator<IResponsePayload<IRoleList>>;
+  roleMutate: KeyedMutator<IResponsePayload<IRoleList[]>>;
 
   setOpenRolesSheet: Dispatch<SetStateAction<boolean>>;
 }

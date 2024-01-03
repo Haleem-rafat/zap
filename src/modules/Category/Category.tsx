@@ -12,6 +12,8 @@ import { toast } from 'react-toastify';
 import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
 import CategoryForm from './_Components/CategoryForm';
 import CategoryListSkeleton from './_Components/CategoryListSkeleton';
 import PopOverMenuCategory from './_Components/PopOverMenuCategory';
@@ -167,84 +169,93 @@ export default function Category() {
           </TabsTrigger>
         </TabsList>
       </Tabs>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
-        <InfiniteScroll
-          dataLength={dataList?.length || 0}
-          next={handleLoadMore}
-          hasMore={hasMore}
-          loader={<CategoryListSkeleton />}
-          scrollableTarget="scrollableDiv">
-          {categoryloading ? (
-            <CategoryListSkeleton />
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Image</TableHead>
-                  <TableHead>English name</TableHead>
-                  <TableHead>Arabic name</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(dataList as ICategoryList[]).map((Category) => (
-                  <TableRow key={Category._id}>
-                    <TableCell>
-                      <a href={Category.pictureUrl} target="_blank" rel="noreferrer">
-                        <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="lg" />
-                      </a>
-                    </TableCell>
-                    <TableCell>{Category.name.en}</TableCell>
-                    <TableCell>{Category.name.ar}</TableCell>
-                    <TableCell>
-                      <Select
-                        value={Category.isArchived ? stateValue[0].value : stateValue[1].value}
-                        onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
-                        <SelectTrigger
-                          className={classNames('w-[150px]', {
-                            '!text-success': Category?.isArchived === false,
-                            '!text-error': Category?.isArchived === true,
-                          })}>
-                          <SelectValue placeholder="Select state" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            {stateValue?.map((e) => (
-                              <SelectItem
-                                key={e?.value}
-                                value={e?.value}
-                                className={classNames('w-[150px]', {
-                                  '!text-success': e?.value === stateValue[1].value,
-                                  '!text-error': e?.value === stateValue[0].value,
-                                })}>
-                                {isloadingValue ? (
-                                  <div className="flex items-center gap-2 text-primary-Variant">
-                                    <ImSpinner3 size={15} className="animate-spin " />
-                                    <p>loading...</p>
-                                  </div>
-                                ) : (
-                                  e?.label
-                                )}
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </TableCell>
-                    <TableCell>
-                      <PopOverMenuCategory
-                        Category={Category}
-                        setOpenCategorySheet={setOpenCategorySheet}
-                      />
-                    </TableCell>
+      {categoryDataList?.data?.length === 0 ? (
+        <div className="my-10 flex items-center justify-center">
+          <div className="text-center">
+            <ReactSVG src={emtyState} />
+            <p className="pt-5">No results found</p>
+          </div>
+        </div>
+      ) : (
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
+          <InfiniteScroll
+            dataLength={dataList?.length || 0}
+            next={handleLoadMore}
+            hasMore={hasMore}
+            loader={<CategoryListSkeleton />}
+            scrollableTarget="scrollableDiv">
+            {categoryloading ? (
+              <CategoryListSkeleton />
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Image</TableHead>
+                    <TableHead>English name</TableHead>
+                    <TableHead>Arabic name</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Actions</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </InfiniteScroll>
-      </div>
+                </TableHeader>
+                <TableBody>
+                  {(dataList as ICategoryList[]).map((Category) => (
+                    <TableRow key={Category._id}>
+                      <TableCell>
+                        <a href={Category.pictureUrl} target="_blank" rel="noreferrer">
+                          <MainAvatar name={Category.name.en} src={Category.pictureUrl} size="lg" />
+                        </a>
+                      </TableCell>
+                      <TableCell>{Category.name.en}</TableCell>
+                      <TableCell>{Category.name.ar}</TableCell>
+                      <TableCell>
+                        <Select
+                          value={Category.isArchived ? stateValue[0].value : stateValue[1].value}
+                          onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
+                          <SelectTrigger
+                            className={classNames('w-[150px]', {
+                              '!text-success': Category?.isArchived === false,
+                              '!text-error': Category?.isArchived === true,
+                            })}>
+                            <SelectValue placeholder="Select state" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {stateValue?.map((e) => (
+                                <SelectItem
+                                  key={e?.value}
+                                  value={e?.value}
+                                  className={classNames('w-[150px]', {
+                                    '!text-success': e?.value === stateValue[1].value,
+                                    '!text-error': e?.value === stateValue[0].value,
+                                  })}>
+                                  {isloadingValue ? (
+                                    <div className="flex items-center gap-2 text-primary-Variant">
+                                      <ImSpinner3 size={15} className="animate-spin " />
+                                      <p>loading...</p>
+                                    </div>
+                                  ) : (
+                                    e?.label
+                                  )}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </TableCell>
+                      <TableCell>
+                        <PopOverMenuCategory
+                          Category={Category}
+                          setOpenCategorySheet={setOpenCategorySheet}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </InfiniteScroll>
+        </div>
+      )}
 
       <Sheet open={openCategorySheet} onOpenChange={() => setOpenCategorySheet(false)}>
         <SheetContent>

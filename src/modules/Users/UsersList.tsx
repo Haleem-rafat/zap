@@ -60,6 +60,7 @@ export default function UsersList() {
 
         <TabsContent value="doctor">
           <UserDoctorTable
+            usersDataList={usersDataList}
             dataList={dataList}
             handleLoadMore={handleLoadMore}
             hasMore={hasMore}
@@ -69,6 +70,7 @@ export default function UsersList() {
         </TabsContent>
         <TabsContent value="clinicOwner">
           <UserClincOwnerTable
+            usersDataList={usersDataList}
             dataList={dataList}
             handleLoadMore={handleLoadMore}
             hasMore={hasMore}

@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shadecn/components/u
 interface IProductsSheerContentProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
   productMutate:
-    | KeyedMutator<IResponsePayload<IProductListItems>>
+    | KeyedMutator<IResponsePayload<IProductListItems[]>>
     | KeyedMutator<IProductListBundle>;
 }
 

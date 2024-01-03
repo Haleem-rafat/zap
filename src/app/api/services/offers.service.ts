@@ -1,6 +1,9 @@
 import { EAPI } from '@constants/endpoints';
+import { IOfferList } from '@servicesTypes/offer.types';
+import { IProductListBundle, IProductListItems } from '@servicesTypes/product.type';
 import * as Yup from 'yup';
 import api from '..';
+import { ICustomResponse } from '../api-types';
 
 class OffersService {
   public async addNewOffer(body) {
@@ -8,16 +11,19 @@ class OffersService {
     return data;
   }
 
-  public async offerList(params) {
+  public async offerList(params): Promise<ICustomResponse<IOfferList[]>> {
     const { data } = await api.get(EAPI.OFFERS, { params });
     return data;
   }
 
-  public async offerById(offerId) {
+  public async offerById(offerId): Promise<ICustomResponse<IOfferList>> {
     const { data } = await api.get(`${EAPI.OFFERS}/${offerId}/details`);
     return data;
   }
-  public async offerProductsById(offerId, params) {
+  public async offerProductsById(
+    offerId,
+    params
+  ): Promise<ICustomResponse<IProductListItems | IProductListBundle>> {
     const { data } = await api.get(`${EAPI.OFFERS}/${offerId}/products`, { params });
     return data;
   }

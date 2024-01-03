@@ -4,7 +4,7 @@ import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class UsersService {
-  public async usersList(params): Promise<ICustomResponse<IUeserClinicOwner | IUeserDoctor>> {
+  public async usersList(params): Promise<ICustomResponse<IUeserClinicOwner[] | IUeserDoctor[]>> {
     const { data } = await api.get(EAPI.USERS, { params });
     return data;
   }

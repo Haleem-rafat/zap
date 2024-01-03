@@ -39,7 +39,7 @@ import {
 
 interface IAdminsFormProps {
   setOpenAdminsSheet: Dispatch<SetStateAction<boolean>>;
-  adminMutate: KeyedMutator<IResponsePayload<IadminList>>;
+  adminMutate: KeyedMutator<IResponsePayload<IadminList[]>>;
 }
 export interface IAdmin {
   email: string;

@@ -15,6 +15,8 @@ import i18n from '@app/locales/i18n';
 import usersService from '@services/users.service';
 import { KeyedMutator } from 'swr';
 import { formatEnumsText } from '@app/utils/format-enums-text';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
 import {
   Table,
   TableBody,
@@ -38,11 +40,12 @@ import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePe
 import { Badge } from '@/shadecn/components/ui/badge';
 
 interface IClincOwnerTableProps {
+  usersDataList: IResponsePayload<IUeserClinicOwner[] | IUeserDoctor[]>;
   dataList: IUeserDoctor[];
   handleLoadMore: () => void;
   hasMore: boolean;
   usersDataloading: boolean;
-  usersDataMutate: KeyedMutator<IResponsePayload<IUeserClinicOwner | IUeserDoctor>>;
+  usersDataMutate: KeyedMutator<IResponsePayload<IUeserClinicOwner[] | IUeserDoctor[]>>;
 }
 
 const stateValue = [
@@ -57,6 +60,7 @@ const stateValue = [
 ];
 
 export default function UserDoctorTable({
+  usersDataList,
   dataList,
   handleLoadMore,
   hasMore,
@@ -167,93 +171,103 @@ export default function UserDoctorTable({
             </TabsTrigger>
           </TabsList>
         </Tabs>
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
-          <InfiniteScroll
-            dataLength={filteredDataList.length || 0}
-            next={handleLoadMore}
-            hasMore={hasMore}
-            loader={<ProductsListSkeleton />}
-            scrollableTarget="scrollableDiv">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Image</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Type</TableHead>
-                  {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
-                  {tabChange === 'private' && <TableHead>Actions</TableHead>}
-                  <TableHead>View details</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(filteredDataList as IUeserDoctor[])?.map((user) => (
-                  <TableRow key={user?._id}>
-                    <TableCell>
-                      <a href={user?.profilePictureUrl} target="_blank" rel="noreferrer">
-                        <MainAvatar name={user?.name} src={user?.profilePictureUrl} size="lg" />
-                      </a>
-                    </TableCell>
-                    <TableCell>{user?.name}</TableCell>
-                    <TableCell>{user?.email}</TableCell>
-                    <TableCell>
-                      <Badge variant="secondary">{formatEnumsText(user?.doctorType)}</Badge>
-                    </TableCell>
-                    {tabChange === 'linkedToClinic' && (
-                      <TableCell>{user?.assignedClinic?.name}</TableCell>
-                    )}
-                    {tabChange === 'private' && (
-                      <TableCell>
-                        <Select
-                          disabled={!canUpdate}
-                          value={user.isApproved ? stateValue[0].value : stateValue[1].value}
-                          onValueChange={(e) => handelClinicsStatus(e, user?._id)}>
-                          <SelectTrigger
-                            className={classNames('w-[150px]', {
-                              '!text-success': user.isApproved === true,
-                              '!text-error': user.isApproved === false,
-                            })}>
-                            <SelectValue placeholder="Select state" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectGroup>
-                              {stateValue?.map((e) => (
-                                <SelectItem
-                                  key={e?.value}
-                                  value={e?.value}
-                                  className={classNames('w-[150px]', {
-                                    '!text-success': e?.value === stateValue[0].value,
-                                    '!text-error': e?.value === stateValue[1].value,
-                                  })}>
-                                  {isloadingValue ? (
-                                    <div className="flex items-center gap-2 text-primary-Variant">
-                                      <ImSpinner3 size={15} className="animate-spin " />
-                                      <p>loading...</p>
-                                    </div>
-                                  ) : (
-                                    e?.label
-                                  )}
-                                </SelectItem>
-                              ))}
-                            </SelectGroup>
-                          </SelectContent>
-                        </Select>
-                      </TableCell>
-                    )}
-                    <TableCell
-                      className="cursor-pointer"
-                      onClick={() =>
-                        navigate(generatePath(ROUTES.USER_DETAILS, { userId: user?._id }))
-                      }>
-                      <FaEye size={20} />
-                    </TableCell>
+        {usersDataList?.data?.length === 0 ? (
+          <div className="my-10 flex items-center justify-center">
+            <div className="text-center">
+              <ReactSVG src={emtyState} />
+              <p className="pt-5">No results found</p>
+            </div>
+          </div>
+        ) : (
+          <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
+            <InfiniteScroll
+              dataLength={filteredDataList.length || 0}
+              next={handleLoadMore}
+              hasMore={hasMore}
+              loader={<ProductsListSkeleton />}
+              scrollableTarget="scrollableDiv">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Image</TableHead>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Email</TableHead>
+                    <TableHead>Type</TableHead>
+                    {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
+                    {tabChange === 'private' && <TableHead>Actions</TableHead>}
+                    <TableHead>View details</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            {usersDataloading && <ProductsListSkeleton />}
-          </InfiniteScroll>
-        </div>
+                </TableHeader>
+
+                <TableBody>
+                  {(filteredDataList as IUeserDoctor[])?.map((user) => (
+                    <TableRow key={user?._id}>
+                      <TableCell>
+                        <a href={user?.profilePictureUrl} target="_blank" rel="noreferrer">
+                          <MainAvatar name={user?.name} src={user?.profilePictureUrl} size="lg" />
+                        </a>
+                      </TableCell>
+                      <TableCell>{user?.name}</TableCell>
+                      <TableCell>{user?.email}</TableCell>
+                      <TableCell>
+                        <Badge variant="secondary">{formatEnumsText(user?.doctorType)}</Badge>
+                      </TableCell>
+                      {tabChange === 'linkedToClinic' && (
+                        <TableCell>{user?.assignedClinic?.name}</TableCell>
+                      )}
+                      {tabChange === 'private' && (
+                        <TableCell>
+                          <Select
+                            disabled={!canUpdate}
+                            value={user.isApproved ? stateValue[0].value : stateValue[1].value}
+                            onValueChange={(e) => handelClinicsStatus(e, user?._id)}>
+                            <SelectTrigger
+                              className={classNames('w-[150px]', {
+                                '!text-success': user.isApproved === true,
+                                '!text-error': user.isApproved === false,
+                              })}>
+                              <SelectValue placeholder="Select state" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectGroup>
+                                {stateValue?.map((e) => (
+                                  <SelectItem
+                                    key={e?.value}
+                                    value={e?.value}
+                                    className={classNames('w-[150px]', {
+                                      '!text-success': e?.value === stateValue[0].value,
+                                      '!text-error': e?.value === stateValue[1].value,
+                                    })}>
+                                    {isloadingValue ? (
+                                      <div className="flex items-center gap-2 text-primary-Variant">
+                                        <ImSpinner3 size={15} className="animate-spin " />
+                                        <p>loading...</p>
+                                      </div>
+                                    ) : (
+                                      e?.label
+                                    )}
+                                  </SelectItem>
+                                ))}
+                              </SelectGroup>
+                            </SelectContent>
+                          </Select>
+                        </TableCell>
+                      )}
+                      <TableCell
+                        className="cursor-pointer"
+                        onClick={() =>
+                          navigate(generatePath(ROUTES.USER_DETAILS, { userId: user?._id }))
+                        }>
+                        <FaEye size={20} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {usersDataloading && <ProductsListSkeleton />}
+            </InfiniteScroll>
+          </div>
+        )}
       </div>
       <MainModal open={openRejectReasonModel} onOpenChange={() => setOpenRejectReasonModel(false)}>
         <div>

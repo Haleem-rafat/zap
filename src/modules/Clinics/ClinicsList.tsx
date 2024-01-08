@@ -1,7 +1,7 @@
 import i18n from '@app/locales/i18n';
 import clinicsService from '@services/clinics.service';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { Button, MainAvatar, MainModal, TostMessage } from '@UI/index';
@@ -13,6 +13,9 @@ import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import { truncateString } from '@app/utils/truncateString';
+import { FaEye } from 'react-icons/fa';
+import { ROUTES } from '@constants/routes';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import {
   Select,
@@ -36,6 +39,7 @@ import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePe
 
 export default function ClinicsList() {
   const lang = i18n.language as 'en' | 'ar';
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [indexPage, setIndexPage] = useState<number>(1);
   const [openRejectReasonModel, setOpenRejectReasonModel] = useState<boolean>(false);
@@ -161,7 +165,9 @@ export default function ClinicsList() {
                   <TableHead>Trade license</TableHead>
                   <TableHead>Website</TableHead>
                   <TableHead>TRN</TableHead>
+                  <TableHead>Address</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead>View details</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -204,6 +210,7 @@ export default function ClinicsList() {
                         </li>
                       ))}
                     </TableCell>
+                    <TableCell>{truncateString(clinic?.address?.street, 20)}</TableCell>
                     <TableCell>
                       <Select
                         disabled={!canUpdate}
@@ -243,6 +250,13 @@ export default function ClinicsList() {
                           </SelectGroup>
                         </SelectContent>
                       </Select>
+                    </TableCell>
+                    <TableCell
+                      className="cursor-pointer"
+                      onClick={() =>
+                        navigate(generatePath(ROUTES.CLINICS_DETAILS, { clinicsId: clinic?._id }))
+                      }>
+                      <FaEye size={20} />
                     </TableCell>
                   </TableRow>
                 ))}

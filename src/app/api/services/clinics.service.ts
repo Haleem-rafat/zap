@@ -8,6 +8,10 @@ class ClinicsService {
     const { data } = await api.get(EAPI.CLINICS, { params });
     return data;
   }
+  public async clinicsById(clinicsId): Promise<ICustomResponse<IclinicsList>> {
+    const { data } = await api.get(`${EAPI.CLINICS}/${clinicsId}`);
+    return data;
+  }
   public async clinicsUpdateApproval(clinicId, body) {
     const { data } = await api.patch(`${EAPI.CLINICS}/${clinicId}/update-approval`, body);
     return data;

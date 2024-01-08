@@ -9,8 +9,9 @@ export enum ROUTES {
   // dashboard
   DASHBOARD = '/dashboard',
   USERS = '/users',
-  USER_DETAILS= '/users/:userId',
+  USER_DETAILS = '/users/:userId',
   CLINICS = '/clinics',
+  CLINICS_DETAILS = '/clinics/:clinicsId',
   ORDERS = '/orders',
   CATEGORY = '/category',
   PRODUCT = '/product',

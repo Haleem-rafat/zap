@@ -22,6 +22,7 @@ import OfferDetails from '@/modules/Offers/_View/OfferDetails';
 import ProductDetailsBundle from '@/modules/Products/_Components/_View/ProductDetailsBundle';
 import UsersList from '@/modules/Users/UsersList';
 import UsersDetails from '@/modules/Users/_Views/UsersDetails';
+import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -69,6 +70,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.CLINICS,
         element: <ClinicsList />,
+      },
+      {
+        path: ROUTES.CLINICS_DETAILS,
+        element: <ClinicsDetails />,
       },
       {
         path: ROUTES.ORDERS,

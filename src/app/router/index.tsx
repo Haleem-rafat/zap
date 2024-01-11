@@ -23,6 +23,7 @@ import ProductDetailsBundle from '@/modules/Products/_Components/_View/ProductDe
 import UsersList from '@/modules/Users/UsersList';
 import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
+import Dashboard from '@/modules/Dashboard/Dashboard';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -57,7 +58,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: ROUTES.DASHBOARD,
-        element: <ErrorComponent error="soon" />,
+        element: <Dashboard />,
       },
       {
         path: ROUTES.USERS,

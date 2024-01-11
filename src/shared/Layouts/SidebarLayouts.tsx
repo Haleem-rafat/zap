@@ -3,13 +3,14 @@ import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { BiSolidOffer } from 'react-icons/bi';
 import { BsBoxSeam } from 'react-icons/bs';
-import { FaHospitalUser, FaUserCheck, FaUserShield, FaUsers } from 'react-icons/fa';
+import { FaHospitalUser, FaUserCheck, FaUserCircle, FaUserShield, FaUsers } from 'react-icons/fa';
 import { IoAnalyticsSharp } from 'react-icons/io5';
-import { TbCategory, TbClipboardList } from 'react-icons/tb';
+import { TbCategory, TbClipboardList, TbDiscount2, TbUsers } from 'react-icons/tb';
 import { CgProfile } from 'react-icons/cg';
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { RiHospitalLine } from 'react-icons/ri';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface ISidebarLayoutsProps {
@@ -23,11 +24,12 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
       label: 'Dashboard',
       link: ROUTES.DASHBOARD,
       icon: <IoAnalyticsSharp size={20} />,
+      canAccess: true,
     },
     {
       label: 'Users',
       link: ROUTES.USERS,
-      icon: <FaUsers size={20} />,
+      icon: <TbUsers size={20} />,
       canAccess: usePermission({
         role: EPermissionRole.USERS,
         action: EPermissionAction.READ,
@@ -36,7 +38,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
     {
       label: 'Clinics',
       link: ROUTES.CLINICS,
-      icon: <FaHospitalUser size={20} />,
+      icon: <RiHospitalLine size={20} />,
       canAccess: usePermission({
         role: EPermissionRole.CLINICS,
         action: EPermissionAction.READ,
@@ -72,7 +74,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
     {
       label: 'Offers',
       link: ROUTES.OFFERS,
-      icon: <BiSolidOffer size={20} />,
+      icon: <TbDiscount2 size={20} />,
       canAccess: usePermission({
         role: EPermissionRole.PRODUCTS,
         action: EPermissionAction.READ,
@@ -101,7 +103,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
     {
       label: 'Profile',
       link: ROUTES.PROFILE,
-      icon: <CgProfile size={20} />,
+      icon: <FaUserCircle size={20} />,
       canAccess: usePermission({
         role: EPermissionRole.ADMINS,
         action: EPermissionAction.READ,

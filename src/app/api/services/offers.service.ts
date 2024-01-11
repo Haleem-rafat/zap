@@ -40,7 +40,18 @@ class OffersService {
   public addOfferschemas = Yup.object().shape({
     name: Yup.string().trim().required('Name can not be empty'),
     discountType: Yup.object().required('Discount type can not be empty'),
-    discount: Yup.number().required('Discount can not be empty'),
+    discount: Yup.number()
+      .required('Discount can not be empty')
+      .when('discountType', (discountType, schema) => {
+        if (discountType[0].value === 'percentage') {
+          return schema
+            .min(1, 'Discount cannot exceed 1')
+            .max(100, ' Discount cannot exceed 100%')
+            .required(' Discount is required');
+        } else {
+          return schema.min(1, ' Discount cannot exceed 1').required(' Discount is required');
+        }
+      }),
     startDate: Yup.string().required('Start date can not be empty'),
     expiryDate: Yup.string().required('Expiry date can not be empty'),
   });

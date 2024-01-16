@@ -53,10 +53,6 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
   useEffect(() => {
     field?.onChange(value || null);
   }, [value]);
-  console.log('====================================');
-  console.log(value);
-  console.log(field?.value?.label);
-  console.log('====================================');
 
   return (
     <FormItem className={cn({ 'pointer-events-none px-2 opacity-50': disabled })}>

@@ -17,6 +17,14 @@ export enum EAPI {
   ROLES = '/admins/admin/roles',
   DELETE_ROLE = '/admins/admin/roles',
 
+  // dashboard analytics
+  ORDER_REVENUE = '/orders/admin/analytics/order-revenue',
+  PRODUCT_ANALYTICS_GROWTH = '/products/admin/analytics/product-growth',
+  ORDER_ANALYTICS_GROWTH = '/orders/admin/analytics/order-growth',
+  DOCTOR_ANALYTICS_GROWTH = '/users/admin/analytics/doctor-growth',
+  CLINICS_ANALYTICS_GROWTH = '/clinics/admin/analytics/clinic-growth',
+  ORDER_PRODUCT_VOLUME = '/orders/admin/analytics/order-product-volume',
+
   // users
   USERS = '/users/admin/users',
   USERS_DOCTOR = '/users/admin/doctors',

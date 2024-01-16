@@ -3,7 +3,7 @@ import dawenArrow from '@assets/icons/dawen-arrow-icon.svg';
 import { ReactSVG } from 'react-svg';
 import classNames from 'classnames';
 
-export default function DashboardCard({ name, icon, number, isUp, total }) {
+export default function AnalyticsCards({ name, icon, number, isUp, total }) {
   return (
     <div className="flex flex-grow items-center justify-between rounded-lg bg-white px-4 py-6">
       <div className="flex gap-4">

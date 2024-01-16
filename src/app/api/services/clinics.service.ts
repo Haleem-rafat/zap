@@ -16,6 +16,10 @@ class ClinicsService {
     const { data } = await api.patch(`${EAPI.CLINICS}/${clinicId}/update-approval`, body);
     return data;
   }
+  public async getclinicGrowth() {
+    const { data } = await api.get(EAPI.CLINICS_ANALYTICS_GROWTH);
+    return data;
+  }
 }
 
 export default Object.freeze(new ClinicsService());

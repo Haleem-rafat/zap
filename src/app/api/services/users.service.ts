@@ -18,6 +18,11 @@ class UsersService {
     const { data } = await api.put(`${EAPI.USERS_DOCTOR}/${doctorId}/update-approval`, body);
     return data;
   }
+
+  public async getDoctorGrowth() {
+    const { data } = await api.get(EAPI.DOCTOR_ANALYTICS_GROWTH);
+    return data;
+  }
 }
 
 export default Object.freeze(new UsersService());

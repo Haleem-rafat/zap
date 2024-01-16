@@ -86,6 +86,12 @@ class ProductService {
   }
   public async addProductSelections(selectionName, values): Promise<ICustomResponse<any>> {
     const { data } = await api.post(selectionName, { name: values });
+    return data;
+  }
+
+  //product-growth
+  public async getProductGrowth() {
+    const { data } = await api.get(EAPI.PRODUCT_ANALYTICS_GROWTH);
 
     return data;
   }

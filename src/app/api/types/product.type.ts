@@ -111,3 +111,21 @@ export interface IAppliedOffer {
   name: string;
   priceAfterDiscount: number;
 }
+
+export interface IProductStock {
+  _id: string;
+  title: ILocalizedText;
+  currency: string;
+  price: number;
+  quantityInStock: number;
+  isInOffer: boolean;
+  priceAfterDiscount?: number;
+  discount?: number;
+  discountType?: string;
+}
+
+export interface ICategoryRevenue {
+  _id: string;
+  name: ILocalizedText;
+  totalRevenue: number;
+}

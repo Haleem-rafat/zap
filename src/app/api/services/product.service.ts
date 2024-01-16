@@ -2,7 +2,11 @@ import { EAPI } from '@constants/endpoints';
 import * as Yup from 'yup';
 import axios from 'axios';
 
-import { IProductListBundle, IProductListItems } from '@servicesTypes/product.type';
+import {
+  ICategoryRevenue,
+  IProductListBundle,
+  IProductListItems,
+} from '@servicesTypes/product.type';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
@@ -89,10 +93,20 @@ class ProductService {
     return data;
   }
 
-  //product-growth
+  // use in dashboard analytics
+  //product-growth-analytics
   public async getProductGrowth() {
     const { data } = await api.get(EAPI.PRODUCT_ANALYTICS_GROWTH);
-
+    return data;
+  }
+  // use in dashboard analytics
+  public async getProductStock(params) {
+    const { data } = await api.get(EAPI.PRODUCT_STOCK, { params });
+    return data;
+  }
+  // use in dashboard analytics
+  public async getCategoryRevenue(params): Promise<ICustomResponse<ICategoryRevenue[]>> {
+    const { data } = await api.get(EAPI.CATEGORY_REVENUE, { params });
     return data;
   }
 

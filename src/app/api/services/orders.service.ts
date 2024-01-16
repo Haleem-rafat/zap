@@ -1,5 +1,6 @@
 import { EAPI } from '@constants/endpoints';
 import api from '..';
+import { ICustomResponse } from '../api-types';
 
 class OrdersService {
   // use this in dashboard analytics
@@ -13,8 +14,14 @@ class OrdersService {
     return data;
   }
   // use this in dashboard analytics
-  public async getOrderproductVolume(params) {
+  public async getOrderproductVolume(params): Promise<ICustomResponse<any>> {
     const { data } = await api.get(EAPI.ORDER_PRODUCT_VOLUME, { params });
+    return data;
+  }
+
+  // use this in dashboard analytics
+  public async getTopOrderproduct(params): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.TOP_ORDER_PRODUCT, { params });
     return data;
   }
 }

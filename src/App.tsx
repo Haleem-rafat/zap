@@ -39,8 +39,7 @@ const App = (): React.ReactElement => {
 
   return (
     <div>
-      <SidebarLayouts isSidebarOpen={isSidebarOpen} setSidebarOpen={setSidebarOpen} />
-      <div className=" fixed flex w-full bg-white py-6 pl-0 sm:flex-row sm:items-center md:pl-[270px]">
+      <div className="fixed z-10 flex w-full bg-white py-6 pl-0 sm:flex-row sm:items-center md:pl-[270px]">
         <div className="flex w-full justify-between gap-2">
           <div className="px-4 md:hidden">
             <button
@@ -69,6 +68,7 @@ const App = (): React.ReactElement => {
           </div>
         </div>
       </div>
+      <SidebarLayouts isSidebarOpen={isSidebarOpen} setSidebarOpen={setSidebarOpen} />
 
       <div className="ml-0 flex h-[100vh] grow flex-col gap-3 overflow-y-scroll bg-background px-4 pt-32 sm:px-12 md:ml-[270px]">
         <Outlet />

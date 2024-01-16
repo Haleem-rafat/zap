@@ -115,7 +115,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence >
       {isSidebarOpen ? (
         <>
           <div

@@ -22,4 +22,8 @@ export enum ROUTES {
   ROLES = '/roles',
   ADMINS = '/admins',
   PROFILE = '/profile',
+
+  // mobile paymnet screen
+  MOBILE_SUCCESS = '/mobile/7amo7naka/payment-success',
+  MOBILE_FAILD = '/mobile/7amo7naka/payment-faild',
 }

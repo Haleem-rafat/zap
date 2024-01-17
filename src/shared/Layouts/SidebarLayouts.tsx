@@ -1,16 +1,14 @@
 import { ReactComponent as MainZapicon } from '@assets/icons/main_zap_icon.svg';
 import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
-import { BiSolidOffer } from 'react-icons/bi';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Dispatch, SetStateAction } from 'react';
 import { BsBoxSeam } from 'react-icons/bs';
-import { FaHospitalUser, FaUserCheck, FaUserCircle, FaUserShield, FaUsers } from 'react-icons/fa';
+import { FaUserCheck, FaUserCircle, FaUserShield } from 'react-icons/fa';
 import { IoAnalyticsSharp } from 'react-icons/io5';
-import { TbCategory, TbClipboardList, TbDiscount2, TbUsers } from 'react-icons/tb';
-import { CgProfile } from 'react-icons/cg';
-import { NavLink } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { RiHospitalLine } from 'react-icons/ri';
+import { TbCategory, TbClipboardList, TbDiscount2, TbUsers } from 'react-icons/tb';
+import { NavLink } from 'react-router-dom';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface ISidebarLayoutsProps {
@@ -115,7 +113,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
   };
 
   return (
-    <AnimatePresence >
+    <AnimatePresence>
       {isSidebarOpen ? (
         <>
           <div

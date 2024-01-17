@@ -24,6 +24,8 @@ import UsersList from '@/modules/Users/UsersList';
 import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
 import Dashboard from '@/modules/Dashboard/Dashboard';
+import MobileSuscess from '@/modules/MobilePaymnetScreens/MobileSuscess';
+import MobileFaild from '@/modules/MobilePaymnetScreens/MobileFaild';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -117,5 +119,13 @@ export const router = createBrowserRouter([
         element: <Profile />,
       },
     ],
+  },
+  {
+    path: ROUTES.MOBILE_SUCCESS,
+    element: <MobileSuscess />,
+  },
+  {
+    path: ROUTES.MOBILE_FAILD,
+    element: <MobileFaild />,
   },
 ]);

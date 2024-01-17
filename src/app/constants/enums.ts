@@ -6,3 +6,20 @@ export enum EDateRanges {
   LIFETIME = 'life_time',
   LAST_YEAR = 'last_Year',
 }
+export enum EOrdersStatus {
+  ALL = '',
+
+  PENDING_ADMIN_CONFIRMATION = 'pendingAdminConfirmation', //rejected or  confirmed
+
+  REJECTED = 'rejected', // no actions
+
+  CONFIRMED = 'confirmed', // processed
+
+  PROCESSED = 'processed', // ready_for_shippment
+
+  READY_FOR_SHIPPMENT = 'readyForShippment', // out_for_delivery
+
+  OUT_FOR_DELIVERY = 'outForDelivery', // delivered
+
+  DELIVERED = 'delivered', // no actions
+}

@@ -98,7 +98,7 @@ export default function Category() {
         .archiveCategory(id)
         .then(() => {
           toast.success('This category has been activated');
-          categoryMutate();
+          categoryMutate({ search: search });
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -112,7 +112,7 @@ export default function Category() {
         .unArchiveCategory(id)
         .then(() => {
           toast.success('This category has been archived');
-          categoryMutate();
+          categoryMutate({ search: search });
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -130,7 +130,7 @@ export default function Category() {
   };
 
   useEffect(() => {
-    categoryMutate({ search: search });
+    categoryMutate({ search: search, status: status });
   }, [search]);
 
   useEffect(() => {
@@ -177,7 +177,7 @@ export default function Category() {
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

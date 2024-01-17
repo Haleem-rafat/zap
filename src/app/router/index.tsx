@@ -14,7 +14,6 @@ import Roles from '@/modules/Roles/Roles';
 import Verification from '@/modules/Auth/Verification';
 import Category from '@/modules/Category/Category';
 import Products from '@/modules/Products/ProductsList';
-import ErrorComponent from '@/shared/Layouts/ErrorComponent';
 import Profile from '@/modules/Profile/Profile';
 import ClinicsList from '@/modules/Clinics/ClinicsList';
 import OffersList from '@/modules/Offers/OffersList';
@@ -26,6 +25,7 @@ import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
 import Dashboard from '@/modules/Dashboard/Dashboard';
 import MobileSuscess from '@/modules/MobilePaymnetScreens/MobileSuscess';
 import MobileFaild from '@/modules/MobilePaymnetScreens/MobileFaild';
+import OrdersList from '@/modules/Orders/OrdersList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -80,7 +80,7 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.ORDERS,
-        element: <ErrorComponent error="soon" />,
+        element: <OrdersList />,
       },
       {
         path: ROUTES.CATEGORY,
@@ -102,10 +102,7 @@ export const router = createBrowserRouter([
         path: ROUTES.OFFERS_DETAILS,
         element: <OfferDetails />,
       },
-      {
-        path: ROUTES.OFFERS,
-        element: <ErrorComponent error="soon" />,
-      },
+
       {
         path: ROUTES.ROLES,
         element: <Roles />,

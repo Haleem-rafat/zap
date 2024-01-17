@@ -13,6 +13,7 @@ export enum ROUTES {
   CLINICS = '/clinics',
   CLINICS_DETAILS = '/clinics/:clinicsId',
   ORDERS = '/orders',
+  ORDERS_DETAILS = '/orders/:orderId',
   CATEGORY = '/category',
   PRODUCT = '/product',
   PRODUCT_BUNDLE_DETAILS = '/product/bundle-Details/:productId',

@@ -35,6 +35,9 @@ export enum EAPI {
   // Clinics
   CLINICS = '/clinics/admin/clinics',
 
+  // orders
+  ORDER = '/orders/admin/orders',
+
   // category
   CATEGORY = '/products/admin/category',
   ARCHIVE_CATEGORY = '/products/admin/category/archive',

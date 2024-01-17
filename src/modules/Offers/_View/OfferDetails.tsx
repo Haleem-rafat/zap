@@ -86,7 +86,7 @@ export default function OfferDetails() {
           ))}
         </div>
       </div>
-      <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
         <InfiniteScroll
           dataLength={dataList?.length || 0}
           next={handleLoadMore}

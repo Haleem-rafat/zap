@@ -29,7 +29,7 @@ export default function AnalyticsCardsSection() {
     data: doctorGrowthData,
     isLoading: doctorGrowthloading,
     mutate: doctorGrowthMutate,
-  } = useSWR(['application-site-list'], () =>
+  } = useSWR(['get-doctor-growth'], () =>
     usersService.getDoctorGrowth().then((data) => data?.payload.data)
   );
   const {

@@ -124,12 +124,12 @@ export default function SelectProductBundle({
               key={product?._id}
               className={classNames(
                 {
-                  'border-primary-Variant': productIds.includes(product?._id),
+                  'border-primary-Variant': productIds?.includes(product?._id),
                 },
                 'my-4 rounded-2xl border-2 p-4'
               )}
               onClick={() => {
-                if (productIds.includes(product?._id)) {
+                if (productIds?.includes(product?._id)) {
                   setProductIds((prevIds) => prevIds.filter((id) => id !== product?._id));
                 } else {
                   setProductIds((prevIds) => [product?._id, ...prevIds]);

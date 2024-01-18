@@ -4,7 +4,6 @@ import StockReportTable from './_Components/StockReport/StockReportTable';
 import OrderVolumeTable from './_Components/orderVolumeTable/OrderVolumeTable';
 import TopProductsTable from './_Components/TopProducts/TopProductsTable';
 import CategoriesRevenue from './_Components/CategoriesRevenue/CategoriesRevenue';
-import { Progress } from '@/shadecn/components/ui/progress';
 
 export default function Dashboard() {
   return (

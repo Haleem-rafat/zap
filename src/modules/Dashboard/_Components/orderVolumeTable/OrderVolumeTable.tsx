@@ -23,8 +23,12 @@ export default function OrderVolumeTable() {
     data: orderproductVolumeData,
     isLoading: orderproductVolumeloading,
     mutate: orderproductVolumeMutate,
-  } = useSWR(['get-Order-product-Volume'], () =>
-    ordersService.getOrderproductVolume({ dateFrom, dateTo }).then(({ payload }) => payload.data)
+  } = useSWR(
+    ['get-Order-product-Volume', dateTo, dateFrom],
+    () =>
+      dateTo &&
+      dateFrom &&
+      ordersService.getOrderproductVolume({ dateFrom, dateTo }).then(({ payload }) => payload.data)
   );
 
   return (

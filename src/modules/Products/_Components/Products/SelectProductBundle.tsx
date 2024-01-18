@@ -130,8 +130,9 @@ export default function SelectProductBundle({
               )}
               onClick={() => {
                 if (productIds?.includes(product?._id)) {
-                  setProductIds((prevIds) => prevIds.filter((id) => id !== product?._id));
+                  setProductIds((prevIds) => prevIds?.filter((id) => id !== product?._id));
                 } else {
+                  // TODO: crshing here i do no
                   setProductIds((prevIds) => [product?._id, ...prevIds]);
                 }
               }}>

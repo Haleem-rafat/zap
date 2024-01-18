@@ -23,8 +23,12 @@ export default function TopProductsTable() {
     data: topOrderproductData,
     isLoading: topOrderproductloading,
     mutate: topOrderproductMutate,
-  } = useSWR(['get-top-order-product'], () =>
-    ordersService.getTopOrderproduct({ dateFrom, dateTo }).then(({ payload }) => payload.data)
+  } = useSWR(
+    ['get-top-order-product', dateTo, dateFrom],
+    () =>
+      dateTo &&
+      dateFrom &&
+      ordersService.getTopOrderproduct({ dateFrom, dateTo }).then(({ payload }) => payload.data)
   );
   console.log({ topOrderproductData });
 

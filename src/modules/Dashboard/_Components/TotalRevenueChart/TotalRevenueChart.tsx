@@ -54,8 +54,13 @@ export default function TotalRevenueChart() {
     isLoading: TotalRevenuloading,
     mutate: TotalRevenuMutate,
   } = useSWR(['get-Order-Total-Revenue', dateTo, dateFrom], () => {
-    ordersService.getOrderTotalRevenue({ dateFrom, dateTo }).then(({ payload }) => payload.data);
+    dateTo &&
+      dateFrom &&
+      ordersService.getOrderTotalRevenue({ dateFrom, dateTo }).then(({ payload }) => payload.data);
   });
+
+  console.log({ dateTo, dateFrom });
+  console.log({ TotalRevenuData });
 
   return (
     <div

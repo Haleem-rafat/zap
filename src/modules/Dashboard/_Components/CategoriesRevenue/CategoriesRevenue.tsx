@@ -24,7 +24,10 @@ export default function CategoriesRevenue() {
     data: productDataList,
     isLoading: productloading,
     mutate: productMutate,
-  } = useSWR(['product-list-stock', indexPage, dateFrom, dateTo], fetchProductsList);
+  } = useSWR(
+    ['product-list-stock', indexPage, dateFrom, dateTo],
+    dateTo && dateFrom && fetchProductsList
+  );
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     productDataList,

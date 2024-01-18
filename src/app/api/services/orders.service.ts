@@ -1,5 +1,5 @@
 import { EAPI } from '@constants/endpoints';
-import { IOrdersList } from '@servicesTypes/order.types';
+import { IOrderById, IOrdersList } from '@servicesTypes/order.types';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
@@ -7,6 +7,11 @@ class OrdersService {
   // in order module
   public async getOrderList(params): Promise<ICustomResponse<IOrdersList[]>> {
     const { data } = await api.get(EAPI.ORDER, { params });
+    return data;
+  }
+
+  public async getOrderById(orderId): Promise<ICustomResponse<IOrderById>> {
+    const { data } = await api.get(`${EAPI.ORDER}/${orderId}`);
     return data;
   }
 

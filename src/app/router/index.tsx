@@ -26,6 +26,7 @@ import Dashboard from '@/modules/Dashboard/Dashboard';
 import MobileSuscess from '@/modules/MobilePaymnetScreens/MobileSuscess';
 import MobileFaild from '@/modules/MobilePaymnetScreens/MobileFaild';
 import OrdersList from '@/modules/Orders/OrdersList';
+import OrderDetails from '@/modules/Orders/_View/OrderDetails';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -81,6 +82,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.ORDERS,
         element: <OrdersList />,
+      },
+      {
+        path: ROUTES.ORDERS_DETAILS,
+        element: <OrderDetails />,
       },
       {
         path: ROUTES.CATEGORY,

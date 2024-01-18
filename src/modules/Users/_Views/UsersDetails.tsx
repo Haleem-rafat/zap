@@ -146,7 +146,7 @@ export default function UsersDetails() {
         </div>
         {userByIdData?.doctorType === 'private' && (
           <div className="flex items-center justify-center gap-2">
-            <p>Actions</p>
+            {/* <p>Actions</p> */}
             <Select
               value={userByIdData?.isApproved ? stateValue[0].value : stateValue[1].value}
               onValueChange={(e) => handelClinicsStatus(e, userByIdData?._id)}>

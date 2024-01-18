@@ -23,8 +23,8 @@ import UsersList from '@/modules/Users/UsersList';
 import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
 import Dashboard from '@/modules/Dashboard/Dashboard';
-import MobileSuscess from '@/modules/MobilePaymnetScreens/MobileSuscess';
-import MobileFaild from '@/modules/MobilePaymnetScreens/MobileFaild';
+import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
+import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
 import OrdersList from '@/modules/Orders/OrdersList';
 import OrderDetails from '@/modules/Orders/_View/OrderDetails';
 

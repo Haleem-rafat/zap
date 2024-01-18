@@ -13,6 +13,7 @@ import { toast } from 'react-toastify';
 import useSWR from 'swr';
 import { isStatusDisabled } from '../_data/isStatusDisabled';
 import { ordersStatusOptions } from '../_data/ordersStatusOptions';
+import OrderDetailsSkeketon from '../_Components/OrderDetailsSkeketon';
 import {
   Table,
   TableBody,
@@ -70,6 +71,8 @@ export default function OrderDetails() {
       })
       .finally(() => setIsloadingValue(false));
   };
+
+  if (orderIsloading) return <OrderDetailsSkeketon />;
 
   return (
     <div className="mb-10 ">

@@ -8,11 +8,3 @@ export const ordersStatusOptions = [
   { label: 'Out for delivery', value: 'outForDelivery' },
   { label: 'Delivered', value: 'delivered' },
 ];
-
-// PENDING_ADMIN_CONFIRMATION = "pendingAdminConfirmation",
-//     REJECTED = "rejected",
-//     CONFIRMED = "confirmed",
-//     PROCESSED = "processed",
-//     READY_FOR_SHIPPMENT = "readyForShippment",
-//     OUT_FOR_DELIVERY = "outForDelivery",
-//     DELIVERED = "delivered"

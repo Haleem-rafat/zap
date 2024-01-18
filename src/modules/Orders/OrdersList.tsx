@@ -1,23 +1,21 @@
 import i18n from '@app/locales/i18n';
-import { useEffect, useState } from 'react';
-import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
-import ordersService from '@services/orders.service';
-import useSWRMutation from 'swr/mutation';
-import categoryService from '@services/category.service';
-import { capitalize } from 'lodash';
-import { EOrdersStatus } from '@constants/enums';
-import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
-import InfiniteScroll from 'react-infinite-scroll-component';
-import { IOrdersList } from '@servicesTypes/order.types';
-import { FaEye } from 'react-icons/fa';
 import { ROUTES } from '@constants/routes';
-import classNames from 'classnames';
+import ordersService from '@services/orders.service';
+import { IOrdersList } from '@servicesTypes/order.types';
+import { useEffect, useState } from 'react';
+import { FaEye } from 'react-icons/fa';
 import { ImSpinner3 } from 'react-icons/im';
-import { ordersStatusOptions } from './_data/ordersStatusOptions';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
+import { ReactSVG } from 'react-svg';
+import useSWRMutation from 'swr/mutation';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import { TostMessage } from '@UI/index';
 import { isStatusDisabled } from './_data/isStatusDisabled';
-import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
-import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import { ordersStatusOptions } from './_data/ordersStatusOptions';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import {
   Table,
@@ -35,6 +33,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shadecn/components/ui/select';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function OrdersList() {
   const lang = i18n.language as 'en' | 'ar';
@@ -80,11 +80,26 @@ export default function OrdersList() {
     orderMutate({ status: orderStatus });
   };
 
+  const handelOrderChangeStatus = (value, id) => {
+    setIsloadingValue(true);
+    ordersService
+      .changeOrderStatus({ status: value }, id)
+      .then(() => {
+        orderMutate({ search: search, status: status });
+        toast.success('This order has been updated status');
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => setIsloadingValue(false));
+  };
+
   useEffect(() => {
     orderMutate({ search: search, status: status });
   }, [search]);
-
-  console.log({ dataList });
 
   return (
     <div>
@@ -145,9 +160,9 @@ export default function OrdersList() {
                       <TableCell>{order?.paymentMethod?.name?.en}</TableCell>
                       <TableCell>
                         <Select
+                          disabled={!canUpdate}
                           value={order?.status}
-                          // onValueChange={(e) => handelCategoryStatus(e, Category?._id)}
-                        >
+                          onValueChange={(e) => handelOrderChangeStatus(e, order?._id)}>
                           <SelectTrigger>
                             <SelectValue placeholder="Select state" />
                           </SelectTrigger>

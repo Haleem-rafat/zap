@@ -98,7 +98,7 @@ export default function Category() {
         .archiveCategory(id)
         .then(() => {
           toast.success('This category has been activated');
-          categoryMutate({ search: search });
+          categoryMutate({ search: search, status: status });
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -112,7 +112,7 @@ export default function Category() {
         .unArchiveCategory(id)
         .then(() => {
           toast.success('This category has been archived');
-          categoryMutate({ search: search });
+          categoryMutate({ search: search, status: status });
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {

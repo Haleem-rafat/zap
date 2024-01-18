@@ -16,6 +16,7 @@ import { ICustomError } from '@app/api/api-types';
 import { TostMessage } from '@UI/index';
 import { isStatusDisabled } from './_data/isStatusDisabled';
 import { ordersStatusOptions } from './_data/ordersStatusOptions';
+import OrderListSkeleton from './_Components/OrderListSkeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import {
   Table,
@@ -135,10 +136,10 @@ export default function OrdersList() {
             dataLength={dataList?.length || 0}
             next={handleLoadMore}
             hasMore={hasMore}
-            loader={'loading...'}
+            loader={<OrderListSkeleton />}
             scrollableTarget="scrollableDiv">
             {orderloading ? (
-              'loading...'
+              <OrderListSkeleton />
             ) : (
               <Table>
                 <TableHeader>

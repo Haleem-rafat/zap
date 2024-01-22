@@ -59,8 +59,8 @@ export default function UserClincOwnerTable({
                 <TableRow>
                   <TableHead>Name</TableHead>
                   <TableHead>Email</TableHead>
-                  <TableHead>Type</TableHead>
                   <TableHead>Joining date</TableHead>
+                  <TableHead>Type</TableHead>
                   <TableHead>Number of clinic</TableHead>
                   <TableHead>View details</TableHead>
                 </TableRow>

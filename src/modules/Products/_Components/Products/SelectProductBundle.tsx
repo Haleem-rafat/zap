@@ -107,7 +107,9 @@ export default function SelectProductBundle({
   };
 
   useEffect(() => {
-    setProductIds(productsBundleData?.itemProducts);
+    productsBundleData?.itemProducts
+      ? setProductIds(productsBundleData?.itemProducts)
+      : setProductIds([]);
   }, []);
 
   return (
@@ -132,7 +134,6 @@ export default function SelectProductBundle({
                 if (productIds?.includes(product?._id)) {
                   setProductIds((prevIds) => prevIds?.filter((id) => id !== product?._id));
                 } else {
-                  // TODO: crshing here i do no
                   setProductIds((prevIds) => [product?._id, ...prevIds]);
                 }
               }}>

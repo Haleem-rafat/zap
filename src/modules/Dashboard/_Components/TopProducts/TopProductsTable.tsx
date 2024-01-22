@@ -34,7 +34,6 @@ export default function TopProductsTable() {
         .getTopOrderproduct({ dateFrom, dateTo })
         .then(({ payload }) => payload.data as ITopOrderProducts[])
   );
-  console.log({ topOrderproductData });
 
   return (
     <div

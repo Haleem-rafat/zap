@@ -91,8 +91,6 @@ export default function MeasureForm({
       value: ingredient?._id,
     }));
 
-  console.log({ applicationSiteDataList });
-
   const applicationSiteOptions =
     applicationSiteDataList &&
     applicationSiteDataList?.map((app) => ({

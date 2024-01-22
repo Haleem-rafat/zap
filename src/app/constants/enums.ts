@@ -17,7 +17,7 @@ export enum EOrdersStatus {
 
   PROCESSED = 'processed', // ready_for_shippment
 
-  READY_FOR_SHIPPMENT = 'readyForShippment', // out_for_delivery
+  READY_FOR_SHIPMENT = 'readyForShipment', // out_for_delivery
 
   OUT_FOR_DELIVERY = 'outForDelivery', // delivered
 

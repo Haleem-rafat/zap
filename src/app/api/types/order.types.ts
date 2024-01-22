@@ -76,3 +76,26 @@ export interface Product {
   weightUnit?: string;
   category?: string;
 }
+
+export interface ITotalRevenu {
+  totalOrders: number;
+  totalRevenue: number;
+  date: string;
+}
+
+export interface IOrderVolume {
+  price: any;
+  title: ILocalizedText;
+  images: string[];
+  currency: string;
+  totalSales: number;
+  _id: string;
+}
+
+export interface ITopOrderProducts {
+  title: ILocalizedText;
+  currency: string;
+  totalRevenue: number;
+  totalSales: number;
+  _id: string;
+}

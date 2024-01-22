@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
 import { EDateRanges } from '@constants/enums';
-import { subDays, subYears } from 'date-fns';
-import { useSearchParams } from 'react-router-dom';
 import classNames from 'classnames';
+import { subDays, subYears } from 'date-fns';
 import { capitalize } from 'lodash';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Select,
   SelectContent,
@@ -23,40 +23,40 @@ export default function DateFilterSelect() {
 
   const handleDateRangeChange = (range) => {
     const now = new Date();
-    let startDate, endDate;
+    let dateFrom, dateTo;
 
     switch (range) {
       case EDateRanges.LAST_7_DAYS:
-        startDate = now;
-        endDate = subDays(now, 7);
+        dateFrom = subDays(now, 7);
+        dateTo = now;
         break;
       case EDateRanges.LAST_30_DAYS:
-        startDate = now;
-        endDate = subDays(now, 30);
+        dateFrom = subDays(now, 30);
+        dateTo = now;
         break;
       case EDateRanges.LAST_90_DAYS:
-        startDate = now;
-        endDate = subDays(now, 90);
+        dateFrom = subDays(now, 90);
+        dateTo = now;
         break;
       case EDateRanges.LAST_365_DAYS:
-        startDate = now;
-        endDate = subDays(now, 365);
+        dateFrom = subDays(now, 365);
+        dateTo = now;
         break;
       case EDateRanges.LIFETIME:
-        startDate = now;
-        endDate = new Date(1, 1, 1);
+        dateFrom = new Date(1, 1, 1);
+        dateTo = now;
         break;
       case EDateRanges.LAST_YEAR:
-        startDate = now;
-        endDate = subYears(now, 1);
+        dateFrom = subYears(now, 1);
+        dateTo = now;
         break;
       default:
-        startDate = now;
-        endDate = subDays(now, 7);
+        dateFrom = subDays(now, 7);
+        dateTo = now;
         break;
     }
 
-    setSearchParams({ dateTo: endDate.getTime(), dateFrom: startDate.getTime() });
+    setSearchParams({ dateTo: dateTo.getTime(), dateFrom: dateFrom.getTime() });
   };
 
   useEffect(() => {

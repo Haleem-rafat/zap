@@ -9,6 +9,7 @@ import { useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { IProductStock } from '@servicesTypes/product.type';
 import { truncateString } from '@app/utils/truncateString';
+import StokeSleleton from './StokeSleleton';
 import {
   Table,
   TableBody,
@@ -42,8 +43,6 @@ export default function StockReportTable() {
     productloading
   );
 
-  console.log({ dataList });
-
   return (
     <div
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}
@@ -60,7 +59,9 @@ export default function StockReportTable() {
         </div>
       </div>
 
-      {dataList?.length === 0 ? (
+      {productloading ? (
+        <StokeSleleton />
+      ) : dataList?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
             <ReactSVG src={emtyState} />
@@ -76,7 +77,7 @@ export default function StockReportTable() {
             dataLength={dataList?.length || 0}
             next={handleLoadMore}
             hasMore={hasMore}
-            loader={'loooding'}
+            loader={<StokeSleleton />}
             scrollableTarget="scrollableDiv">
             <Table>
               <TableHeader>
@@ -103,6 +104,10 @@ export default function StockReportTable() {
               </TableBody>
             </Table>
           </InfiniteScroll>
+          {productloading && <StokeSleleton />}
+          {productloading && <StokeSleleton />}
+          {productloading && <StokeSleleton />}
+          {productloading && <StokeSleleton />}
         </div>
       )}
     </div>

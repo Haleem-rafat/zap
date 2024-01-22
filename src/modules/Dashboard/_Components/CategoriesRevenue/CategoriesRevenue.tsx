@@ -5,6 +5,7 @@ import useSWR from 'swr';
 import { ICategoryRevenue } from '@servicesTypes/product.type';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
+import CategoriesRevenueSkeleton from './CategoriesRevenueSkeleton';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { Progress } from '@/shadecn/components/ui/progress';
 
@@ -36,8 +37,6 @@ export default function CategoriesRevenue() {
     productloading
   );
 
-  console.log({ dataList });
-
   return (
     <div
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}
@@ -54,7 +53,7 @@ export default function CategoriesRevenue() {
           dataLength={dataList?.length || 0}
           next={handleLoadMore}
           hasMore={hasMore}
-          loader={'loooding...'}
+          loader={<CategoriesRevenueSkeleton />}
           scrollableTarget="scrollableDiv">
           <div className="flex flex-col gap-6">
             {(dataList as ICategoryRevenue[])?.map((category) => (
@@ -70,6 +69,7 @@ export default function CategoriesRevenue() {
             ))}
           </div>
         </InfiniteScroll>
+        {productloading && <CategoriesRevenueSkeleton />}
       </div>
     </div>
   );

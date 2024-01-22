@@ -5,6 +5,8 @@ import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 
+import { ITopOrderProducts } from '@servicesTypes/order.types';
+import OrderVolumeTableSleleton from '../orderVolumeTable/OrderVolumeTableSleleton';
 import {
   Table,
   TableBody,
@@ -28,7 +30,9 @@ export default function TopProductsTable() {
     () =>
       dateTo &&
       dateFrom &&
-      ordersService.getTopOrderproduct({ dateFrom, dateTo }).then(({ payload }) => payload.data)
+      ordersService
+        .getTopOrderproduct({ dateFrom, dateTo })
+        .then(({ payload }) => payload.data as ITopOrderProducts[])
   );
   console.log({ topOrderproductData });
 
@@ -42,7 +46,9 @@ export default function TopProductsTable() {
           <DateFilterSelect />
         </div>
       </div>
-      {topOrderproductData?.length === 0 ? (
+      {topOrderproductloading ? (
+        <OrderVolumeTableSleleton />
+      ) : topOrderproductData?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
             <ReactSVG src={emtyState} />
@@ -59,9 +65,11 @@ export default function TopProductsTable() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {topOrderproductData?.map((topOrderproduc) => (
-              <TableRow>
-                <TableCell></TableCell>
+            {topOrderproductData?.map((topOrderproduct) => (
+              <TableRow key={topOrderproduct?._id}>
+                <TableCell>{topOrderproduct?.title?.en}</TableCell>
+                <TableCell>{`${topOrderproduct?.totalRevenue} ${topOrderproduct?.currency}`}</TableCell>
+                <TableCell>{`${topOrderproduct?.totalSales} ${topOrderproduct?.currency}`}</TableCell>
               </TableRow>
             ))}
           </TableBody>

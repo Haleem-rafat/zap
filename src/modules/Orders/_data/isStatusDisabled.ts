@@ -13,8 +13,8 @@ export const isStatusDisabled = (currentStatus, optionValue) => {
       return optionValue !== EOrdersStatus.PROCESSED;
     case EOrdersStatus.PROCESSED:
       // Enable only 'readyForShippment' option when the status is PROCESSED
-      return optionValue !== EOrdersStatus.READY_FOR_SHIPPMENT;
-    case EOrdersStatus.READY_FOR_SHIPPMENT:
+      return optionValue !== EOrdersStatus.READY_FOR_SHIPMENT;
+    case EOrdersStatus.READY_FOR_SHIPMENT:
       // Enable only 'outForDelivery' option when the status is READY_FOR_SHIPPMENT
       return optionValue !== EOrdersStatus.OUT_FOR_DELIVERY;
     case EOrdersStatus.OUT_FOR_DELIVERY:

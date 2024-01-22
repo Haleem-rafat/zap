@@ -5,6 +5,10 @@ import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 
+import { IOrderVolume } from '@servicesTypes/order.types';
+import { MainAvatar } from '@UI/index';
+import { truncateString } from '@app/utils/truncateString';
+import OrderVolumeTableSleleton from './OrderVolumeTableSleleton';
 import {
   Table,
   TableBody,
@@ -13,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import { Skeleton } from '@/shadecn/components/ui/skeleton';
 
 export default function OrderVolumeTable() {
   const [searchParams] = useSearchParams();
@@ -28,7 +33,9 @@ export default function OrderVolumeTable() {
     () =>
       dateTo &&
       dateFrom &&
-      ordersService.getOrderproductVolume({ dateFrom, dateTo }).then(({ payload }) => payload.data)
+      ordersService
+        .getOrderproductVolume({ dateFrom, dateTo })
+        .then(({ payload }) => payload.data as IOrderVolume[])
   );
 
   return (
@@ -41,7 +48,9 @@ export default function OrderVolumeTable() {
           <DateFilterSelect />
         </div>
       </div>
-      {orderproductVolumeData?.length === 0 ? (
+      {orderproductVolumeloading ? (
+        <OrderVolumeTableSleleton />
+      ) : orderproductVolumeData?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
             <ReactSVG src={emtyState} />
@@ -57,9 +66,35 @@ export default function OrderVolumeTable() {
               <TableHead>Price </TableHead>
             </TableRow>
           </TableHeader>
+
           <TableBody>
-            {orderproductVolumeData?.map((e) => (
-              <TableCell></TableCell>
+            {orderproductVolumeData?.map((orderVolume) => (
+              <TableRow key={orderVolume?._id}>
+                <TableCell>
+                  {orderproductVolumeloading ? (
+                    <Skeleton className="h-10" />
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={orderVolume && orderVolume?.images[0]}
+                        target="_blank"
+                        rel="noreferrer">
+                        <MainAvatar
+                          name={orderVolume?.title.en}
+                          src={orderVolume && orderVolume?.images[0]}
+                          size="lg"
+                        />
+                      </a>
+                      <div>
+                        <p>{truncateString(orderVolume?.title?.en, 10)}</p>
+                        <p className="text-placeholder">{truncateString(orderVolume?._id, 5)}</p>
+                      </div>
+                    </div>
+                  )}
+                </TableCell>
+                <TableCell>x{orderVolume?.totalSales}</TableCell>
+                <TableCell>{`${orderVolume?.price} ${orderVolume?.currency}`}</TableCell>
+              </TableRow>
             ))}
           </TableBody>
         </Table>

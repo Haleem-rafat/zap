@@ -11,14 +11,14 @@ export default function Dashboard() {
       {/* Analytics card */}
       <AnalyticsCardsSection />
 
-      <div className="mt-4 flex justify-between gap-5">
+      <div className="mt-4 flex flex-col justify-between gap-5 xl:flex-row">
         {/* total revenue chart com. */}
         <TotalRevenueChart />
 
         {/* order volume table com. */}
         <OrderVolumeTable />
       </div>
-      <div className="mt-4 flex justify-between gap-5">
+      <div className="mt-4 flex flex-col justify-between gap-5 xl:flex-row">
         {/* stock report table com. */}
         <StockReportTable />
 

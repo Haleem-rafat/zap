@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import UserClincOwnerTable from './UserTabls/UserClincOwnerTable';
 import UserDoctorTable from './UserTabls/UserDoctorTable';
-import UsersListTable from './UserTabls/UsersListtable';
+import UsersListTable from './UserTabls/UsersListTable';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 

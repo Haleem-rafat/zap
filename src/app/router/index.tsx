@@ -19,7 +19,7 @@ import ClinicsList from '@/modules/Clinics/ClinicsList';
 import OffersList from '@/modules/Offers/OffersList';
 import OfferDetails from '@/modules/Offers/_View/OfferDetails';
 import ProductDetailsBundle from '@/modules/Products/_Components/_View/ProductDetailsBundle';
-import UsersList from '@/modules/Users/UsersList';
+import UsersList from '@/modules/Users/Users';
 import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
 import Dashboard from '@/modules/Dashboard/Dashboard';

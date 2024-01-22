@@ -7,6 +7,7 @@ export interface IUeserClinicOwner {
   username: string;
   role: string;
   suspendedAt: any;
+  createdAt: string;
   clinicsCount: number;
 }
 

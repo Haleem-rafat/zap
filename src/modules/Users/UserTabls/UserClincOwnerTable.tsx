@@ -8,6 +8,7 @@ import { formatEnumsText } from '@app/utils/format-enums-text';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import { IResponsePayload } from '@app/api/api-types';
+import moment from 'moment';
 import {
   Table,
   TableBody,
@@ -59,6 +60,7 @@ export default function UserClincOwnerTable({
                   <TableHead>Name</TableHead>
                   <TableHead>Email</TableHead>
                   <TableHead>Type</TableHead>
+                  <TableHead>Joining date</TableHead>
                   <TableHead>Number of clinic</TableHead>
                   <TableHead>View details</TableHead>
                 </TableRow>
@@ -68,6 +70,7 @@ export default function UserClincOwnerTable({
                   <TableRow key={user?._id}>
                     <TableCell>{user?.name}</TableCell>
                     <TableCell>{user?.email}</TableCell>
+                    <TableCell>{moment(user?.createdAt).format('DD-MM-YYYY')}</TableCell>
                     <TableCell>
                       <Badge variant="secondary">{formatEnumsText(user?.userType)}</Badge>
                     </TableCell>

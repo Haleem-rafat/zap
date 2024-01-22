@@ -107,7 +107,6 @@ export default function ProductsListBundlesTable({
                     <TableCell>{product?.quantityInStock}</TableCell>
                     <TableCell>
                       <Select
-                        disabled
                         value={product.isArchived ? stateValue[0].value : stateValue[1].value}
                         onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
                         <SelectTrigger

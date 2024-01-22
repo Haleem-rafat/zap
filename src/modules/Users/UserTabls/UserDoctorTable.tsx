@@ -17,6 +17,7 @@ import { KeyedMutator } from 'swr';
 import { formatEnumsText } from '@app/utils/format-enums-text';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import moment from 'moment';
 import {
   Table,
   TableBody,
@@ -192,6 +193,7 @@ export default function UserDoctorTable({
                     <TableHead>Image</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Email</TableHead>
+                    <TableHead>Joining date</TableHead>
                     <TableHead>Type</TableHead>
                     {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
                     {tabChange === 'private' && <TableHead>Actions</TableHead>}
@@ -209,6 +211,7 @@ export default function UserDoctorTable({
                       </TableCell>
                       <TableCell>{user?.name}</TableCell>
                       <TableCell>{user?.email}</TableCell>
+                      <TableCell>{moment(user?.createdAt).format('DD-MM-YYYY')}</TableCell>
                       <TableCell>
                         <Badge variant="secondary">{formatEnumsText(user?.doctorType)}</Badge>
                       </TableCell>

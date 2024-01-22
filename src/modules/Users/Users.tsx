@@ -4,18 +4,24 @@ import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import UserClincOwnerTable from './UserTabls/UserClincOwnerTable';
 import UserDoctorTable from './UserTabls/UserDoctorTable';
+import UsersListTable from './UserTabls/UsersListtable';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
-export default function UsersList() {
+export default function Users() {
   const [searchParams] = useSearchParams();
   const [indexPage, setIndexPage] = useState<number>(1);
-  const [tabsStatus, setTabsStatus] = useState<string>('doctor');
+  const [tabsStatus, setTabsStatus] = useState<string>('');
   const search = searchParams.get('search');
 
   const fetchProductsList = () => {
     return usersService
-      .usersList({ page: indexPage, limit: 20, userType: tabsStatus, search })
+      .usersList({
+        page: indexPage,
+        limit: 20,
+        userType: tabsStatus === '' ? undefined : tabsStatus,
+        search,
+      })
       .then(({ payload }) => payload);
   };
 
@@ -42,8 +48,14 @@ export default function UsersList() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Users</h1>
       </div>
-      <Tabs defaultValue="doctor" className="mb-5">
+      <Tabs defaultValue="" className="mb-5">
         <TabsList>
+          <TabsTrigger
+            value=""
+            disabled={usersDataloading}
+            onClick={() => handleProductTabsChange(undefined)}>
+            All
+          </TabsTrigger>
           <TabsTrigger
             value="doctor"
             disabled={usersDataloading}
@@ -58,6 +70,16 @@ export default function UsersList() {
           </TabsTrigger>
         </TabsList>
 
+        <TabsContent value="">
+          <UsersListTable
+            usersDataList={usersDataList}
+            dataList={dataList}
+            handleLoadMore={handleLoadMore}
+            hasMore={hasMore}
+            usersDataloading={usersDataloading}
+            usersDataMutate={usersDataMutate}
+          />
+        </TabsContent>
         <TabsContent value="doctor">
           <UserDoctorTable
             usersDataList={usersDataList}

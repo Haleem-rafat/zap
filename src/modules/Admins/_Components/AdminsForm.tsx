@@ -175,7 +175,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
 
   useEffect(() => {
     form.setValue('firstName', adminData?.firstName);
-    form.setValue('lastName', adminData?.firstName);
+    form.setValue('lastName', adminData?.lastName);
     form.setValue('roleId', { label: adminData?.role?.name, value: adminData?.role?._id });
     form.setValue('email', adminData?.email);
     form.setValue('permissions', adminData?.permissions);

@@ -171,8 +171,8 @@ export default function UsersListTable({
                   <TableHead>Email</TableHead>
                   <TableHead>Joining date</TableHead>
                   <TableHead>Type</TableHead>
-                  <TableHead>Assigned Clinic</TableHead>
-                  <TableHead>Actions</TableHead>
+                  {/* <TableHead>Assigned Clinic</TableHead>
+                  <TableHead>Actions</TableHead> */}
                   <TableHead>View details</TableHead>
                 </TableRow>
               </TableHeader>
@@ -194,7 +194,7 @@ export default function UsersListTable({
                       </Badge>
                     </TableCell>
 
-                    <TableCell>
+                    {/* <TableCell>
                       {user?.assignedClinic?.name || (
                         <p className="text-sm text-placeholder">Type not allowed</p>
                       )}
@@ -239,7 +239,7 @@ export default function UsersListTable({
                       ) : (
                         <p className="text-sm text-placeholder">Type not allowed</p>
                       )}
-                    </TableCell>
+                    </TableCell> */}
 
                     <TableCell
                       className="cursor-pointer"

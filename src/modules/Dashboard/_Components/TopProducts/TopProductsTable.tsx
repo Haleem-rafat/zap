@@ -24,7 +24,7 @@ export default function TopProductsTable() {
   const dateTo = searchParams.get('dateTo');
 
   const canRead = usePermission({
-    role: EPermissionRole.OFFERS,
+    role: EPermissionRole.ORDERS,
     action: EPermissionAction.READ,
   });
 

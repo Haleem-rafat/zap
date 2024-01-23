@@ -16,6 +16,8 @@ import {
 } from 'recharts';
 import useSWR from 'swr';
 import classNames from 'classnames';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function TotalRevenueChart() {
@@ -24,22 +26,20 @@ export default function TotalRevenueChart() {
   const dateTo = searchParams.get('dateTo');
 
   const canRead = usePermission({
-    role: EPermissionRole.OFFERS,
+    role: EPermissionRole.ORDERS,
     action: EPermissionAction.READ,
   });
 
-  const {
-    data: TotalRevenuData,
-    isLoading: TotalRevenuloading,
-    mutate: TotalRevenuMutate,
-  } = useSWR(['get-Order-Total-Revenue', dateTo, dateFrom], () =>
-    canRead
-      ? dateTo &&
-        dateFrom &&
-        ordersService
-          .getOrderTotalRevenue({ dateFrom, dateTo })
-          .then(({ payload }) => payload.data as ITotalRevenu[])
-      : undefined
+  const { data: TotalRevenuData, isLoading: TotalRevenuloading } = useSWR(
+    ['get-Order-Total-Revenue', dateTo, dateFrom],
+    () =>
+      canRead
+        ? dateTo &&
+          dateFrom &&
+          ordersService
+            .getOrderTotalRevenue({ dateFrom, dateTo })
+            .then(({ payload }) => payload.data as ITotalRevenu[])
+        : undefined
   );
 
   const chartData = TotalRevenuData?.map((totalData) => ({
@@ -61,17 +61,25 @@ export default function TotalRevenueChart() {
         </div>
       </div>
       {TotalRevenuloading && <ThreeDotsLoader />}
-
-      <ResponsiveContainer height={320}>
-        <LineChart data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="date" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          <Line type="monotone" dataKey="TotalRevenue" stroke="#5E5DEC" strokeWidth={3} />
-        </LineChart>
-      </ResponsiveContainer>
+      {TotalRevenuData?.length === 0 ? (
+        <div className="my-10 flex items-center justify-center">
+          <div className="text-center">
+            <ReactSVG src={emtyState} />
+            <p className="pt-5">No results found</p>
+          </div>
+        </div>
+      ) : (
+        <ResponsiveContainer height={320}>
+          <LineChart data={chartData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="date" />
+            <YAxis />
+            <Tooltip />
+            <Legend />
+            <Line type="monotone" dataKey="TotalRevenue" stroke="#5E5DEC" strokeWidth={3} />
+          </LineChart>
+        </ResponsiveContainer>
+      )}
     </div>
   );
 }

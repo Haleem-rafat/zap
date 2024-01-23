@@ -29,6 +29,7 @@ export default function StockReportTable() {
     role: EPermissionRole.PRODUCTS,
     action: EPermissionAction.READ,
   });
+ 
 
   const fetchProductsList = () => {
     return productService

@@ -6,6 +6,7 @@ import {
   ICategoryRevenue,
   IProductListBundle,
   IProductListItems,
+  IProductPaymentMethods,
 } from '@servicesTypes/product.type';
 import api from '..';
 import { ICustomResponse } from '../api-types';
@@ -90,6 +91,17 @@ class ProductService {
   }
   public async addProductSelections(selectionName, values): Promise<ICustomResponse<any>> {
     const { data } = await api.post(selectionName, { name: values });
+    return data;
+  }
+
+  // use in setting
+  public async getProductPaymentMethod(): Promise<ICustomResponse<IProductPaymentMethods>> {
+    const { data } = await api.get(EAPI.PRODUCT_PAYMENT_METHOD);
+    return data;
+  }
+
+  public async getProductShipping(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.PRODUCT_SHIPPING);
     return data;
   }
 

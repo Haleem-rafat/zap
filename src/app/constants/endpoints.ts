@@ -52,6 +52,8 @@ export enum EAPI {
   PRODUCT_ARCHIVE = '/products/admin/product/archive',
   PRODUCT_UN_ARCHIVE = '/products/admin/product/unarchive',
   PRODUCT_PRE_SIGNED_URL = '/products/admin/product/pre-signed-url',
+  PRODUCT_PAYMENT_METHOD = '/products/admin/payment-methods',
+  PRODUCT_SHIPPING = '/products/admin/shipping',
 
   // offer
   OFFERS = '/products/admin/offers',

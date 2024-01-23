@@ -186,10 +186,10 @@ export default function UsersDetails() {
       </div>
       <div className="flex flex-col gap-10 lg:flex-row">
         <div className="dark:bg-darkMood-whitBlack h-fit  w-full rounded-xl bg-white px-6 shadow-md">
-          <h1 className="text-textGray1 pt-6 text-lg font-bold">User info</h1>
+          <h1 className=" pt-6 text-lg font-bold">User info</h1>
           {/* row one */}
           <div className="flex items-center gap-2 border-b-[1px]">
-            <p className="text-textGray1 py-2 text-lg font-normal">
+            <p className=" py-2 text-lg font-normal">
               <a
                 href={userByIdData?.profilePictureUrl}
                 target="_blank"
@@ -210,21 +210,21 @@ export default function UsersDetails() {
           {/* row one */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
-            <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+            <p dir="ltr" className=" pt-2 text-lg font-normal ">
               {userByIdData?.name}
             </p>
           </div>
           {/* row two */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">Email:</p>
-            <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+            <p dir="ltr" className=" pt-2 text-lg font-normal ">
               {userByIdData?.email}
             </p>
           </div>
           {/* row three */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">User type:</p>
-            <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+            <p dir="ltr" className=" pt-2 text-lg font-normal ">
               <Badge variant="secondary">
                 {formatEnumsText(userByIdData?.doctorType || userByIdData?.userType)}
               </Badge>
@@ -233,9 +233,7 @@ export default function UsersDetails() {
           {/* row foure */}
           <div className=" flex justify-between">
             <p className="py-3 text-lg font-medium text-Grey-500">Phone number:</p>
-            <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
-              {userByIdData?.phoneNumber}
-            </p>
+            <p className=" py-3 pb-4 text-lg font-normal">{userByIdData?.phoneNumber}</p>
           </div>
         </div>
 
@@ -243,7 +241,7 @@ export default function UsersDetails() {
           {userByIdData?.userType !== 'clinicOwner' &&
             userByIdData?.doctorType !== 'linkedToClinic' && (
               <div className="h-fit rounded-xl bg-white px-6 shadow-md">
-                <h1 className="text-textGray1 pt-6 text-lg font-bold">DHA licenses</h1>
+                <h1 className=" pt-6 text-lg font-bold">DHA licenses</h1>
                 {/* row one */}
                 <div className="flex border-b-[1px]">
                   {userByIdData?.dhaLicenseDocuments?.map((e, index) => (
@@ -263,23 +261,23 @@ export default function UsersDetails() {
 
           {userByIdData?.doctorType === 'linkedToClinic' && (
             <div className=" h-fit w-full rounded-xl bg-white px-6 shadow-md">
-              <h1 className="text-textGray1 pt-6 text-lg font-bold">Assigned Clinic</h1>
+              <h1 className=" pt-6 text-lg font-bold">Assigned Clinic</h1>
               {/* row one */}
               <div className=" flex justify-between border-b">
                 <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
-                <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
+                <p className=" py-3 pb-4 text-lg font-normal">
                   {userByIdData?.assignedClinic?.clinicOwner?.name}
                 </p>
               </div>
               <div className=" flex justify-between border-b">
                 <p className="py-3 text-lg font-medium text-Grey-500">User name:</p>
-                <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
+                <p className=" py-3 pb-4 text-lg font-normal">
                   {userByIdData?.assignedClinic?.clinicOwner?.username}
                 </p>
               </div>
               <div className=" flex justify-between">
                 <p className="py-3 text-lg font-medium text-Grey-500">Type:</p>
-                <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
+                <p className=" py-3 pb-4 text-lg font-normal">
                   <Badge variant="secondary">
                     {formatEnumsText(userByIdData?.assignedClinic?.clinicOwner?.userType)}
                   </Badge>
@@ -290,17 +288,17 @@ export default function UsersDetails() {
 
           {userByIdData?.userType === 'clinicOwner' && (
             <div className="max-h-[30rem] w-full overflow-y-scroll rounded-xl bg-white px-6 shadow-md">
-              <h1 className="text-textGray1 pt-6 text-lg font-bold">Owned clinics</h1>
+              <h1 className=" pt-6 text-lg font-bold">Owned clinics</h1>
               {/* row one */}
               {userByIdData?.ownedClinics?.map((e) => (
                 <div className=" border-b border-black" key={e?._id}>
                   <div className=" flex justify-between border-b">
                     <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
-                    <p className="text-textGray1 py-3 pb-4 text-lg font-normal">{e?.name}</p>
+                    <p className=" py-3 pb-4 text-lg font-normal">{e?.name}</p>
                   </div>
                   <div className=" flex justify-between border-b">
                     <p className="py-3 text-lg font-medium text-Grey-500">Trade license:</p>
-                    <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
+                    <p className=" py-3 pb-4 text-lg font-normal">
                       <a
                         href={e?.license}
                         target="_blank"
@@ -313,7 +311,7 @@ export default function UsersDetails() {
                   <div className=" flex justify-between">
                     <p className="py-3 text-lg font-medium text-Grey-500">TRN:</p>
                     {e?.trnDocuments?.map((i, index) => (
-                      <li key={i} className="text-textGray1 py-3 pb-4 text-lg font-normal">
+                      <li key={i} className=" py-3 pb-4 text-lg font-normal">
                         <a
                           href={i}
                           target="_blank"

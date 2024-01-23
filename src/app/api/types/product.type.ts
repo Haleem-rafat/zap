@@ -129,3 +129,21 @@ export interface ICategoryRevenue {
   name: ILocalizedText;
   totalRevenue: number;
 }
+
+export interface IProductPaymentMethods {
+  _id: string;
+  name: ILocalizedText;
+  discount: number;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+  userTypes: string[];
+  method: string;
+  paymentTerms: PaymentTerm[];
+}
+
+export interface PaymentTerm {
+  duration: number;
+  discount: number;
+  durationType: string;
+}

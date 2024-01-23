@@ -8,6 +8,7 @@ import emtyState from '@assets/icons/emty-state.svg';
 import { IOrderVolume } from '@servicesTypes/order.types';
 import { MainAvatar } from '@UI/index';
 import { truncateString } from '@app/utils/truncateString';
+import classNames from 'classnames';
 import OrderVolumeTableSleleton from './OrderVolumeTableSleleton';
 import {
   Table,
@@ -18,30 +19,36 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function OrderVolumeTable() {
   const [searchParams] = useSearchParams();
   const dateFrom = searchParams.get('dateFrom');
   const dateTo = searchParams.get('dateTo');
 
-  const {
-    data: orderproductVolumeData,
-    isLoading: orderproductVolumeloading,
-    mutate: orderproductVolumeMutate,
-  } = useSWR(
+  const canRead = usePermission({
+    role: EPermissionRole.ORDERS,
+    action: EPermissionAction.READ,
+  });
+
+  const { data: orderproductVolumeData, isLoading: orderproductVolumeloading } = useSWR(
     ['get-Order-product-Volume', dateTo, dateFrom],
     () =>
-      dateTo &&
-      dateFrom &&
-      ordersService
-        .getOrderproductVolume({ dateFrom, dateTo })
-        .then(({ payload }) => payload.data as IOrderVolume[])
+      canRead
+        ? dateTo &&
+          dateFrom &&
+          ordersService
+            .getOrderproductVolume({ dateFrom, dateTo })
+            .then(({ payload }) => payload.data as IOrderVolume[])
+        : undefined
   );
 
   return (
     <div
-      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}
-      className="max-h-[416px] flex-grow rounded-lg bg-white  p-4">
+      className={classNames('max-h-[416px] flex-grow rounded-lg bg-white  p-4', {
+        hidden: !canRead,
+      })}
+      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
       <div className="flex items-center justify-between gap-x-32 px-2 py-4">
         <h1 className="text-2xl font-semibold text-primary">Order volume</h1>
         <div>

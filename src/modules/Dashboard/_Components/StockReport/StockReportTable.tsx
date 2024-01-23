@@ -9,6 +9,7 @@ import { useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { IProductStock } from '@servicesTypes/product.type';
 import { truncateString } from '@app/utils/truncateString';
+import classNames from 'classnames';
 import StokeSleleton from './StokeSleleton';
 import {
   Table,
@@ -19,10 +20,15 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function StockReportTable() {
   const navigate = useNavigate();
   const [indexPage, setIndexPage] = useState<number>(1);
+  const canRead = usePermission({
+    role: EPermissionRole.PRODUCTS,
+    action: EPermissionAction.READ,
+  });
 
   const fetchProductsList = () => {
     return productService
@@ -34,7 +40,7 @@ export default function StockReportTable() {
     data: productDataList,
     isLoading: productloading,
     mutate: productMutate,
-  } = useSWR(['product-list-stock', indexPage], fetchProductsList);
+  } = useSWR(['product-list-stock', indexPage], canRead ? fetchProductsList : undefined);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     productDataList,
@@ -45,8 +51,10 @@ export default function StockReportTable() {
 
   return (
     <div
-      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}
-      className="max-h-[543px] flex-grow rounded-lg bg-white  p-4">
+      className={classNames('max-h-[543px] flex-grow rounded-lg bg-white  p-4', {
+        hidden: !canRead,
+      })}
+      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
       <div className="flex items-center justify-between gap-x-32 px-2 py-4">
         <div>
           <h1 className="text-2xl font-semibold text-primary">Stock Report</h1>

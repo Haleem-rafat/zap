@@ -176,7 +176,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                     <p className="px-2">{nav.label}</p>
                     <RiArrowDropDownLine
                       className={classNames('my-1 translate-x-0 rotate-0 delay-100 duration-100', {
-                        '-rotate-180': isDropdownOpen,
+                        'rotate-180': isDropdownOpen,
                       })}
                     />
                   </div>
@@ -186,7 +186,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                       initial={{ opacity: 0, height: 0 }}
                       animate={{
                         opacity: isDropdownOpen ? 1 : 0,
-                        height: isDropdownOpen ? 'auto' : 0,
+                        height: isDropdownOpen ? 'auto' : 'auto',
                       }}>
                       {nav?.nsetedtabs?.map((item) => (
                         <NavLink
@@ -253,7 +253,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                   <p className="px-2">{nav.label}</p>
                   <RiArrowDropDownLine
                     className={classNames('my-1 translate-x-0 rotate-0 delay-100 duration-100', {
-                      '-rotate-180': isDropdownOpen,
+                      'rotate-180': isDropdownOpen,
                     })}
                   />
                 </div>
@@ -263,7 +263,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                     initial={{ opacity: 0, height: 0 }}
                     animate={{
                       opacity: isDropdownOpen ? 1 : 0,
-                      height: isDropdownOpen ? 'auto' : 0,
+                      height: isDropdownOpen ? 'auto' : 'auto',
                     }}>
                     {nav?.nsetedtabs?.map((item) => (
                       <NavLink

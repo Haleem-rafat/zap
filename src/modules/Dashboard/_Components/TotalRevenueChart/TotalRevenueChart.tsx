@@ -15,24 +15,31 @@ import {
   YAxis,
 } from 'recharts';
 import useSWR from 'swr';
+import classNames from 'classnames';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function TotalRevenueChart() {
   const [searchParams] = useSearchParams();
   const dateFrom = searchParams.get('dateFrom');
   const dateTo = searchParams.get('dateTo');
 
+  const canRead = usePermission({
+    role: EPermissionRole.OFFERS,
+    action: EPermissionAction.READ,
+  });
+
   const {
     data: TotalRevenuData,
     isLoading: TotalRevenuloading,
     mutate: TotalRevenuMutate,
-  } = useSWR(
-    ['get-Order-Total-Revenue', dateTo, dateFrom],
-    () =>
-      dateTo &&
-      dateFrom &&
-      ordersService
-        .getOrderTotalRevenue({ dateFrom, dateTo })
-        .then(({ payload }) => payload.data as ITotalRevenu[])
+  } = useSWR(['get-Order-Total-Revenue', dateTo, dateFrom], () =>
+    canRead
+      ? dateTo &&
+        dateFrom &&
+        ordersService
+          .getOrderTotalRevenue({ dateFrom, dateTo })
+          .then(({ payload }) => payload.data as ITotalRevenu[])
+      : undefined
   );
 
   const chartData = TotalRevenuData?.map((totalData) => ({
@@ -42,8 +49,11 @@ export default function TotalRevenueChart() {
 
   return (
     <div
-      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02) ' }}
-      className="relative max-h-[416px] w-auto flex-grow overflow-hidden rounded-lg bg-white p-4">
+      className={classNames(
+        'relative max-h-[416px] w-auto flex-grow overflow-hidden rounded-lg bg-white p-4',
+        { hidden: !canRead }
+      )}
+      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02) ' }}>
       <div className="flex items-center justify-between px-2 py-4">
         <h1 className="text-2xl font-semibold text-primary">Total Revenue</h1>
         <div>

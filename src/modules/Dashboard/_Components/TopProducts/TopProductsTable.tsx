@@ -6,6 +6,7 @@ import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 
 import { ITopOrderProducts } from '@servicesTypes/order.types';
+import classNames from 'classnames';
 import OrderVolumeTableSleleton from '../orderVolumeTable/OrderVolumeTableSleleton';
 import {
   Table,
@@ -15,30 +16,36 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function TopProductsTable() {
   const [searchParams] = useSearchParams();
   const dateFrom = searchParams.get('dateFrom');
   const dateTo = searchParams.get('dateTo');
 
-  const {
-    data: topOrderproductData,
-    isLoading: topOrderproductloading,
-    mutate: topOrderproductMutate,
-  } = useSWR(
+  const canRead = usePermission({
+    role: EPermissionRole.OFFERS,
+    action: EPermissionAction.READ,
+  });
+
+  const { data: topOrderproductData, isLoading: topOrderproductloading } = useSWR(
     ['get-top-order-product', dateTo, dateFrom],
     () =>
-      dateTo &&
-      dateFrom &&
-      ordersService
-        .getTopOrderproduct({ dateFrom, dateTo })
-        .then(({ payload }) => payload.data as ITopOrderProducts[])
+      canRead
+        ? dateTo &&
+          dateFrom &&
+          ordersService
+            .getTopOrderproduct({ dateFrom, dateTo })
+            .then(({ payload }) => payload.data as ITopOrderProducts[])
+        : undefined
   );
 
   return (
     <div
-      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}
-      className="max-h-[416px] flex-grow rounded-lg bg-white  p-4">
+      className={classNames('max-h-[416px] flex-grow rounded-lg bg-white  p-4', {
+        hidden: !canRead,
+      })}
+      style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
       <div className="flex items-center justify-between gap-x-32 px-2 py-4">
         <h1 className="text-2xl font-semibold text-primary">Top Products</h1>
         <div>

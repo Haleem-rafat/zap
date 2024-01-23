@@ -25,9 +25,7 @@ export default function Dashboard() {
         {/* top products table com. */}
         <TopProductsTable />
       </div>
-      <div className="mt-4">
-        <CategoriesRevenue />
-      </div>
+      <div className="mt-4">{/* <CategoriesRevenue /> */}</div>
     </div>
   );
 }

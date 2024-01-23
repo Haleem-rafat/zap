@@ -9,35 +9,45 @@ import clinicsService from '@services/clinics.service';
 import usersService from '@services/users.service';
 import AnalyticsCards from './AnalyticsCards';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function AnalyticsCardsSection() {
-  const {
-    data: productGrowthData,
-    isLoading: productGrowthloading,
-    mutate: productGrowthMutate,
-  } = useSWR(['get-product-growth'], () =>
-    productService.getProductGrowth().then((data) => data?.payload.data)
+  const canSendProductRequst = usePermission({
+    role: EPermissionRole.PRODUCTS,
+    action: EPermissionAction.READ,
+  });
+  const canSendOrderRequst = usePermission({
+    role: EPermissionRole.ORDERS,
+    action: EPermissionAction.READ,
+  });
+  const canSendUsersRequst = usePermission({
+    role: EPermissionRole.USERS,
+    action: EPermissionAction.READ,
+  });
+  const canSendClinicsRequst = usePermission({
+    role: EPermissionRole.CLINICS,
+    action: EPermissionAction.READ,
+  });
+
+  const { data: productGrowthData, isLoading: productGrowthloading } = useSWR(
+    ['get-product-growth'],
+    () =>
+      canSendProductRequst && productService.getProductGrowth().then((data) => data?.payload.data)
   );
-  const {
-    data: orderGrowthData,
-    isLoading: orderGrowthloading,
-    mutate: orderGrowtMutate,
-  } = useSWR(['get-order-growth'], () =>
-    ordersService.getOrderGrowth().then((data) => data?.payload.data)
+
+  const { data: orderGrowthData, isLoading: orderGrowthloading } = useSWR(
+    ['get-order-growth'],
+    () => canSendOrderRequst && ordersService.getOrderGrowth().then((data) => data?.payload.data)
   );
-  const {
-    data: doctorGrowthData,
-    isLoading: doctorGrowthloading,
-    mutate: doctorGrowthMutate,
-  } = useSWR(['get-doctor-growth'], () =>
-    usersService.getDoctorGrowth().then((data) => data?.payload.data)
+
+  const { data: doctorGrowthData, isLoading: doctorGrowthloading } = useSWR(
+    ['get-doctor-growth'],
+    () => canSendUsersRequst && usersService.getDoctorGrowth().then((data) => data?.payload.data)
   );
-  const {
-    data: clinicGrowthData,
-    isLoading: clinicGrowthloading,
-    mutate: clinicGrowthMutate,
-  } = useSWR(['get-clinic-growth'], () =>
-    clinicsService.getclinicGrowth().then((data) => data?.payload.data)
+  const { data: clinicGrowthData, isLoading: clinicGrowthloading } = useSWR(
+    ['get-clinic-growth'],
+    () =>
+      canSendClinicsRequst && clinicsService.getclinicGrowth().then((data) => data?.payload.data)
   );
 
   const dumidata = [
@@ -47,6 +57,7 @@ export default function AnalyticsCardsSection() {
       total: productGrowthData?.totalProducts,
       growthPercentage: productGrowthData?.growthPercentage,
       isUp: productGrowthData?.growthPercentage < 0 ? false : true,
+      canAccess: productGrowthData,
     },
     {
       icon: dashboardorder,
@@ -54,6 +65,7 @@ export default function AnalyticsCardsSection() {
       total: orderGrowthData?.totalOrders,
       growthPercentage: orderGrowthData?.growthPercentage,
       isUp: orderGrowthData?.growthPercentage < 0 ? false : true,
+      canAccess: canSendOrderRequst,
     },
     {
       icon: dashboarddoctor,
@@ -61,6 +73,7 @@ export default function AnalyticsCardsSection() {
       total: doctorGrowthData?.totalDoctors,
       growthPercentage: orderGrowthData?.growthPercentage,
       isUp: orderGrowthData?.growthPercentage < 0 ? false : true,
+      canAccess: canSendUsersRequst,
     },
     {
       icon: dashboardclinics,
@@ -68,6 +81,7 @@ export default function AnalyticsCardsSection() {
       total: clinicGrowthData?.totalClinics,
       growthPercentage: clinicGrowthData?.growthPercentage,
       isUp: clinicGrowthData?.growthPercentage < 0 ? false : true,
+      canAccess: canSendClinicsRequst,
     },
   ];
 
@@ -91,6 +105,7 @@ export default function AnalyticsCardsSection() {
           isUp={e?.isUp}
           total={e?.growthPercentage}
           number={e?.total}
+          canAccess={e?.canAccess}
         />
       ))}
     </div>

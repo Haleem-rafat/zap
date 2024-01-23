@@ -148,7 +148,6 @@ export default function UsersDetails() {
         </div>
         {userByIdData?.doctorType === 'private' && (
           <div className="flex items-center justify-center gap-2">
-            {/* <p>Actions</p> */}
             <Select
               value={userByIdData?.isApproved ? stateValue[0].value : stateValue[1].value}
               onValueChange={(e) => handelClinicsStatus(e, userByIdData?._id)}>
@@ -241,28 +240,29 @@ export default function UsersDetails() {
         </div>
 
         <div className="w-full">
-          {userByIdData?.userType !== 'clinicOwner' && (
-            <div className="h-fit  rounded-xl bg-white px-6 shadow-md">
-              <h1 className="text-textGray1 pt-6 text-lg font-bold">DHA licenses</h1>
-              {/* row one */}
-              <div className="flex border-b-[1px]">
-                {userByIdData?.dhaLicenseDocuments?.map((e, index) => (
-                  <p key={e} className="py-3 text-lg font-medium">
-                    <a
-                      href={userByIdData?.profilePictureUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="py-2 text-primary-Variant underline">
-                      # DHA License {index + 1}
-                    </a>
-                  </p>
-                ))}
+          {userByIdData?.userType !== 'clinicOwner' &&
+            userByIdData?.doctorType !== 'linkedToClinic' && (
+              <div className="h-fit rounded-xl bg-white px-6 shadow-md">
+                <h1 className="text-textGray1 pt-6 text-lg font-bold">DHA licenses</h1>
+                {/* row one */}
+                <div className="flex border-b-[1px]">
+                  {userByIdData?.dhaLicenseDocuments?.map((e, index) => (
+                    <p key={e} className="py-3 text-lg font-medium">
+                      <a
+                        href={userByIdData?.profilePictureUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="py-2 text-primary-Variant underline">
+                        # DHA License {index + 1}
+                      </a>
+                    </p>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
           {userByIdData?.doctorType === 'linkedToClinic' && (
-            <div className="mt-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
+            <div className=" h-fit w-full rounded-xl bg-white px-6 shadow-md">
               <h1 className="text-textGray1 pt-6 text-lg font-bold">Assigned Clinic</h1>
               {/* row one */}
               <div className=" flex justify-between border-b">

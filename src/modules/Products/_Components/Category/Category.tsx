@@ -96,6 +96,7 @@ export default function CategoryProduct({
       currency: productsData?.currency,
     };
 
+
     const api = productId
       ? productService.editItemsProduct(productId, body)
       : productService.addNewItemsproduct(body);

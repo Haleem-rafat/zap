@@ -86,9 +86,10 @@ export default function SelectProductBundle({
       itemProducts: productIds?.map((e) => e),
     };
 
-    const api = productId
-      ? productService.editBundelProduct(productIdprams || productId, body)
-      : productService.addNewBundleproduct(body);
+    const api =
+      productId || productIdprams
+        ? productService.editBundelProduct(productIdprams || productId, body)
+        : productService.addNewBundleproduct(body);
 
     api
       .then(() => {

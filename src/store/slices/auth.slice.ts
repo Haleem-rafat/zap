@@ -4,7 +4,9 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import authService from '@services/auth.service';
 
 // Define initial values
-const initialUser = {};
+const initialUser = {
+  profilePictureUrl: null,
+};
 
 // Load initial values from local storage
 const zapUser = getLocalStorageItem(ELocalStorageKeys.ZAD_USER);

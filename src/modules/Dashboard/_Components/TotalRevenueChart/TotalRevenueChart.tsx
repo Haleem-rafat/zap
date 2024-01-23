@@ -1,4 +1,5 @@
 import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import ordersService from '@services/orders.service';
 import { ITotalRevenu } from '@servicesTypes/order.types';
 import moment from 'moment';
@@ -14,7 +15,6 @@ import {
   YAxis,
 } from 'recharts';
 import useSWR from 'swr';
-import { ThreeDots } from 'react-loader-spinner';
 
 export default function TotalRevenueChart() {
   const [searchParams] = useSearchParams();
@@ -50,25 +50,7 @@ export default function TotalRevenueChart() {
           <DateFilterSelect />
         </div>
       </div>
-      {TotalRevenuloading && (
-        <div className="absolute z-10 h-full w-full animate-pulse bg-white/60  ">
-          <div
-            className=" absolute"
-            style={{
-              left: '50%',
-              top: '50%',
-              transform: 'translate(-50%, -50%)',
-            }}>
-            <ThreeDots
-              height={80}
-              width={80}
-              color="#5E5DEC"
-              visible={true as any}
-              ariaLabel="oval-loading"
-            />
-          </div>
-        </div>
-      )}
+      {TotalRevenuloading && <ThreeDotsLoader />}
 
       <ResponsiveContainer height={320}>
         <LineChart data={chartData}>

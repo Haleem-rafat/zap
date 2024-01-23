@@ -1,3 +1,4 @@
+import { log } from 'console';
 import { useAppSelector } from '@hooks';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,8 @@ import { Navigate, Outlet, useLoaderData, useSearchParams } from 'react-router-d
 import useSWR from 'swr';
 import { BsLayoutSidebarInset } from 'react-icons/bs';
 import { GoSidebarCollapse } from 'react-icons/go';
-import { IAdmin } from './modules/Admins/_Components/AdminsForm';
+import profileService from '@services/profile.service';
+import { IProfile } from '@servicesTypes/profile.types';
 import SidebarLayouts from './shared/Layouts/SidebarLayouts';
 import { selectAuth } from './store/slices/auth.slice';
 
@@ -20,15 +22,11 @@ const App = (): React.ReactElement => {
   const [_, setSearchParams] = useSearchParams();
 
   const { _id } = JSON.parse(localStorage.getItem('zap-user'));
-  const {
-    data: adminData,
-    isLoading: adminIsloading,
-    mutate: adminDataMutate,
-  } = useSWR(['get-admin-byId'], () => {
-    adminService.getAdminById(_id).then(({ payload }) => {
-      payload.data as IAdmin;
-    });
-  });
+
+  const { data: adminInfo } = useSWR(
+    ['admin-profile'],
+    () => _id && profileService.getAdminInfo(_id).then(({ payload }) => payload?.data as IProfile)
+  );
 
   useEffect(() => {
     document.documentElement.dir = i18n.dir();
@@ -61,7 +59,7 @@ const App = (): React.ReactElement => {
             <div>
               <UserLoginDropDowen
                 name={`${auth?.firstName} ${auth?.lastName}`}
-                imag={''}
+                imag={adminInfo?.profilePictureUrl || auth?.profilePictureUrl}
                 email={auth?.email}
               />
             </div>

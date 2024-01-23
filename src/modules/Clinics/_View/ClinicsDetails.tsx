@@ -13,6 +13,7 @@ import i18n from '@app/locales/i18n';
 import classNames from 'classnames';
 import { ImSpinner3 } from 'react-icons/im';
 import { formatEnumsText } from '@app/utils/format-enums-text';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
 import {
   Select,
@@ -117,7 +118,8 @@ export default function ClinicsDetails() {
 
   if (clinicyIdloading)
     return (
-      <div>
+      <div className="relative">
+        <ThreeDotsLoader />
         <div className="flex items-center justify-between gap-5">
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />

@@ -8,6 +8,8 @@ import { toast } from 'react-toastify';
 import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import { IProfile } from '@servicesTypes/profile.types';
 import { formFields } from './_data/ProfileData';
 import ProfileSkeleton from './_Components/ProfileSkeleton';
 import {
@@ -23,19 +25,19 @@ import { Input } from '@/shadecn/components/ui/input';
 const Profile = () => {
   const [isView, setIsView] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  const [imageUrl, setImageUrl] = useState('');
   const lang = i18n.language as 'en' | 'ar';
 
-  const fetchAdminInfo = () => {
-    const { _id } = JSON.parse(localStorage.getItem('zap-user'));
-    return profileService.getAdminInfo(_id).then(({ payload }) => payload);
-  };
+  const { _id } = JSON.parse(localStorage.getItem('zap-user'));
 
   const {
     data: adminInfo,
-    isLoading: adminIsloading,
     mutate: adminMutate,
-  } = useSWR(['admin-profile'], fetchAdminInfo);
+    isLoading: adminIsloading,
+  } = useSWR(
+    ['admin-profile'],
+    () => _id && profileService.getAdminInfo(_id).then(({ payload }) => payload?.data as IProfile)
+  );
+
   const form = useForm({
     resolver: yupResolver(profileService.editAdminProfileSchema),
     defaultValues: {
@@ -46,13 +48,18 @@ const Profile = () => {
   });
   const handelOnSubmit = (values) => {
     setIsLoading(true);
-    const profilePicture = imageUrl ? imageUrl : adminInfo.data.profilePictureUrl;
+    const profilePicture = values?.profilePictureUrl
+      ? values?.profilePictureUrl
+      : adminInfo?.profilePictureUrl;
 
     const fullData = { ...values, profilePictureUrl: profilePicture };
     delete fullData['email'];
     profileService
       .updateAdminInfo(fullData)
-      .then(() => setIsLoading(false))
+      .then(() => {
+        setIsLoading(false);
+        adminMutate();
+      })
       .catch((error: AxiosError<ICustomError>) => {
         if (error.response?.data) {
           setIsLoading(false);
@@ -64,76 +71,74 @@ const Profile = () => {
   };
 
   useEffect(() => {
-    form.setValue('firstName', adminInfo?.data.firstName);
-    form.setValue('lastName', adminInfo?.data.lastName);
-    form.setValue('email', adminInfo?.data.email);
-    form.setValue('profilePictureUrl', adminInfo?.data.profilePictureUrl);
+    form.setValue('firstName', adminInfo?.firstName);
+    form.setValue('lastName', adminInfo?.lastName);
+    form.setValue('email', adminInfo?.email);
+    form.setValue('profilePictureUrl', adminInfo?.profilePictureUrl);
   }, [adminInfo]);
 
   return (
-    <div className=" ">
+    <div className="relative">
+      {adminIsloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Profile</h1>
       </div>
-      {!adminInfo ? (
-        <ProfileSkeleton />
-      ) : (
-        <div className="w-full rounded-md bg-white p-8 shadow-sm md:w-[400px]">
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(handelOnSubmit)} className="mt-5">
-              <FormField
-                control={form.control}
-                name="profilePictureUrl"
-                render={({ field }) => (
-                  <MainImageUpload
-                    api={profileService.uploadImage}
-                    field={field as any}
-                    allowedFileTypes="JPG"
-                    hint="JPG, PNG, SVG..."
-                    title={'Profile picture'}
-                    textButton={'+ Add  photo'}
-                    disabled={isView}
-                  />
-                )}
-              />
-              {formFields
-                .filter((field) => (!isView ? field.name !== 'email' : field))
-                .map((formField) => (
-                  <FormField
-                    key={formField.key}
-                    control={form.control}
-                    name={formField.name as any}
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{formField.label}</FormLabel>
-                        <FormControl>
-                          <Input
-                            className="my-2"
-                            type={formField.type}
-                            placeholder={formField.placeholder}
-                            {...field}
-                            disabled={isView ? true : false}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                ))}
 
-              <div className="mt-4 w-full text-center">
-                <Button
-                  disabled={isLoading}
-                  type={isView ? 'submit' : 'button'}
-                  onClick={() => setIsView(!isView)}
-                  className="">
-                  {isView ? 'Edit' : 'Submit'}
-                </Button>
-              </div>
-            </form>
-          </Form>
-        </div>
-      )}
+      <div className="w-full rounded-md bg-white p-8 shadow-sm md:w-[400px]">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handelOnSubmit)} className="mt-5">
+            <FormField
+              control={form.control}
+              name="profilePictureUrl"
+              render={({ field }) => (
+                <MainImageUpload
+                  api={profileService.uploadImage}
+                  field={field as any}
+                  allowedFileTypes="JPG"
+                  hint="JPG, PNG, SVG..."
+                  title={'Profile picture'}
+                  textButton={'+ Add  photo'}
+                  disabled={isView}
+                />
+              )}
+            />
+            {formFields
+              .filter((field) => (!isView ? field.name !== 'email' : field))
+              .map((formField) => (
+                <FormField
+                  key={formField.key}
+                  control={form.control}
+                  name={formField.name as any}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{formField.label}</FormLabel>
+                      <FormControl>
+                        <Input
+                          className="my-2"
+                          type={formField.type}
+                          placeholder={formField.placeholder}
+                          {...field}
+                          disabled={isView ? true : false}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
+
+            <div className="mt-4 w-full text-center">
+              <Button
+                disabled={isLoading}
+                type={isView ? 'submit' : 'button'}
+                onClick={() => setIsView(!isView)}
+                className="">
+                {isView ? 'Edit' : 'Submit'}
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </div>
     </div>
   );
 };

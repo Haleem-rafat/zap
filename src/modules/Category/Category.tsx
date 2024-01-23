@@ -14,6 +14,7 @@ import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import CategoryForm from './_Components/CategoryForm';
 import CategoryListSkeleton from './_Components/CategoryListSkeleton';
 import PopOverMenuCategory from './_Components/PopOverMenuCategory';
@@ -138,7 +139,8 @@ export default function Category() {
   }, [openCategorySheet]);
 
   return (
-    <div>
+    <div className="relative">
+      {categoryloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Categories</h1>
         <div>
@@ -177,7 +179,10 @@ export default function Category() {
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

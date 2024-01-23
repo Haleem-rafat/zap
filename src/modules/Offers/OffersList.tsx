@@ -10,6 +10,7 @@ import { generatePath, useNavigate } from 'react-router-dom';
 import useSWR from 'swr';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import AddOfferSheetContent from './_Components/OfferList/AddOfferSheetContent';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
@@ -65,7 +66,8 @@ export default function OffersList() {
   };
 
   return (
-    <div>
+    <div className="relative">
+      {offerloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Offers</h1>
         <div>
@@ -100,7 +102,10 @@ export default function OffersList() {
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

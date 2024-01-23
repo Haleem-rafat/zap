@@ -1,12 +1,11 @@
 import ArrowD from '@assets/icons/arrow-d.svg';
-import { IoMdSettings } from 'react-icons/io';
-import { RiLogoutCircleRFill } from 'react-icons/ri';
-import { ReactSVG } from 'react-svg';
-import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@constants/routes';
 import authService from '@services/auth.service';
 import { useTranslation } from 'react-i18next';
+import { IoMdSettings } from 'react-icons/io';
 import { TbLogout2 } from 'react-icons/tb';
+import { useNavigate } from 'react-router-dom';
+import { ReactSVG } from 'react-svg';
 import { MainAvatar } from '..';
 import {
   DropdownMenu,

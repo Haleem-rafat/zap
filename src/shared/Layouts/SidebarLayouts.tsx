@@ -2,12 +2,13 @@ import { ReactComponent as MainZapicon } from '@assets/icons/main_zap_icon.svg';
 import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { BsBoxSeam } from 'react-icons/bs';
-import { FaUserCheck, FaUserCircle, FaUserShield } from 'react-icons/fa';
 import { IoAnalyticsSharp } from 'react-icons/io5';
-import { RiHospitalLine } from 'react-icons/ri';
-import { TbCategory, TbClipboardList, TbDiscount2, TbUsers } from 'react-icons/tb';
+import { LiaUsersCogSolid } from 'react-icons/lia';
+import { LuUserCheck2 } from 'react-icons/lu';
+import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
+import { TbCategory, TbClipboardList, TbDiscount2, TbUserCircle, TbUsers } from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
@@ -79,35 +80,48 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
       }),
     },
   ];
+
   const navItemsManagment = [
     {
-      label: 'Roles',
-      link: ROUTES.ROLES,
-      icon: <FaUserCheck size={20} />,
-      canAccess: usePermission({
-        role: EPermissionRole.ADMIN_ROLES,
-        action: EPermissionAction.READ,
-      }),
-    },
-    {
-      label: 'Admins',
-      link: ROUTES.ADMINS,
-      icon: <FaUserShield size={20} />,
-      canAccess: usePermission({
-        role: EPermissionRole.ADMINS,
-        action: EPermissionAction.READ,
-      }),
-    },
-    {
-      label: 'Profile',
-      link: ROUTES.PROFILE,
-      icon: <FaUserCircle size={20} />,
-      canAccess: usePermission({
-        role: EPermissionRole.ADMINS,
-        action: EPermissionAction.READ,
-      }),
+      label: 'Management',
+      nsetedtabs: [
+        {
+          label: 'Roles',
+          link: ROUTES.ROLES,
+          icon: <LuUserCheck2 size={20} />,
+          canAccess: usePermission({
+            role: EPermissionRole.ADMIN_ROLES,
+            action: EPermissionAction.READ,
+          }),
+        },
+        {
+          label: 'Admins',
+          link: ROUTES.ADMINS,
+          icon: <LiaUsersCogSolid size={20} />,
+          canAccess: usePermission({
+            role: EPermissionRole.ADMINS,
+            action: EPermissionAction.READ,
+          }),
+        },
+        {
+          label: 'Profile',
+          link: ROUTES.PROFILE,
+          icon: <TbUserCircle size={20} />,
+          canAccess: usePermission({
+            role: EPermissionRole.ADMINS,
+            action: EPermissionAction.READ,
+          }),
+        },
+      ],
     },
   ];
+
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
   const closeSidebar = () => {
     setSidebarOpen(false);
   };
@@ -150,29 +164,53 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                   </NavLink>
                 ))}
               </div>
-              <div>
-                <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">
-                  Management
-                </p>
-                <div className="flex flex-col gap-2  ">
-                  {navItemsManagment?.map((item) => (
-                    <NavLink
-                      to={item.link}
-                      key={item.label}
-                      onClick={closeSidebar}
-                      className={({ isActive }): string =>
-                        classNames(
-                          'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary',
-                          { 'bg-primary-Variant/20 font-semibold text-primary-Variant': isActive },
-                          { hidden: !item.canAccess }
-                        )
-                      }>
-                      {item.icon}
-                      {item.label}
-                    </NavLink>
-                  ))}
+              {navItemsManagment.map((nav) => (
+                <div key={nav.label}>
+                  <div
+                    className={classNames(
+                      'flex cursor-pointer justify-between pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant'
+                    )}
+                    onClick={(): void => {
+                      toggleDropdown();
+                    }}>
+                    <p className="px-2">{nav.label}</p>
+                    <RiArrowDropDownLine
+                      className={classNames('my-1 translate-x-0 rotate-0 delay-100 duration-100', {
+                        '-rotate-180': isDropdownOpen,
+                      })}
+                    />
+                  </div>
+                  <div>
+                    <motion.div
+                      className="nested-dropdown"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{
+                        opacity: isDropdownOpen ? 1 : 0,
+                        height: isDropdownOpen ? 'auto' : 0,
+                      }}>
+                      {nav?.nsetedtabs?.map((item) => (
+                        <NavLink
+                          to={item.link}
+                          key={item.label}
+                          onClick={closeSidebar}
+                          className={({ isActive }): string =>
+                            classNames(
+                              'flex w-[206px] gap-4 overflow-hidden rounded-lg px-6 py-4 text-primary',
+                              {
+                                'bg-primary-Variant/20 font-semibold text-primary-Variant ':
+                                  isActive,
+                              },
+                              { hidden: !item.canAccess }
+                            )
+                          }>
+                          {item.icon}
+                          {item.label}
+                        </NavLink>
+                      ))}
+                    </motion.div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           </motion.aside>
         </>
@@ -203,29 +241,52 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                 </NavLink>
               ))}
             </div>
-            <div>
-              <p className="pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant">
-                Management
-              </p>
-              <div className="flex flex-col gap-2  ">
-                {navItemsManagment?.map((item) => (
-                  <NavLink
-                    to={item.link}
-                    key={item.label}
-                    onClick={closeSidebar}
-                    className={({ isActive }): string =>
-                      classNames(
-                        'flex w-[206px] gap-4 rounded-lg px-6 py-4 text-primary',
-                        { 'bg-primary-Variant/20 font-semibold text-primary-Variant': isActive },
-                        { hidden: !item.canAccess }
-                      )
-                    }>
-                    {item.icon}
-                    {item.label}
-                  </NavLink>
-                ))}
+            {navItemsManagment.map((nav) => (
+              <div key={nav.label}>
+                <div
+                  className={classNames(
+                    'flex cursor-pointer pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant'
+                  )}
+                  onClick={(): void => {
+                    toggleDropdown();
+                  }}>
+                  <p className="px-2">{nav.label}</p>
+                  <RiArrowDropDownLine
+                    className={classNames('my-1 translate-x-0 rotate-0 delay-100 duration-100', {
+                      '-rotate-180': isDropdownOpen,
+                    })}
+                  />
+                </div>
+                <div>
+                  <motion.div
+                    className="nested-dropdown"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{
+                      opacity: isDropdownOpen ? 1 : 0,
+                      height: isDropdownOpen ? 'auto' : 0,
+                    }}>
+                    {nav?.nsetedtabs?.map((item) => (
+                      <NavLink
+                        to={item.link}
+                        key={item.label}
+                        onClick={closeSidebar}
+                        className={({ isActive }): string =>
+                          classNames(
+                            'flex w-[206px] gap-4 overflow-hidden rounded-lg px-6 py-4 text-primary',
+                            {
+                              'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
+                            },
+                            { hidden: !item.canAccess }
+                          )
+                        }>
+                        {item.icon}
+                        {item.label}
+                      </NavLink>
+                    ))}
+                  </motion.div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </aside>
       )}

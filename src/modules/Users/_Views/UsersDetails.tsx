@@ -13,6 +13,7 @@ import i18n from '@app/locales/i18n';
 import { IoArrowBackCircleOutline } from 'react-icons/io5';
 import { ROUTES } from '@constants/routes';
 import { formatEnumsText } from '@app/utils/format-enums-text';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import {
   Select,
   SelectContent,
@@ -115,7 +116,8 @@ export default function UsersDetails() {
 
   if (userByIdloading)
     return (
-      <div>
+      <div className="relative">
+        <ThreeDotsLoader />
         <div className="flex items-center justify-between gap-5">
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />

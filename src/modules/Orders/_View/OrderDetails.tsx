@@ -11,6 +11,8 @@ import { IoArrowBackCircleOutline } from 'react-icons/io5';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
+import moment from 'moment';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { isStatusDisabled } from '../_data/isStatusDisabled';
 import { ordersStatusOptions } from '../_data/ordersStatusOptions';
 import OrderDetailsSkeketon from '../_Components/OrderDetailsSkeketon';
@@ -75,7 +77,8 @@ export default function OrderDetails() {
   if (orderIsloading) return <OrderDetailsSkeketon />;
 
   return (
-    <div className="mb-10 ">
+    <div className="relative mb-10">
+      {orderIsloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
@@ -215,6 +218,13 @@ export default function OrderDetails() {
           <div className=" flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">Phone number:</p>
             <p className="text-textGray1 py-3 pb-4 font-normal">{orderData?.user.phoneNumber}</p>
+          </div>
+
+          <div className=" flex justify-between border-b-[1px]">
+            <p className="py-3 font-medium text-Grey-500">Created date:</p>
+            <p className="text-textGray1 py-3 pb-4 font-normal">
+              {moment(orderData?.createdAt).format('DD-MM-YYYY')}
+            </p>
           </div>
 
           {/* row foure */}

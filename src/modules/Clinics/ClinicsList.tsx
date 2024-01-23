@@ -16,6 +16,7 @@ import emtyState from '@assets/icons/emty-state.svg';
 import { truncateString } from '@app/utils/truncateString';
 import { FaEye } from 'react-icons/fa';
 import { ROUTES } from '@constants/routes';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import {
   Select,
@@ -138,7 +139,8 @@ export default function ClinicsList() {
   }, [openRejectReasonModel === false]);
 
   return (
-    <div>
+    <div className="relative">
+      {clinicsLoading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Clinics</h1>
       </div>
@@ -150,7 +152,10 @@ export default function ClinicsList() {
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

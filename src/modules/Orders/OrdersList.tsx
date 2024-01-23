@@ -1,5 +1,5 @@
 import i18n from '@app/locales/i18n';
-import emtyState from '@assets/icons/emty-state.svg';
+import emtyState from '@assets/icons/emty-state-order.svg';
 import { ROUTES } from '@constants/routes';
 import ordersService from '@services/orders.service';
 import { IOrdersList } from '@servicesTypes/order.types';
@@ -14,6 +14,9 @@ import { toast } from 'react-toastify';
 import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import { TostMessage } from '@UI/index';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
+import moment from 'moment';
 import { isStatusDisabled } from './_data/isStatusDisabled';
 import { ordersStatusOptions } from './_data/ordersStatusOptions';
 import OrderListSkeleton from './_Components/OrderListSkeleton';
@@ -46,6 +49,8 @@ export default function OrdersList() {
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
 
   const search = searchParams.get('search');
+  const dateFrom = searchParams.get('dateFrom');
+  const dateTo = searchParams.get('dateTo');
 
   const canUpdate = usePermission({
     role: EPermissionRole.ORDERS,
@@ -59,6 +64,8 @@ export default function OrdersList() {
         page: indexPage,
         limit: 20,
         status: arg?.status ? arg?.status : undefined,
+        dateFrom,
+        dateTo,
       })
       .then(({ payload }) => payload);
   };
@@ -67,7 +74,10 @@ export default function OrdersList() {
     data: orderDataList,
     isMutating: orderloading,
     trigger: orderMutate,
-  } = useSWRMutation(['order-list', indexPage, status, search], fetchCategoryList);
+  } = useSWRMutation(
+    ['order-list', indexPage, status, search, dateFrom, dateTo],
+    fetchCategoryList
+  );
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     orderDataList,
@@ -100,38 +110,47 @@ export default function OrdersList() {
 
   useEffect(() => {
     orderMutate({ search: search, status: status });
-  }, [search]);
+  }, [search, dateFrom, dateTo]);
 
   return (
-    <div>
+    <div className="relative">
+      {orderloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Orders</h1>
       </div>
-      <Tabs defaultValue="" className="mb-5">
-        <TabsList>
-          {ordersStatusOptions?.map((orderTab) => (
-            <TabsTrigger
-              key={orderTab?.value}
-              value={orderTab?.value}
-              disabled={orderloading}
-              onClick={() =>
-                handleOrderStatusTabsChange(orderTab?.value === '' ? undefined : orderTab?.value)
-              }>
-              {orderTab?.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <div className="flex  justify-between">
+        <Tabs defaultValue="" className="tabs_order mb-5 overflow-x-scroll">
+          <TabsList>
+            {ordersStatusOptions?.map((orderTab) => (
+              <TabsTrigger
+                key={orderTab?.value}
+                value={orderTab?.value}
+                disabled={orderloading}
+                onClick={() =>
+                  handleOrderStatusTabsChange(orderTab?.value === '' ? undefined : orderTab?.value)
+                }>
+                {orderTab?.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <div>
+          <DateFilterSelect />
+        </div>
+      </div>
 
       {orderDataList?.data?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
             <ReactSVG src={emtyState} />
-            <p className="pt-5">No results found</p>
+            <p className="pt-5">No orders yet</p>
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}
@@ -147,6 +166,7 @@ export default function OrdersList() {
                     <TableHead>Generated code</TableHead>
                     <TableHead>User</TableHead>
                     <TableHead>Total amount</TableHead>
+                    <TableHead>Created date</TableHead>
                     <TableHead>payment Method</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>View details</TableHead>
@@ -158,6 +178,7 @@ export default function OrdersList() {
                       <TableCell className="text-placeholder">{`#_${order?.generatedCode}`}</TableCell>
                       <TableCell>{order?.user?.name}</TableCell>
                       <TableCell>{`${order?.amountTotal} ${order?.currency}`}</TableCell>
+                      <TableCell>{moment(order?.createdAt).format('DD-MM-YYYY')}</TableCell>
                       <TableCell>{order?.paymentMethod?.name?.en}</TableCell>
                       <TableCell>
                         <Select

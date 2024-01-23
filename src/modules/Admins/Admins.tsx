@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { Button, TostMessage } from '@UI/index';
+import { Button, MainAvatar, TostMessage } from '@UI/index';
 import { useState } from 'react';
 import useSWR from 'swr';
 import adminService from '@services/admin.service';
@@ -13,6 +13,7 @@ import classNames from 'classnames';
 import { ImSpinner3 } from 'react-icons/im';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import AdminsForm from './_Components/AdminsForm';
 import PopOverMenuAdmins from './_Components/PopOverMenuAdmins';
 import AdminListSkeleton from './_Components/AdminListSkeleton';
@@ -103,7 +104,8 @@ export default function Admins() {
   ];
 
   return (
-    <div>
+    <div className="relative">
+      {adminIsloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Admins</h1>
         <div>
@@ -120,7 +122,10 @@ export default function Admins() {
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}
@@ -130,6 +135,7 @@ export default function Admins() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>Image </TableHead>
                   <TableHead>Name </TableHead>
                   <TableHead>Email </TableHead>
                   <TableHead>Role </TableHead>
@@ -140,6 +146,15 @@ export default function Admins() {
               <TableBody>
                 {(dataList as IadminList[]).map((admin) => (
                   <TableRow key={admin?._id}>
+                    <TableCell>
+                      <a href={admin?.profilePictureUrl} target="_blank" rel="noreferrer">
+                        <MainAvatar
+                          name={`${admin?.firstName} ${admin?.lastName}`}
+                          src={admin && admin?.profilePictureUrl}
+                          size="lg"
+                        />
+                      </a>
+                    </TableCell>
                     <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
                     <TableCell>{admin?.email}</TableCell>
                     <TableCell>{admin?.role?.name}</TableCell>

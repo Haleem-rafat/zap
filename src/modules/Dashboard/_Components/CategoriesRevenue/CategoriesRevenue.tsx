@@ -64,7 +64,7 @@ export default function CategoriesRevenue() {
                     {`${category?.totalRevenue} AED`}
                   </p>
                 </div>
-                <Progress className="h-4 w-full " value={category?.totalRevenue} />
+                <Progress className="h-4 w-full " value={category?.totalRevenue / 100} />
               </div>
             ))}
           </div>

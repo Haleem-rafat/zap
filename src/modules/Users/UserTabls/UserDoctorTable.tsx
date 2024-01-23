@@ -18,6 +18,7 @@ import { formatEnumsText } from '@app/utils/format-enums-text';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import moment from 'moment';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import {
   Table,
   TableBody,
@@ -154,8 +155,9 @@ export default function UserDoctorTable({
   }, [openRejectReasonModel === false]);
 
   return (
-    <>
-      <div className="rounded-xl bg-white p-4 shadow">
+    <div className="relative">
+      {usersDataloading && <ThreeDotsLoader />}
+      <div className="rounded-xl bg-white p-4 shadow scrollbar-hide">
         <Tabs defaultValue="private" className="mb-5  w-full">
           <TabsList className="h-10 w-full">
             <TabsTrigger
@@ -180,7 +182,7 @@ export default function UserDoctorTable({
             </div>
           </div>
         ) : (
-          <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
+          <div id="scrollableDiv" style={{ height: 'calc(100vh - 440px)', overflow: 'auto' }}>
             <InfiniteScroll
               dataLength={filteredDataList.length || 0}
               next={handleLoadMore}
@@ -285,6 +287,6 @@ export default function UserDoctorTable({
           </Button>
         </div>
       </MainModal>
-    </>
+    </div>
   );
 }

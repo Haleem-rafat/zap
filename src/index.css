@@ -45,6 +45,35 @@
     font-size: 13px;
   }
 }
+
+.tabs_order::-webkit-scrollbar {
+  display: none;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #5E5DEC;
+  border-radius: 20px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #5E5DEC;
+}
+
+
+
 /* ///////// main-auth-content //////// */
 .main-auth-content {
   position: relative;

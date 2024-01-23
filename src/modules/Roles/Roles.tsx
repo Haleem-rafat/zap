@@ -7,6 +7,7 @@ import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import PopOverMenuRoles from './_Components/PopOverMenuRoles';
 import RoleListSkeleton from './_Components/RoleListSkeleton';
 import RolesForm from './_Components/RolesForm';
@@ -57,7 +58,8 @@ export default function Roles() {
   }, [openRolesSheet]);
 
   return (
-    <div>
+    <div className="relative">
+      {roleIsloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Roles</h1>
         <div>
@@ -74,7 +76,10 @@ export default function Roles() {
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

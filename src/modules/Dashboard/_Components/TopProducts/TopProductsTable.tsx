@@ -68,7 +68,11 @@ export default function TopProductsTable() {
               <TableRow key={topOrderproduct?._id}>
                 <TableCell>{topOrderproduct?.title?.en}</TableCell>
                 <TableCell>{`${topOrderproduct?.totalRevenue} ${topOrderproduct?.currency}`}</TableCell>
-                <TableCell>{`${topOrderproduct?.totalSales} ${topOrderproduct?.currency}`}</TableCell>
+                <TableCell>
+                  <div className="rounded-lg border border-primary-Variant bg-primary-Variant/10 py-1 text-center text-primary-Variant">
+                    {topOrderproduct?.totalSales}
+                  </div>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

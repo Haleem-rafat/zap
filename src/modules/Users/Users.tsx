@@ -45,7 +45,7 @@ export default function Users() {
 
   return (
     <div>
-      <div className="my-10 flex items-center justify-between">
+      <div className="my-10 flex items-center justify-between ">
         <h1 className="text-2xl">Users</h1>
       </div>
       <Tabs defaultValue="" className="mb-5">

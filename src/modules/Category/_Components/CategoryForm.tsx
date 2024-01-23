@@ -14,6 +14,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import categoryService from '@services/category.service';
 import { ICategoryList } from '@servicesTypes/category.types';
 import { useSearchParams } from 'react-router-dom';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
 import { Input } from '@/shadecn/components/ui/input';
 import {
@@ -98,12 +99,15 @@ export default function CategoryForm({
 
   if (categoryIdIsLoading)
     return (
-      <div className="flex flex-col gap-4">
-        <Skeleton className="h-5 w-full " />
-        <Skeleton className="h-5 w-full " />
-        <Skeleton className="h-5 w-full " />
-        <Skeleton className="h-5 w-full " />
-        <Skeleton className="h-5 w-full " />
+      <div className="relative">
+        <ThreeDotsLoader />
+        <div className="flex flex-col gap-4">
+          <Skeleton className="h-5 w-full " />
+          <Skeleton className="h-5 w-full " />
+          <Skeleton className="h-5 w-full " />
+          <Skeleton className="h-5 w-full " />
+          <Skeleton className="h-5 w-full " />
+        </div>
       </div>
     );
 

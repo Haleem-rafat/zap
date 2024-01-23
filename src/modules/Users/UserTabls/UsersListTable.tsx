@@ -1,23 +1,24 @@
-import { useEffect, useState } from 'react';
-import InfiniteScroll from 'react-infinite-scroll-component';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Button, MainAvatar, MainModal, TostMessage } from '@UI/index';
-import classNames from 'classnames';
-import { ImSpinner3 } from 'react-icons/im';
-import { FaEye } from 'react-icons/fa';
-import { generatePath, useNavigate } from 'react-router-dom';
-import { ROUTES } from '@constants/routes';
-import { IUeserClinicOwner, IUeserDoctor } from '@servicesTypes/users.types';
-import { Tabs } from '@radix-ui/react-tabs';
-import { AxiosError } from 'axios';
 import { ICustomError, IResponsePayload } from '@app/api/api-types';
-import { toast } from 'react-toastify';
 import i18n from '@app/locales/i18n';
-import usersService from '@services/users.service';
-import { KeyedMutator } from 'swr';
 import { formatEnumsText } from '@app/utils/format-enums-text';
-import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
+import { ROUTES } from '@constants/routes';
+import usersService from '@services/users.service';
+import { IUeserClinicOwner, IUeserDoctor } from '@servicesTypes/users.types';
+import { AxiosError } from 'axios';
+import classNames from 'classnames';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { FaEye } from 'react-icons/fa';
+import { ImSpinner3 } from 'react-icons/im';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ReactSVG } from 'react-svg';
+import { toast } from 'react-toastify';
+import { KeyedMutator } from 'swr';
+import { Textarea } from '@/shadecn/components/ui/textarea';
 import {
   Table,
   TableBody,
@@ -34,11 +35,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shadecn/components/ui/select';
-import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
-import { TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
-import { Textarea } from '@/shadecn/components/ui/textarea';
-import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 import { Badge } from '@/shadecn/components/ui/badge';
+import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface IClincOwnerTableProps {
   usersDataList: IResponsePayload<IUeserClinicOwner[] | IUeserDoctor[]>;
@@ -144,7 +143,8 @@ export default function UsersListTable({
   }, [openRejectReasonModel === false]);
 
   return (
-    <>
+    <div className="relative">
+      {usersDataloading && <ThreeDotsLoader />}
       {usersDataList?.data?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
@@ -153,7 +153,10 @@ export default function UsersListTable({
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 400px)', overflow: 'auto' }}>
+        <div
+          className=" rounded-xl bg-white p-4 shadow "
+          id="scrollableDiv"
+          style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList.length || 0}
             next={handleLoadMore}
@@ -249,6 +252,7 @@ export default function UsersListTable({
                 ))}
               </TableBody>
             </Table>
+
             {usersDataloading && <ProductsListSkeleton />}
           </InfiniteScroll>
         </div>
@@ -267,6 +271,6 @@ export default function UsersListTable({
           </Button>
         </div>
       </MainModal>
-    </>
+    </div>
   );
 }

@@ -10,6 +10,7 @@ import { ROUTES } from '@constants/routes';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import { IResponsePayload } from '@app/api/api-types';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import ProductsListSkeleton from '../Products/ProductsListSkeleton';
 import PopOverMenuProducts from '../PopOverMenuProducts';
 import {
@@ -63,7 +64,8 @@ export default function ProductsListBundlesTable({
     },
   ];
   return (
-    <>
+    <div className="relative">
+      {productloading && <ThreeDotsLoader />}
       {productDataList?.data?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
@@ -72,7 +74,7 @@ export default function ProductsListBundlesTable({
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div id="scrollableDiv" style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}
@@ -167,6 +169,6 @@ export default function ProductsListBundlesTable({
           </InfiniteScroll>
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -7,6 +7,7 @@ export interface IadminList {
   firstName: string;
   lastName: string;
   status: string;
+  profilePictureUrl?: string;
 }
 
 export interface IAdminPermissions {

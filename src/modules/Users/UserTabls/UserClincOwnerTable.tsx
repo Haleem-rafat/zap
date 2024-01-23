@@ -9,6 +9,7 @@ import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import { IResponsePayload } from '@app/api/api-types';
 import moment from 'moment';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import {
   Table,
   TableBody,
@@ -38,7 +39,8 @@ export default function UserClincOwnerTable({
   const navigate = useNavigate();
 
   return (
-    <>
+    <div className="relative">
+      {usersDataloading && <ThreeDotsLoader />}
       {usersDataList?.data?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
@@ -47,7 +49,10 @@ export default function UserClincOwnerTable({
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}
@@ -90,6 +95,6 @@ export default function UserClincOwnerTable({
           </InfiniteScroll>
         </div>
       )}
-    </>
+    </div>
   );
 }

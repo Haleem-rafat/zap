@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { BsBoxSeam } from 'react-icons/bs';
-import { IoAnalyticsSharp } from 'react-icons/io5';
+import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
 import { LiaUsersCogSolid } from 'react-icons/lia';
 import { LuUserCheck2 } from 'react-icons/lu';
 import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
@@ -104,9 +104,9 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
           }),
         },
         {
-          label: 'Profile',
-          link: ROUTES.PROFILE,
-          icon: <TbUserCircle size={20} />,
+          label: 'Setting',
+          link: ROUTES.SETTING,
+          icon: <IoSettingsOutline size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.ADMINS,
             action: EPermissionAction.READ,

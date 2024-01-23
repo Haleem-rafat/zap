@@ -1,5 +1,6 @@
 import productService from '@services/product.service';
 import useSWR from 'swr';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import {
   Accordion,
   AccordionContent,
@@ -17,7 +18,8 @@ export default function ProductShipping() {
   );
 
   return (
-    <div className="mt-5">
+    <div className="relative mt-5">
+      {productshippingDataloading && <ThreeDotsLoader />}
       <div className="w-full rounded-md bg-white p-8 shadow-sm ">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-bold">Shipping fees</h1>

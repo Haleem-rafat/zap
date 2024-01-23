@@ -1,6 +1,7 @@
 import productService from '@services/product.service';
 import useSWR from 'swr';
 import { IProductPaymentMethods } from '@servicesTypes/product.type';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import {
   Accordion,
   AccordionContent,
@@ -20,9 +21,9 @@ export default function PaymentMethod() {
       .then(({ payload }) => payload?.data as IProductPaymentMethods[])
   );
 
-
   return (
-    <div>
+    <div className="relative">
+      {productPaymentMethodloading && <ThreeDotsLoader />}
       <div className="w-full rounded-md bg-white p-8 shadow-sm ">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-bold">Payment method</h1>
@@ -46,23 +47,25 @@ export default function PaymentMethod() {
                     </p>
                   </div>
                   <div className="flex gap-3 py-1 pt-2">
-                    <p className=" text-sm font-medium">Payment term :</p>
-                    <p className=" ">
+                    <p className=" w-28 text-sm font-medium">Payment term:</p>
+                    <p className=" flex flex-wrap gap-3">
                       {paymnetMethod?.paymentTerms?.length !== 0
                         ? paymnetMethod?.paymentTerms?.map((paymentTerm, index) => (
-                            <div className="mb-3" key={index}>
-                              <li className="flex gap-5">
-                                <p>Discount:</p>
-                                <p>{paymentTerm?.discount}</p>
-                              </li>
-                              <li className="flex  gap-5">
-                                <p>Duration: </p>
-                                <p>{paymentTerm?.discount}</p>
-                              </li>
-                              <li className="flex  gap-5">
-                                <p>DurationType: </p>
-                                <p>{paymentTerm?.durationType}</p>
-                              </li>
+                            <div className="mb-3 rounded-md p-2 shadow" key={index}>
+                              <div className="flex gap-2">
+                                <p className="text-sm">DurationType: </p>
+                                <p className="text-sm text-placeholder">
+                                  {paymentTerm?.durationType}
+                                </p>
+                              </div>
+                              <div className="flex gap-2">
+                                <p className="text-sm">Discount:</p>
+                                <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
+                              </div>
+                              <div className="flex  gap-2">
+                                <p className="text-sm">Duration: </p>
+                                <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
+                              </div>
                             </div>
                           ))
                         : 'not found'}

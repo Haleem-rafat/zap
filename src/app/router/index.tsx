@@ -10,23 +10,23 @@ import SignIn from '@/modules/Auth/SignIn';
 import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
 
 import Admins from '@/modules/Admins/Admins';
-import Roles from '@/modules/Roles/Roles';
 import Verification from '@/modules/Auth/Verification';
 import Category from '@/modules/Category/Category';
-import Products from '@/modules/Products/ProductsList';
-import Profile from '@/modules/Profile/Profile';
 import ClinicsList from '@/modules/Clinics/ClinicsList';
-import OffersList from '@/modules/Offers/OffersList';
-import OfferDetails from '@/modules/Offers/_View/OfferDetails';
-import ProductDetailsBundle from '@/modules/Products/_Components/_View/ProductDetailsBundle';
-import UsersList from '@/modules/Users/Users';
-import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
 import Dashboard from '@/modules/Dashboard/Dashboard';
-import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
-import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
+import OffersList from '@/modules/Offers/OffersList';
+import OfferDetails from '@/modules/Offers/_View/OfferDetails';
 import OrdersList from '@/modules/Orders/OrdersList';
 import OrderDetails from '@/modules/Orders/_View/OrderDetails';
+import Products from '@/modules/Products/ProductsList';
+import ProductDetailsBundle from '@/modules/Products/_Components/_View/ProductDetailsBundle';
+import Roles from '@/modules/Roles/Roles';
+import Setting from '@/modules/Setting/Setting';
+import UsersList from '@/modules/Users/Users';
+import UsersDetails from '@/modules/Users/_Views/UsersDetails';
+import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
+import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -117,8 +117,8 @@ export const router = createBrowserRouter([
         element: <Admins />,
       },
       {
-        path: ROUTES.PROFILE,
-        element: <Profile />,
+        path: ROUTES.SETTING,
+        element: <Setting />,
       },
     ],
   },

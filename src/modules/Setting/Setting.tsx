@@ -2,7 +2,7 @@ import PaymentMethod from './_Components/PaymentMethod';
 import ProductShipping from './_Components/ProductShipping';
 import ProfileForm from './_Components/ProfileForm';
 
-const Profile = () => {
+const Setting = () => {
   return (
     <div>
       <div className="my-10 flex items-center justify-between">
@@ -19,4 +19,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default Setting;

@@ -185,7 +185,7 @@ export default function OrdersList() {
                           disabled={!canUpdate}
                           value={order?.status}
                           onValueChange={(e) => handelOrderChangeStatus(e, order?._id)}>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Select state" />
                           </SelectTrigger>
                           <SelectContent>

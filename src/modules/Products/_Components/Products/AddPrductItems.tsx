@@ -51,7 +51,6 @@ export default function AddPrductItems({
         .productById(productId)
         .then(({ payload }) => payload?.data as IProductListItems)
   );
-  console.log({ productIdByIdData });
 
   useEffect(() => {
     if (productIdByIdData && productId) {

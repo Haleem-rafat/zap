@@ -29,7 +29,6 @@ export default function StockReportTable() {
     role: EPermissionRole.PRODUCTS,
     action: EPermissionAction.READ,
   });
- 
 
   const fetchProductsList = () => {
     return productService
@@ -52,7 +51,7 @@ export default function StockReportTable() {
 
   return (
     <div
-      className={classNames('max-h-[543px] flex-grow rounded-lg bg-white  p-4', {
+      className={classNames('h-[416px] flex-grow overflow-hidden rounded-lg bg-white  p-4', {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
@@ -81,7 +80,7 @@ export default function StockReportTable() {
         <div
           className="text-sm"
           id="scrollableDiv"
-          style={{ height: 'calc(100vh - 543px)', overflow: 'auto' }}>
+          style={{ height: 'calc(100vh - 616px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

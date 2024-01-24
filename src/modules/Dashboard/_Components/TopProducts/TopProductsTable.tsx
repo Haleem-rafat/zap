@@ -42,7 +42,7 @@ export default function TopProductsTable() {
 
   return (
     <div
-      className={classNames(' flex-grow overflow-hidden rounded-lg bg-white  p-4', {
+      className={classNames('max-h-[416px] flex-grow overflow-hidden rounded-lg bg-white  p-4', {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
@@ -62,7 +62,7 @@ export default function TopProductsTable() {
           </div>
         </div>
       ) : (
-        <div className="h-[410px] overflow-y-scroll">
+        <div className="h-[316px] overflow-y-scroll">
           <Table>
             <TableHeader>
               <TableRow>

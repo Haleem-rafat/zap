@@ -80,7 +80,7 @@ export default function StockReportTable() {
         <div
           className="text-sm"
           id="scrollableDiv"
-          style={{ height: 'calc(100vh - 616px)', overflow: 'auto' }}>
+          style={{ height: 'calc(100vh - 316px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

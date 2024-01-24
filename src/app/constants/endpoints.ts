@@ -54,6 +54,7 @@ export enum EAPI {
   PRODUCT_PRE_SIGNED_URL = '/products/admin/product/pre-signed-url',
   PRODUCT_PAYMENT_METHOD = '/products/admin/payment-methods',
   PRODUCT_SHIPPING = '/products/admin/shipping',
+  PRODUCT_CURRENIES = '/products/admin/payment-methods/supported-currencies',
 
   // offer
   OFFERS = '/products/admin/offers',

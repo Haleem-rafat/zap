@@ -1,10 +1,13 @@
-import { Dispatch, SetStateAction, useEffect } from 'react';
-import { IProductBundelStoredData } from '@servicesTypes/product.type';
-import { useForm } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
+import { Button, MainImagesListUpload, MainVideoUpload, MinaSelect } from '@UI/index';
 import { yupResolver } from '@hookform/resolvers/yup';
 import productService from '@services/product.service';
-import { Button, MainImagesListUpload, MainVideoUpload } from '@UI/index';
+import { IProductBundelStoredData } from '@servicesTypes/product.type';
+import { Dispatch, SetStateAction } from 'react';
+import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import useSWR from 'swr';
+import { Textarea } from '@/shadecn/components/ui/textarea';
+import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
   FormControl,
@@ -13,8 +16,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
-import { Textarea } from '@/shadecn/components/ui/textarea';
-import { Input } from '@/shadecn/components/ui/input';
 
 interface IProductBundleFormProps {
   nextStep: () => void;
@@ -32,6 +33,19 @@ export default function ProductBundleForm({
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
+  const {
+    data: currenieOptions,
+    isLoading: currenieloading,
+    mutate: currenieMutate,
+  } = useSWR(['get-all-currenie'], () =>
+    productService.getAllCurrenie().then((data) => data?.payload.data)
+  );
+
+  const currencyOptions = currenieOptions?.map((currency) => ({
+    label: currency?.currency,
+    value: currency?._id,
+  }));
+
   const form = useForm({
     resolver: yupResolver(productService.AddProductBundelSchemas),
     defaultValues: {
@@ -39,7 +53,11 @@ export default function ProductBundleForm({
       titleAr: productsBundleData?.titleAr || '',
       descriptionEn: productsBundleData?.descriptionEn || '',
       descriptionAr: productsBundleData?.descriptionAr || '',
-      currency: productsBundleData?.currency || '',
+      currency:
+        {
+          label: productsBundleData?.currency?.label,
+          value: productsBundleData?.currency?.value,
+        } || undefined,
       quantityInStock: productsBundleData?.quantityInStock || undefined,
       price: productsBundleData?.price || undefined,
       images: productsBundleData?.images?.map((e) => e) || undefined,
@@ -66,6 +84,13 @@ export default function ProductBundleForm({
                   <FormControl>
                     {type === 'textarea' ? (
                       <Textarea placeholder={placeholder} {...field} />
+                    ) : type === 'select' ? (
+                      <MinaSelect
+                        field={field}
+                        placeholder={placeholder}
+                        options={currencyOptions}
+                        isLoading={currenieloading}
+                      />
                     ) : (
                       <Input type={type} min={min} placeholder={placeholder} {...field} />
                     )}

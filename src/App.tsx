@@ -1,15 +1,13 @@
-import { log } from 'console';
-import { useAppSelector } from '@hooks';
+import useSWR from 'swr';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserLoginDropDowen } from '@UI/index';
-import { ROUTES } from '@constants/routes';
-import adminService from '@services/admin.service';
+import { GoSidebarCollapse } from 'react-icons/go';
 import { HiOutlineMagnifyingGlass } from 'react-icons/hi2';
 import { Navigate, Outlet, useLoaderData, useSearchParams } from 'react-router-dom';
-import useSWR from 'swr';
-import { BsLayoutSidebarInset } from 'react-icons/bs';
-import { GoSidebarCollapse } from 'react-icons/go';
+import { UserLoginDropDowen } from '@UI/index';
+
+import { ROUTES } from '@constants/routes';
+import { useAppSelector } from '@hooks';
 import profileService from '@services/profile.service';
 import { IProfile } from '@servicesTypes/profile.types';
 import SidebarLayouts from './shared/Layouts/SidebarLayouts';

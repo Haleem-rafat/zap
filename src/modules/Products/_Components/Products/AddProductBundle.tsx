@@ -64,7 +64,10 @@ export default function AddProductBundle({
         descriptionAr: productIdByIdData?.description?.ar,
         quantityInStock: productIdByIdData?.quantityInStock,
         price: productIdByIdData?.price,
-        currency: productIdByIdData?.currency,
+        currency: {
+          label: productIdByIdData?.currency,
+          value: null,
+        },
         images: productIdByIdData?.images,
         video: productIdByIdData?.video,
         itemProducts: productIdByIdData?.itemProducts?.map((e) => e?._id),

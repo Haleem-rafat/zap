@@ -51,6 +51,7 @@ export default function AddPrductItems({
         .productById(productId)
         .then(({ payload }) => payload?.data as IProductListItems)
   );
+  console.log({ productIdByIdData });
 
   useEffect(() => {
     if (productIdByIdData && productId) {
@@ -63,7 +64,10 @@ export default function AddPrductItems({
         quantityInStock: productIdByIdData?.quantityInStock,
         weight: productIdByIdData?.weight,
         weightUnit: productIdByIdData?.weightUnit,
-        currency: productIdByIdData?.currency,
+        currency: {
+          label: productIdByIdData?.currency,
+          value: null,
+        },
         images: productIdByIdData?.images?.map((e) => e),
         video: productIdByIdData?.video || undefined,
         applicationSite: {

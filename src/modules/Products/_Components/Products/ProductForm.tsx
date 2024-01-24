@@ -6,7 +6,8 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import productService from '@services/product.service';
 import { IProductStoredData } from '@servicesTypes/product.type';
 
-import { Button, MainImagesListUpload, MainVideoUpload } from '@UI/index';
+import { Button, MainImagesListUpload, MainVideoUpload, MinaSelect } from '@UI/index';
+import useSWR from 'swr';
 import {
   Form,
   FormControl,
@@ -34,6 +35,19 @@ export default function ProductForm({
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
+  const {
+    data: currenieOptions,
+    isLoading: currenieloading,
+    mutate: currenieMutate,
+  } = useSWR(['get-all-currenie'], () =>
+    productService.getAllCurrenie().then((data) => data?.payload.data)
+  );
+
+  const currencyOptions = currenieOptions?.map((currency) => ({
+    label: currency?.currency,
+    value: currency?._id,
+  }));
+
   const form = useForm({
     resolver: yupResolver(productService.addInfoProductSchemas),
     defaultValues: {
@@ -41,7 +55,8 @@ export default function ProductForm({
       titleAr: productsData?.titleAr || '',
       descriptionEn: productsData?.descriptionEn || '',
       descriptionAr: productsData?.descriptionAr || '',
-      currency: productsData?.currency || '',
+      currency:
+        { label: productsData?.currency?.label, value: productsData?.currency?.value } || null,
       price: productsData?.price || undefined,
       images: productsData?.images?.map((e) => e) || undefined,
       video: productsData?.video || undefined,
@@ -68,6 +83,13 @@ export default function ProductForm({
                   <FormControl>
                     {type === 'textarea' ? (
                       <Textarea placeholder={placeholder} {...field} />
+                    ) : type === 'select' ? (
+                      <MinaSelect
+                        field={field}
+                        placeholder={placeholder}
+                        options={currencyOptions}
+                        isLoading={currenieloading}
+                      />
                     ) : (
                       <Input type={type} min={min} placeholder={placeholder} {...field} />
                     )}

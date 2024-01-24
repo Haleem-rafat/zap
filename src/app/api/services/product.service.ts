@@ -110,6 +110,13 @@ class ProductService {
     return data;
   }
 
+  // use in dropdawen
+
+  public async getAllCurrenie() {
+    const { data } = await api.get(EAPI.PRODUCT_CURRENIES);
+    return data;
+  }
+
   // use in dashboard analytics
   //product-growth-analytics
   public async getProductGrowth() {
@@ -134,7 +141,7 @@ class ProductService {
     descriptionEn: Yup.string().trim().required('English description can not be empty'),
     descriptionAr: Yup.string().trim().required('Arabic description can not be empty'),
     price: Yup.number().required('Price can not be empty'),
-    currency: Yup.string().trim().required('Currency can not be empty'),
+    currency: Yup.object().required('Currency can not be empty'),
     images: Yup.array().required('Images can not be empty'),
     video: Yup.string().notRequired(),
     hyperLink: Yup.string().trim().notRequired(),
@@ -157,7 +164,7 @@ class ProductService {
     descriptionAr: Yup.string().trim().required('Arabic description can not be empty'),
     quantityInStock: Yup.number().required('Quantity in stock can not be empty'),
     price: Yup.number().required('Price can not be empty'),
-    currency: Yup.string().trim().required('Currency can not be empty'),
+    currency: Yup.object().required('Currency can not be empty'),
     images: Yup.array().required('Images can not be empty'),
     video: Yup.string().notRequired(),
   });
@@ -179,7 +186,7 @@ class ProductService {
       placeholder: 'Enter Arabic description',
     },
     { key: 'price', label: 'Price', type: 'number', placeholder: 'Enter Price', min: 1 },
-    { key: 'currency', label: 'Currency', type: 'text', placeholder: 'Enter currency' },
+    { key: 'currency', label: 'Currency', type: 'select', placeholder: 'Enter currency' },
   ];
 
   public measureFormFields = [
@@ -217,7 +224,7 @@ class ProductService {
       min: 1,
     },
     { key: 'price', label: 'Price', type: 'number', placeholder: 'Enter Price', min: 1 },
-    { key: 'currency', label: 'Currency', type: 'text', placeholder: 'Enter currency' },
+    { key: 'currency', label: 'Currency', type: 'select', placeholder: 'Enter currency' },
   ];
 }
 

@@ -82,7 +82,7 @@ export default function SelectProductBundle({
       video: productsBundleData?.video || undefined,
       price: productsBundleData?.price,
       quantityInStock: productsBundleData?.quantityInStock,
-      currency: productsBundleData?.currency,
+      currency: productsBundleData?.currency?.label,
       itemProducts: productIds?.map((e) => e),
     };
 

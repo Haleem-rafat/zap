@@ -52,7 +52,7 @@ export interface IProductStoredData {
   quantityInStock?: number;
   weight?: number;
   weightUnit?: string;
-  currency?: string;
+  currency?: { label: string; value: string };
   images?: string[];
   video?: string;
   hyperLink?: string;
@@ -72,7 +72,7 @@ export interface IProductBundelStoredData {
   descriptionAr: string;
   quantityInStock: number;
   price: number;
-  currency: string;
+  currency?: { label: string; value: string };
   images?: string[];
   video?: string;
   itemProducts?: string[];

@@ -93,9 +93,8 @@ export default function CategoryProduct({
       quantityInStock: productsData?.quantityInStock,
       weight: productsData?.weight,
       weightUnit: productsData?.weightUnit,
-      currency: productsData?.currency,
+      currency: productsData?.currency?.label,
     };
-
 
     const api = productId
       ? productService.editItemsProduct(productId, body)

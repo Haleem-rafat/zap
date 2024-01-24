@@ -107,21 +107,25 @@ export default function OrderDetails() {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                {ordersStatusOptions?.map((e) => (
-                  <SelectItem
-                    disabled={isStatusDisabled(orderData?.status, e.value)}
-                    key={e?.value}
-                    value={e?.value}>
-                    {isloadingValue ? (
-                      <div className="flex items-center gap-2 text-primary-Variant">
-                        <ImSpinner3 size={15} className="animate-spin " />
-                        <p>loading...</p>
-                      </div>
-                    ) : (
-                      e?.label
-                    )}
-                  </SelectItem>
-                ))}
+                {ordersStatusOptions?.map((e) =>
+                  e?.value === '' ? (
+                    ''
+                  ) : (
+                    <SelectItem
+                      disabled={isStatusDisabled(orderData?.status, e.value)}
+                      key={e?.value}
+                      value={e?.value}>
+                      {isloadingValue ? (
+                        <div className="flex items-center gap-2 text-primary-Variant">
+                          <ImSpinner3 size={15} className="animate-spin " />
+                          <p>loading...</p>
+                        </div>
+                      ) : (
+                        e?.label
+                      )}
+                    </SelectItem>
+                  )
+                )}
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -134,8 +138,8 @@ export default function OrderDetails() {
         {/* row one */}
         <div className="flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Total price:</p>
-          <p dir="ltr" className="text-textGray1 pt-2  font-normal ">
-            {`${orderData?.amountTotal} ${orderData?.currency}`}
+          <p dir="ltr" className="text-textGray1 pt-2  font-normal   ">
+            {`${orderData?.amountSubTotal} ${orderData?.currency}`}
           </p>
         </div>
 
@@ -149,9 +153,9 @@ export default function OrderDetails() {
 
         {/* row three */}
         <div className="flex justify-between border-b-[1px]">
-          <p className="py-3  font-medium text-Grey-500">Price before discount:</p>
-          <p dir="ltr" className="text-textGray1 pt-2  font-normal text-placeholder line-through ">
-            {`${orderData?.amountSubTotal} ${orderData?.currency}`}
+          <p className="py-3  font-medium text-Grey-500">Sub total:</p>
+          <p dir="ltr" className="text-textGray1 pt-2 font-normal text-placeholder line-through ">
+            {`${orderData?.amountTotal} ${orderData?.currency}`}
           </p>
         </div>
 

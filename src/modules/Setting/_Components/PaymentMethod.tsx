@@ -48,7 +48,7 @@ export default function PaymentMethod() {
                   </div>
                   <div className="flex gap-3 py-1 pt-2">
                     <p className=" w-28 text-sm font-medium">
-                      {paymnetMethod?.paymentTerms ? 'Payment term' : 'Discount'}
+                      {paymnetMethod?.paymentTerms ? 'Payment term:' : 'Discount:'}
                     </p>
                     <p className=" flex flex-wrap gap-3">
                       {paymnetMethod?.paymentTerms ? (

@@ -8,7 +8,7 @@ const Setting = () => {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl font-medium">Setting</h1>
       </div>
-      <div className="flex gap-5">
+      <div className="flex flex-col gap-5 lg:flex-row">
         <ProfileForm />
         <div className="flex-grow">
           <PaymentMethod />

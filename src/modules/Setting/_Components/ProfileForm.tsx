@@ -77,9 +77,9 @@ export default function ProfileForm() {
   const [isView, setIsView] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   return (
-    <div className="relative">
+    <div className="relative w-full lg:w-[400px]">
       {adminIsloading && <ThreeDotsLoader />}
-      <div className="w-full rounded-md bg-white p-8 shadow-sm md:w-[400px]">
+      <div className="w-full rounded-md bg-white p-8 shadow-sm lg:w-[400px]">
         <div className=" flex items-center justify-between">
           <h1 className="text-lg font-bold">Profile</h1>
         </div>

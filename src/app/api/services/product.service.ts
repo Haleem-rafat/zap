@@ -105,6 +105,11 @@ class ProductService {
     return data;
   }
 
+  public async updateProductShipping(body) {
+    const { data } = await api.patch(EAPI.PRODUCT_SHIPPING, body);
+    return data;
+  }
+
   // use in dashboard analytics
   //product-growth-analytics
   public async getProductGrowth() {

@@ -190,21 +190,25 @@ export default function OrdersList() {
                           </SelectTrigger>
                           <SelectContent>
                             <SelectGroup>
-                              {ordersStatusOptions?.map((e) => (
-                                <SelectItem
-                                  disabled={isStatusDisabled(order?.status, e.value)}
-                                  key={e?.value}
-                                  value={e?.value}>
-                                  {isloadingValue ? (
-                                    <div className="flex items-center gap-2 text-primary-Variant">
-                                      <ImSpinner3 size={15} className="animate-spin " />
-                                      <p>loading...</p>
-                                    </div>
-                                  ) : (
-                                    e?.label
-                                  )}
-                                </SelectItem>
-                              ))}
+                              {ordersStatusOptions?.map((e) =>
+                                e?.value === '' ? (
+                                  ''
+                                ) : (
+                                  <SelectItem
+                                    disabled={isStatusDisabled(order?.status, e.value)}
+                                    key={e?.value}
+                                    value={e?.value}>
+                                    {isloadingValue ? (
+                                      <div className="flex items-center gap-2 text-primary-Variant">
+                                        <ImSpinner3 size={15} className="animate-spin " />
+                                        <p>loading...</p>
+                                      </div>
+                                    ) : (
+                                      e?.label
+                                    )}
+                                  </SelectItem>
+                                )
+                              )}
                             </SelectGroup>
                           </SelectContent>
                         </Select>

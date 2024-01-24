@@ -74,7 +74,10 @@ export default function ProductsListBundlesTable({
           </div>
         </div>
       ) : (
-        <div id="scrollableDiv" style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
+        <div
+          id="scrollableDiv"
+          className=" rounded-xl bg-white p-4 shadow"
+          style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
             dataLength={dataList?.length || 0}
             next={handleLoadMore}

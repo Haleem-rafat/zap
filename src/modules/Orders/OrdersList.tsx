@@ -97,7 +97,7 @@ export default function OrdersList() {
       .changeOrderStatus({ status: value }, id)
       .then(() => {
         orderMutate({ search: search, status: status });
-        toast.success('This order has been updated status');
+        toast.success('The status has been successfully');
       })
       .catch((error: AxiosError<ICustomError>) => {
         if (error.response?.data) {

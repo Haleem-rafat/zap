@@ -47,28 +47,34 @@ export default function PaymentMethod() {
                     </p>
                   </div>
                   <div className="flex gap-3 py-1 pt-2">
-                    <p className=" w-28 text-sm font-medium">Payment term:</p>
+                    <p className=" w-28 text-sm font-medium">
+                      {paymnetMethod?.paymentTerms ? 'Payment term' : 'Discount'}
+                    </p>
                     <p className=" flex flex-wrap gap-3">
-                      {paymnetMethod?.paymentTerms?.length !== 0
-                        ? paymnetMethod?.paymentTerms?.map((paymentTerm, index) => (
-                            <div className="mb-3 rounded-md p-2 shadow" key={index}>
-                              <div className="flex gap-2">
-                                <p className="text-sm">DurationType: </p>
-                                <p className="text-sm text-placeholder">
-                                  {paymentTerm?.durationType}
-                                </p>
-                              </div>
-                              <div className="flex gap-2">
-                                <p className="text-sm">Discount:</p>
-                                <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
-                              </div>
-                              <div className="flex  gap-2">
-                                <p className="text-sm">Duration: </p>
-                                <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
-                              </div>
+                      {paymnetMethod?.paymentTerms ? (
+                        paymnetMethod?.paymentTerms?.map((paymentTerm, index) => (
+                          <div className="mb-3 rounded-md p-2 shadow" key={index}>
+                            <div className="flex gap-2">
+                              <p className="text-sm">DurationType: </p>
+                              <p className="text-sm text-placeholder">
+                                {paymentTerm?.durationType}
+                              </p>
                             </div>
-                          ))
-                        : 'not found'}
+                            <div className="flex gap-2">
+                              <p className="text-sm">Discount:</p>
+                              <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
+                            </div>
+                            <div className="flex gap-2">
+                              <p className="text-sm">Duration: </p>
+                              <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div>
+                          <p className="text-sm text-placeholder">{paymnetMethod?.discount}</p>
+                        </div>
+                      )}
                     </p>
                   </div>
                 </div>

@@ -47,7 +47,7 @@ export default function TopProductsTable() {
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
       <div className="flex items-center justify-between gap-x-32 px-2 py-4">
-        <h1 className="text-2xl font-semibold text-primary">Top Products</h1>
+        <h1 className="text-2xl font-semibold text-primary">Top products</h1>
         <div>
           <DateFilterSelect />
         </div>

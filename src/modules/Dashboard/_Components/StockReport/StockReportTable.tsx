@@ -51,13 +51,13 @@ export default function StockReportTable() {
 
   return (
     <div
-      className={classNames('h-[416px] flex-grow overflow-hidden rounded-lg bg-white  p-4', {
+      className={classNames('max-h-[416px] flex-grow overflow-hidden rounded-lg bg-white  p-4', {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
       <div className="flex items-center justify-between gap-x-32 px-2 py-4">
         <div>
-          <h1 className="text-2xl font-semibold text-primary">Stock Report</h1>
+          <h1 className="text-2xl font-semibold text-primary">Stock report</h1>
           <p className="mt-4 text-sm font-medium text-placeholder">
             Total {dataList?.length} Items in the Stock
           </p>

@@ -42,7 +42,7 @@ export default function TopProductsTable() {
 
   return (
     <div
-      className={classNames('max-h-[416px] flex-grow rounded-lg bg-white  p-4', {
+      className={classNames(' flex-grow overflow-hidden rounded-lg bg-white  p-4', {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
@@ -62,28 +62,30 @@ export default function TopProductsTable() {
           </div>
         </div>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name </TableHead>
-              <TableHead>Revenue </TableHead>
-              <TableHead>Sales </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {topOrderproductData?.map((topOrderproduct) => (
-              <TableRow key={topOrderproduct?._id}>
-                <TableCell>{topOrderproduct?.title?.en}</TableCell>
-                <TableCell>{`${topOrderproduct?.totalRevenue} ${topOrderproduct?.currency}`}</TableCell>
-                <TableCell>
-                  <div className="rounded-lg border border-primary-Variant bg-primary-Variant/10 py-1 text-center text-primary-Variant">
-                    {topOrderproduct?.totalSales}
-                  </div>
-                </TableCell>
+        <div className="h-[410px] overflow-y-scroll">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name </TableHead>
+                <TableHead>Revenue </TableHead>
+                <TableHead>Sales </TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {topOrderproductData?.map((topOrderproduct) => (
+                <TableRow key={topOrderproduct?._id}>
+                  <TableCell>{topOrderproduct?.title?.en}</TableCell>
+                  <TableCell>{`${topOrderproduct?.totalRevenue} ${topOrderproduct?.currency}`}</TableCell>
+                  <TableCell>
+                    <div className="rounded-lg border border-primary-Variant bg-primary-Variant/10 py-1 text-center text-primary-Variant">
+                      {topOrderproduct?.totalSales}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   );

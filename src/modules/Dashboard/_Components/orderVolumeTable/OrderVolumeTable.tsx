@@ -45,7 +45,7 @@ export default function OrderVolumeTable() {
 
   return (
     <div
-      className={classNames('max-h-[416px] flex-grow rounded-lg bg-white  p-4', {
+      className={classNames(' max-h-[416px] flex-grow overflow-hidden rounded-lg bg-white  p-4', {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
@@ -65,46 +65,48 @@ export default function OrderVolumeTable() {
           </div>
         </div>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Item </TableHead>
-              <TableHead>QTY </TableHead>
-              <TableHead>Price </TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {orderproductVolumeData?.map((orderVolume) => (
-              <TableRow key={orderVolume?._id}>
-                <TableCell>
-                  {orderproductVolumeloading ? (
-                    <Skeleton className="h-10" />
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={orderVolume && orderVolume?.images[0]}
-                        target="_blank"
-                        rel="noreferrer">
-                        <MainAvatar
-                          name={orderVolume?.title.en}
-                          src={orderVolume && orderVolume?.images[0]}
-                          size="lg"
-                        />
-                      </a>
-                      <div>
-                        <p>{truncateString(orderVolume?.title?.en, 10)}</p>
-                        <p className="text-placeholder">{truncateString(orderVolume?._id, 5)}</p>
-                      </div>
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell>x{orderVolume?.totalSales}</TableCell>
-                <TableCell>{`${orderVolume?.price} ${orderVolume?.currency}`}</TableCell>
+        <div className="h-[310px] overflow-y-scroll">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Item </TableHead>
+                <TableHead>QTY </TableHead>
+                <TableHead>Price </TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+
+            <TableBody>
+              {orderproductVolumeData?.map((orderVolume) => (
+                <TableRow key={orderVolume?._id}>
+                  <TableCell>
+                    {orderproductVolumeloading ? (
+                      <Skeleton className="h-10" />
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={orderVolume && orderVolume?.images[0]}
+                          target="_blank"
+                          rel="noreferrer">
+                          <MainAvatar
+                            name={orderVolume?.title.en}
+                            src={orderVolume && orderVolume?.images[0]}
+                            size="lg"
+                          />
+                        </a>
+                        <div>
+                          <p>{truncateString(orderVolume?.title?.en, 10)}</p>
+                          <p className="text-placeholder">{truncateString(orderVolume?._id, 5)}</p>
+                        </div>
+                      </div>
+                    )}
+                  </TableCell>
+                  <TableCell>x{orderVolume?.totalSales}</TableCell>
+                  <TableCell>{`${orderVolume?.price} ${orderVolume?.currency}`}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   );

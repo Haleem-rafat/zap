@@ -12,7 +12,7 @@ const Setting = () => {
         <ProfileForm />
         <div className="flex-grow">
           <PaymentMethod />
-          <ProductShipping />
+          <ProductShipping /> 
         </div>
       </div>
     </div>

@@ -195,6 +195,7 @@ export default function UserDoctorTable({
                     <TableHead>Image</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Email</TableHead>
+                    <TableHead>Payment method</TableHead>
                     <TableHead>Joining date</TableHead>
                     <TableHead>Type</TableHead>
                     {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
@@ -214,6 +215,7 @@ export default function UserDoctorTable({
                       </TableCell>
                       <TableCell>{user?.name}</TableCell>
                       <TableCell>{user?.email}</TableCell>
+                      <TableCell>{user?.paymentMethod?.name?.en}</TableCell>
                       <TableCell>{moment(user?.createdAt).format('DD-MM-YYYY')}</TableCell>
                       <TableCell>
                         <Badge variant="secondary">{formatEnumsText(user?.doctorType)}</Badge>
@@ -260,6 +262,7 @@ export default function UserDoctorTable({
                         </TableCell>
                       )}
                       <TableCell>{user?.address?.emirate}</TableCell>
+
                       <TableCell
                         className="cursor-pointer"
                         onClick={() =>

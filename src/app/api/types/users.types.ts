@@ -1,3 +1,5 @@
+import { ILocalizedText } from '../api-types';
+
 export interface IUeserClinicOwner {
   address: any;
   _id: string;
@@ -33,6 +35,7 @@ export interface IUeserDoctor {
   updatedAt: string;
   phoneNumber: string;
   dynamicLink: string;
+  paymentMethod: paymentMethod;
   ownedClinics?: IOwnedClinic[];
 }
 
@@ -65,4 +68,10 @@ export interface IOwnedClinic {
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+export interface paymentMethod {
+  discount: number;
+  name: ILocalizedText;
+  _id: string;
 }

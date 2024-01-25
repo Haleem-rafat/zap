@@ -221,6 +221,12 @@ export default function UsersDetails() {
               {userByIdData?.email}
             </p>
           </div>
+          <div className="flex justify-between border-b-[1px]">
+            <p className="py-3 text-lg font-medium text-Grey-500">Payment method:</p>
+            <p dir="ltr" className=" pt-2 text-lg font-normal ">
+              {userByIdData?.paymentMethod?.name?.en}
+            </p>
+          </div>
           {/* row two */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">Emirate:</p>

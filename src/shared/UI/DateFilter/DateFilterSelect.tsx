@@ -56,6 +56,8 @@ export default function DateFilterSelect() {
         break;
     }
 
+    // console.log(dateFrom);
+
     setSearchParams({ dateTo: dateTo.getTime(), dateFrom: dateFrom.getTime() });
   };
 

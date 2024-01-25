@@ -23,9 +23,6 @@ const MainDatePicker = ({
   field,
   disabled = false,
 }: IMainDatePickerProps): JSX.Element => {
-  const unixTimestamp = 1703681520;
-  const test = moment(field?.value);
-
   return (
     <FormItem className={cn({ 'pointer-events-none w-full opacity-50': disabled })}>
       <Popover.Root>
@@ -48,15 +45,13 @@ const MainDatePicker = ({
         <Popover.Content
           align="start"
           className="z-[999] flex w-auto flex-col space-y-2 bg-white p-2">
-          <Select
-            onValueChange={(value) =>
-              field?.onChange(addDays(new Date(), parseInt(value)))
-            }></Select>
           <div className="rounded-md border">
             <Calendar
               mode="single"
               selected={field?.value}
-              onSelect={(value) => field?.onChange(value)}
+              onSelect={(value) => {
+                field?.onChange(value);
+              }}
               initialFocus
             />
           </div>

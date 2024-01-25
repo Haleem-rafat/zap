@@ -137,13 +137,21 @@ export default function OrderDetails() {
 
         {/* row one */}
         <div className="flex justify-between border-b-[1px]">
-          <p className="py-3  font-medium text-Grey-500">Total price:</p>
-          <p dir="ltr" className="text-textGray1 pt-2  font-normal   ">
+          <p className="py-3  font-medium text-Grey-500">Sub total:</p>
+          <p dir="ltr" className="text-textGray1 pt-2 font-normal">
             {`${orderData?.amountSubTotal} ${orderData?.currency}`}
           </p>
         </div>
 
         {/* row two */}
+        <div className=" flex justify-between border-b-[1px]">
+          <p className="py-3  font-medium text-Grey-500">Discount:</p>
+          <p className="text-textGray1 py-3 pb-4  font-normal">
+            {`${orderData?.paymentMethod?.discount} %`}
+          </p>
+        </div>
+
+        {/* row three */}
         <div className=" flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Shipping fees:</p>
           <p className="text-textGray1 py-3 pb-4  font-normal">
@@ -151,10 +159,10 @@ export default function OrderDetails() {
           </p>
         </div>
 
-        {/* row three */}
+        {/* row foure */}
         <div className="flex justify-between border-b-[1px]">
-          <p className="py-3  font-medium text-Grey-500">Sub total:</p>
-          <p dir="ltr" className="text-textGray1 pt-2 font-normal text-placeholder line-through ">
+          <p className="py-3  font-medium text-Grey-500">Total:</p>
+          <p dir="ltr" className="text-textGray1 pt-2  font-normal   ">
             {`${orderData?.amountTotal} ${orderData?.currency}`}
           </p>
         </div>

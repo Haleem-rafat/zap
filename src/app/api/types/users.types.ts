@@ -1,4 +1,5 @@
 export interface IUeserClinicOwner {
+  address: any;
   _id: string;
   name: string;
   email: string;
@@ -12,6 +13,7 @@ export interface IUeserClinicOwner {
 }
 
 export interface IUeserDoctor {
+  address: any;
   _id: string;
   doctorType: string;
   profilePictureUrl: string;

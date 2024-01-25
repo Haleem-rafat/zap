@@ -17,6 +17,7 @@ import { truncateString } from '@app/utils/truncateString';
 import { FaEye } from 'react-icons/fa';
 import { ROUTES } from '@constants/routes';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
 import ProductsListSkeleton from '../Products/_Components/Products/ProductsListSkeleton';
 import {
   Select,
@@ -47,6 +48,7 @@ export default function ClinicsList() {
   const [clinicId, setClinicId] = useState<string>('');
   const [rejectReason, setRejectReason] = useState<string>('');
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
+  const [emirateFilterState, setEmirateFilterState] = useState<string>('');
   const search = searchParams.get('search');
 
   const canUpdate = usePermission({
@@ -56,7 +58,13 @@ export default function ClinicsList() {
 
   const fetchClinicsList = () => {
     return clinicsService
-      .clinicsList({ page: indexPage, limit: 20, search })
+      .clinicsList({
+        page: indexPage,
+        limit: 20,
+        search,
+        emirate:
+          emirateFilterState === 'All' || !emirateFilterState ? undefined : emirateFilterState,
+      })
       .then(({ payload }) => payload);
   };
 
@@ -64,7 +72,7 @@ export default function ClinicsList() {
     data: clinicsDataList,
     isLoading: clinicsLoading,
     mutate: clinicsMutate,
-  } = useSWR(['clinics-List', indexPage, search], fetchClinicsList);
+  } = useSWR(['clinics-List', indexPage, search, emirateFilterState], fetchClinicsList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     clinicsDataList,
@@ -74,6 +82,17 @@ export default function ClinicsList() {
   );
 
   const stateValue = ['approved', 'rejected', 'pending'];
+
+  const emirateFilter = [
+    'All',
+    'Abu Dhabi',
+    'Dubai',
+    'Sharjah',
+    'Ajman',
+    'Umm Al Quwain',
+    'Ras Al Khaimah',
+    'Fujairah',
+  ];
 
   const handelClinicsStatus = (state, id) => {
     setIsloadingValue(true);
@@ -143,6 +162,29 @@ export default function ClinicsList() {
       {clinicsLoading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Clinics</h1>
+        <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2">
+            Emirate:
+            <Select onValueChange={(e) => setEmirateFilterState(e)}>
+              <SelectTrigger className={classNames('w-[150px]')}>
+                <SelectValue placeholder="Select emirate" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {emirateFilter?.map((e) => (
+                    <SelectItem key={e} value={e} className={classNames('w-[150px]')}>
+                      {e}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-center gap-2">
+            Date:
+            <DateFilterSelect />
+          </div>
+        </div>
       </div>
       {clinicsDataList?.data?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
@@ -167,10 +209,12 @@ export default function ClinicsList() {
                 <TableRow>
                   <TableHead>Image</TableHead>
                   <TableHead>Name</TableHead>
+                  <TableHead>Number of doctors</TableHead>
                   <TableHead>Trade license</TableHead>
                   <TableHead>Website</TableHead>
                   <TableHead>TRN</TableHead>
                   <TableHead>Address</TableHead>
+                  <TableHead>Emirate</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>View details</TableHead>
                 </TableRow>
@@ -188,6 +232,7 @@ export default function ClinicsList() {
                       </a>
                     </TableCell>
                     <TableCell>{clinic?.name}</TableCell>
+                    <TableCell>{clinic?.totalClinicDoctors}</TableCell>
                     <TableCell>
                       <a
                         href={clinic?.license}
@@ -216,6 +261,7 @@ export default function ClinicsList() {
                       ))}
                     </TableCell>
                     <TableCell>{truncateString(clinic?.address?.street, 20)}</TableCell>
+                    <TableCell>{clinic?.address?.emirate}</TableCell>
                     <TableCell>
                       <Select
                         disabled={!canUpdate}

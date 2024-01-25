@@ -1,4 +1,5 @@
 export interface IclinicsList {
+  totalClinicDoctors: number;
   _id: string;
   name: string;
   profilePictureUrl: string;
@@ -13,6 +14,7 @@ export interface IclinicsList {
   clinicAdminApproveStatus?: 'approved' | 'rejected' | 'pending';
 }
 export interface Address {
+  emirate: string;
   _id: string;
   location: Location;
   street: string;

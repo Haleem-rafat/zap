@@ -62,7 +62,7 @@ export default function PaymentMethod() {
                             </div>
                             <div className="flex gap-2">
                               <p className="text-sm">Discount:</p>
-                              <p className="text-sm text-placeholder">{paymentTerm?.discount}</p>
+                              <p className="text-sm text-placeholder">{`${paymentTerm?.discount} %`}</p>
                             </div>
                             <div className="flex gap-2">
                               <p className="text-sm">Duration: </p>
@@ -72,7 +72,7 @@ export default function PaymentMethod() {
                         ))
                       ) : (
                         <div>
-                          <p className="text-sm text-placeholder">{paymnetMethod?.discount}</p>
+                          <p className="text-sm text-placeholder">{`${paymnetMethod?.discount} %`}</p>
                         </div>
                       )}
                     </p>

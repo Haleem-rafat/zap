@@ -220,6 +220,12 @@ export default function ClinicsDetails() {
                 {clinicByIdData?.name}
               </p>
             </div>
+            <div className="flex justify-between border-b-[1px]">
+              <p className="py-3 text-lg font-medium text-Grey-500">Number of doctors:</p>
+              <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+                {clinicByIdData?.totalClinicDoctors}
+              </p>
+            </div>
           </div>
 
           <div className="mb-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
@@ -250,6 +256,12 @@ export default function ClinicsDetails() {
               <p className="py-3 text-lg font-medium text-Grey-500">street:</p>
               <p className="text-textGray1 text-ellipsis  text-lg font-normal ">
                 {clinicByIdData?.address?.street}
+              </p>
+            </div>
+            <div className="flex justify-between border-b-[1px]">
+              <p className="py-3 text-lg font-medium text-Grey-500">Emirate:</p>
+              <p dir="ltr" className=" pt-2 text-lg font-normal ">
+                {clinicByIdData?.address?.emirate}
               </p>
             </div>
           </div>

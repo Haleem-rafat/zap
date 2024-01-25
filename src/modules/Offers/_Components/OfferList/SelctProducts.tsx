@@ -64,12 +64,15 @@ export default function SelctProducts({
       return;
     }
     setIsloading(true);
+
     const body = {
       name: offerData.name,
       discount: +offerData?.discount,
       discountType: offerData?.discountType?.value,
-      startDate: new Date(offerData?.startDate).getTime(),
-      expiryDate: new Date(offerData?.expiryDate).getTime(),
+      startDate: new Date(new Date(offerData?.startDate).toLocaleString().split('T')[0]).getTime(),
+      expiryDate: new Date(
+        new Date(offerData?.expiryDate).toLocaleString().split('T')[0]
+      ).getTime(),
       products: productId?.map((e) => e),
     };
     offersService

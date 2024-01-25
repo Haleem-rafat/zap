@@ -199,6 +199,7 @@ export default function UserDoctorTable({
                     <TableHead>Type</TableHead>
                     {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
                     {tabChange === 'private' && <TableHead>Actions</TableHead>}
+                    <TableHead>Emirate</TableHead>
                     <TableHead>View details</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -258,6 +259,7 @@ export default function UserDoctorTable({
                           </Select>
                         </TableCell>
                       )}
+                      <TableCell>{user?.address?.emirate}</TableCell>
                       <TableCell
                         className="cursor-pointer"
                         onClick={() =>

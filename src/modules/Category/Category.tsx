@@ -1,35 +1,27 @@
 import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useSearchParams } from 'react-router-dom';
-import useSWRMutation from 'swr/mutation';
 
-import categoryService from '@services/category.service';
-import { ICategoryList } from '@servicesTypes/category.types';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Button, MainAvatar, TostMessage } from '@UI/index';
-import { ImSpinner3 } from 'react-icons/im';
-import classNames from 'classnames';
-import { toast } from 'react-toastify';
-import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
-import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
-import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import categoryService from '@services/category.service';
+import { ICategoryList } from '@servicesTypes/category.types';
+import { AxiosError } from 'axios';
+import classNames from 'classnames';
+import { ImSpinner3 } from 'react-icons/im';
+import { ReactSVG } from 'react-svg';
+import { toast } from 'react-toastify';
+import useSWR from 'swr';
 import CategoryForm from './_Components/CategoryForm';
 import CategoryListSkeleton from './_Components/CategoryListSkeleton';
 import PopOverMenuCategory from './_Components/PopOverMenuCategory';
 
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/shadecn/components/ui/table';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 import {
   Select,
   SelectContent,
@@ -38,8 +30,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shadecn/components/ui/select';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shadecn/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
-import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function Category() {
   const lang = i18n.language as 'en' | 'ar';
@@ -57,22 +57,22 @@ export default function Category() {
     action: EPermissionAction.CREATE,
   });
 
-  const fetchCategoryList = (_, { arg }: { arg: { status?: string; search?: string } }) => {
+  const fetchCategoryList = () => {
     return categoryService
       .categoryList({
-        search: arg?.search ? arg?.search : undefined,
+        search: search ? search : undefined,
         page: indexPage,
         limit: 20,
-        status: arg?.status ? arg?.status : undefined,
+        status: status ? status : undefined,
       })
       .then(({ payload }) => payload);
   };
 
   const {
     data: categoryDataList,
-    isMutating: categoryloading,
-    trigger: categoryMutate,
-  } = useSWRMutation(['category-list', indexPage, status, search], fetchCategoryList);
+    isLoading: categoryloading,
+    mutate: categoryMutate,
+  } = useSWR(['category-list', indexPage, status, search], fetchCategoryList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     categoryDataList,
@@ -99,7 +99,7 @@ export default function Category() {
         .archiveCategory(id)
         .then(() => {
           toast.success('This category has been activated');
-          categoryMutate({ search: search, status: status });
+          categoryMutate();
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -113,7 +113,7 @@ export default function Category() {
         .unArchiveCategory(id)
         .then(() => {
           toast.success('This category has been archived');
-          categoryMutate({ search: search, status: status });
+          categoryMutate();
         })
         .catch((error: AxiosError<ICustomError>) => {
           if (error.response?.data) {
@@ -126,13 +126,13 @@ export default function Category() {
   };
 
   const handleCategoryStatusTabsChange = (newCategoryStatus: string) => {
+    setIndexPage(1);
     setstatus(newCategoryStatus);
-    categoryMutate({ status: newCategoryStatus });
   };
 
-  useEffect(() => {
-    categoryMutate({ search: search, status: status });
-  }, [search]);
+  // useEffect(() => {
+  //   categoryMutate();
+  // }, [search]);
 
   useEffect(() => {
     !openCategorySheet && setSearchParams({});

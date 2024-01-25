@@ -2,17 +2,31 @@ import usersService from '@services/users.service';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
+import { SelectValue } from '@radix-ui/react-select';
+import classNames from 'classnames';
+import DateFilterSelect from '@UI/DateFilter/DateFilterSelect';
 import UserClincOwnerTable from './UserTabls/UserClincOwnerTable';
 import UserDoctorTable from './UserTabls/UserDoctorTable';
 import UsersListTable from './UserTabls/UsersListTable';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+} from '@/shadecn/components/ui/select';
 
 export default function Users() {
   const [searchParams] = useSearchParams();
   const [indexPage, setIndexPage] = useState<number>(1);
   const [tabsStatus, setTabsStatus] = useState<string>('');
+  const [emirateFilterState, setEmirateFilterState] = useState<string>('');
+
   const search = searchParams.get('search');
+  const dateFrom = searchParams.get('dateFrom');
+  const dateTo = searchParams.get('dateTo');
 
   const fetchProductsList = () => {
     return usersService
@@ -20,7 +34,11 @@ export default function Users() {
         page: indexPage,
         limit: 20,
         userType: tabsStatus === '' ? undefined : tabsStatus,
+        emirate:
+          emirateFilterState === 'All' || !emirateFilterState ? undefined : emirateFilterState,
         search,
+        dateFrom,
+        dateTo,
       })
       .then(({ payload }) => payload);
   };
@@ -29,7 +47,10 @@ export default function Users() {
     data: usersDataList,
     isLoading: usersDataloading,
     mutate: usersDataMutate,
-  } = useSWR(['Users-list', indexPage, tabsStatus, search], fetchProductsList);
+  } = useSWR(
+    ['Users-list', indexPage, tabsStatus, search, emirateFilterState, dateFrom, dateTo],
+    fetchProductsList
+  );
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     usersDataList,
@@ -37,6 +58,17 @@ export default function Users() {
     setIndexPage,
     usersDataloading
   );
+
+  const emirateFilter = [
+    'All',
+    'Abu Dhabi',
+    'Dubai',
+    'Sharjah',
+    'Ajman',
+    'Umm Al Quwain',
+    'Ras Al Khaimah',
+    'Fujairah',
+  ];
 
   const handleProductTabsChange = (newTabStatus: string) => {
     setIndexPage(1);
@@ -47,6 +79,30 @@ export default function Users() {
     <div>
       <div className="my-10 flex items-center justify-between ">
         <h1 className="text-2xl">Users</h1>
+
+        <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2">
+            Emirate:
+            <Select onValueChange={(e) => setEmirateFilterState(e)}>
+              <SelectTrigger className={classNames('w-[150px]')}>
+                <SelectValue placeholder="Select emirate" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {emirateFilter?.map((e) => (
+                    <SelectItem key={e} value={e} className={classNames('w-[150px]')}>
+                      {e}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-center gap-2">
+            Date:
+            <DateFilterSelect />
+          </div>
+        </div>
       </div>
       <Tabs defaultValue="" className="mb-5">
         <TabsList>

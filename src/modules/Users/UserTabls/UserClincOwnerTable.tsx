@@ -67,6 +67,7 @@ export default function UserClincOwnerTable({
                   <TableHead>Joining date</TableHead>
                   <TableHead>Type</TableHead>
                   <TableHead>Number of clinic</TableHead>
+                  <TableHead>Emirate</TableHead>
                   <TableHead>View details</TableHead>
                 </TableRow>
               </TableHeader>
@@ -80,6 +81,7 @@ export default function UserClincOwnerTable({
                       <Badge variant="secondary">{formatEnumsText(user?.userType)}</Badge>
                     </TableCell>
                     <TableCell>{user?.clinicsCount}</TableCell>
+                    <TableCell>{user?.address?.emirate}</TableCell>
                     <TableCell
                       className="cursor-pointer"
                       onClick={() =>

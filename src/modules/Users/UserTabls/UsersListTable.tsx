@@ -171,6 +171,7 @@ export default function UsersListTable({
                   <TableHead>Email</TableHead>
                   <TableHead>Joining date</TableHead>
                   <TableHead>Type</TableHead>
+                  <TableHead>Emirate</TableHead>
                   {/* <TableHead>Assigned Clinic</TableHead>
                   <TableHead>Actions</TableHead> */}
                   <TableHead>View details</TableHead>
@@ -193,6 +194,7 @@ export default function UsersListTable({
                         {formatEnumsText(user?.doctorType || user?.userType)}
                       </Badge>
                     </TableCell>
+                    <TableCell>{user?.address?.emirate}</TableCell>
 
                     {/* <TableCell>
                       {user?.assignedClinic?.name || (

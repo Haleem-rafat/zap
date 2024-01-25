@@ -221,6 +221,13 @@ export default function UsersDetails() {
               {userByIdData?.email}
             </p>
           </div>
+          {/* row two */}
+          <div className="flex justify-between border-b-[1px]">
+            <p className="py-3 text-lg font-medium text-Grey-500">Emirate:</p>
+            <p dir="ltr" className=" pt-2 text-lg font-normal ">
+              {userByIdData?.address?.emirate}
+            </p>
+          </div>
           {/* row three */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">User type:</p>

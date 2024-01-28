@@ -5,6 +5,7 @@ export enum EDateRanges {
   LAST_365_DAYS = 'last_365_Days',
   LIFETIME = 'life_time',
   LAST_YEAR = 'last_Year',
+  CUSTOM = 'CUSTOM',
 }
 export enum EOrdersStatus {
   ALL = '',

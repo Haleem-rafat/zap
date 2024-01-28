@@ -1,5 +1,5 @@
 import usersService from '@services/users.service';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import { SelectValue } from '@radix-ui/react-select';
@@ -74,6 +74,10 @@ export default function Users() {
     setIndexPage(1);
     setTabsStatus(newTabStatus);
   };
+
+  useEffect(() => {
+    setIndexPage(1);
+  }, [search, dateFrom, dateTo]);
 
   return (
     <div>

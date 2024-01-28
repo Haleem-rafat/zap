@@ -9,7 +9,7 @@ import ordersService from '@services/orders.service';
 import { IOrdersList } from '@servicesTypes/order.types';
 import { AxiosError } from 'axios';
 import moment from 'moment';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FaEye } from 'react-icons/fa';
 import { ImSpinner3 } from 'react-icons/im';
 import InfiniteScroll from 'react-infinite-scroll-component';
@@ -105,6 +105,10 @@ export default function OrdersList() {
       })
       .finally(() => setIsloadingValue(false));
   };
+
+  useEffect(() => {
+    setIndexPage(1);
+  }, [search, dateFrom, dateTo]);
 
   // useEffect(() => {
   //   orderMutate();

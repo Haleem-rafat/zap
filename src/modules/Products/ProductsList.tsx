@@ -121,6 +121,10 @@ export default function Products() {
         </TabsList>
 
         <TabsContent value="item">
+          <p className="my-4 text-sm font-medium text-placeholder">
+            {' '}
+            Total {dataList?.length} <span className="">items</span>
+          </p>
           <ProductsListItmesTable
             productDataList={productDataList}
             dataList={dataList}
@@ -133,6 +137,10 @@ export default function Products() {
           />
         </TabsContent>
         <TabsContent value="bundle">
+          <p className="my-4 text-sm font-medium text-placeholder">
+            {' '}
+            Total {dataList?.length} <span className="">bundle</span>
+          </p>
           <ProductsListBundlesTable
             productDataList={productDataList}
             dataList={dataList}

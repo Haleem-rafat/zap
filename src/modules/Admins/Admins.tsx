@@ -122,91 +122,97 @@ export default function Admins() {
           </div>
         </div>
       ) : (
-        <div
-          id="scrollableDiv"
-          className=" rounded-xl bg-white p-4 shadow"
-          style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
-          <InfiniteScroll
-            dataLength={dataList?.length || 0}
-            next={handleLoadMore}
-            hasMore={hasMore}
-            loader={<AdminListSkeleton />}
-            scrollableTarget="scrollableDiv">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Image </TableHead>
-                  <TableHead>Name </TableHead>
-                  <TableHead>Email </TableHead>
-                  <TableHead>Role </TableHead>
-                  <TableHead>State </TableHead>
-                  <TableHead>Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(dataList as IadminList[]).map((admin) => (
-                  <TableRow key={admin?._id}>
-                    <TableCell>
-                      <a href={admin?.profilePictureUrl} target="_blank" rel="noreferrer">
-                        <MainAvatar
-                          name={`${admin?.firstName} ${admin?.lastName}`}
-                          src={admin && admin?.profilePictureUrl}
-                          size="lg"
-                        />
-                      </a>
-                    </TableCell>
-                    <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
-                    <TableCell>{admin?.email}</TableCell>
-                    <TableCell>{admin?.role?.name}</TableCell>
-                    <TableCell className="px-8 text-start">
-                      <Select
-                        disabled={!canUpdate}
-                        defaultValue={admin?.status}
-                        onValueChange={(e) => handleAdminStatus(e, admin?._id)}>
-                        <SelectTrigger
-                          className={classNames('w-[120px]', {
-                            '!text-success': admin?.status === stateValue[0].value,
-                            '!text-error': admin?.status === stateValue[1].value,
-                          })}>
-                          <SelectValue placeholder="Select state" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            {stateValue?.map((e) => (
-                              <SelectItem
-                                className={classNames({
-                                  'text-success': e?.value === stateValue[0].value,
-                                  'text-error': e?.value === stateValue[1].value,
-                                })}
-                                key={e?.value}
-                                value={e?.value}>
-                                {isLoading ? (
-                                  <div className="flex items-center gap-2 text-primary-Variant">
-                                    <ImSpinner3 size={15} className="animate-spin " />
-                                    <p>loading...</p>
-                                  </div>
-                                ) : (
-                                  e?.label
-                                )}
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </TableCell>
-                    <TableCell>
-                      <PopOverMenuAdmins
-                        setOpenAdminsSheet={setOpenAdminsSheet}
-                        admin={admin}
-                        adminMutate={adminMutate}
-                      />
-                    </TableCell>
+        <div>
+          <p className="my-4 text-sm font-medium text-placeholder">
+            {' '}
+            Total {dataList?.length} <span className="">admin</span>
+          </p>
+          <div
+            id="scrollableDiv"
+            className=" rounded-xl bg-white p-4 shadow"
+            style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+            <InfiniteScroll
+              dataLength={dataList?.length || 0}
+              next={handleLoadMore}
+              hasMore={hasMore}
+              loader={<AdminListSkeleton />}
+              scrollableTarget="scrollableDiv">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Image </TableHead>
+                    <TableHead>Name </TableHead>
+                    <TableHead>Email </TableHead>
+                    <TableHead>Role </TableHead>
+                    <TableHead>State </TableHead>
+                    <TableHead>Actions</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            {adminIsloading && <AdminListSkeleton />}
-          </InfiniteScroll>
+                </TableHeader>
+                <TableBody>
+                  {(dataList as IadminList[]).map((admin) => (
+                    <TableRow key={admin?._id}>
+                      <TableCell>
+                        <a href={admin?.profilePictureUrl} target="_blank" rel="noreferrer">
+                          <MainAvatar
+                            name={`${admin?.firstName} ${admin?.lastName}`}
+                            src={admin && admin?.profilePictureUrl}
+                            size="lg"
+                          />
+                        </a>
+                      </TableCell>
+                      <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
+                      <TableCell>{admin?.email}</TableCell>
+                      <TableCell>{admin?.role?.name}</TableCell>
+                      <TableCell className="px-8 text-start">
+                        <Select
+                          disabled={!canUpdate}
+                          defaultValue={admin?.status}
+                          onValueChange={(e) => handleAdminStatus(e, admin?._id)}>
+                          <SelectTrigger
+                            className={classNames('w-[120px]', {
+                              '!text-success': admin?.status === stateValue[0].value,
+                              '!text-error': admin?.status === stateValue[1].value,
+                            })}>
+                            <SelectValue placeholder="Select state" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {stateValue?.map((e) => (
+                                <SelectItem
+                                  className={classNames({
+                                    'text-success': e?.value === stateValue[0].value,
+                                    'text-error': e?.value === stateValue[1].value,
+                                  })}
+                                  key={e?.value}
+                                  value={e?.value}>
+                                  {isLoading ? (
+                                    <div className="flex items-center gap-2 text-primary-Variant">
+                                      <ImSpinner3 size={15} className="animate-spin " />
+                                      <p>loading...</p>
+                                    </div>
+                                  ) : (
+                                    e?.label
+                                  )}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </TableCell>
+                      <TableCell>
+                        <PopOverMenuAdmins
+                          setOpenAdminsSheet={setOpenAdminsSheet}
+                          admin={admin}
+                          adminMutate={adminMutate}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {adminIsloading && <AdminListSkeleton />}
+            </InfiniteScroll>
+          </div>
         </div>
       )}
       <Sheet

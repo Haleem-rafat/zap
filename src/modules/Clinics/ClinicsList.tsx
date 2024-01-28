@@ -194,127 +194,132 @@ export default function ClinicsList() {
           </div>
         </div>
       ) : (
-        <div
-          id="scrollableDiv"
-          className=" rounded-xl bg-white p-4 shadow"
-          style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
-          <InfiniteScroll
-            dataLength={dataList?.length || 0}
-            next={handleLoadMore}
-            hasMore={hasMore}
-            loader={<ProductsListSkeleton />}
-            scrollableTarget="scrollableDiv">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Image</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Number of doctors</TableHead>
-                  <TableHead>Trade license</TableHead>
-                  <TableHead>Website</TableHead>
-                  <TableHead>TRN</TableHead>
-                  <TableHead>Address</TableHead>
-                  <TableHead>Emirate</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>View details</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(dataList as IclinicsList[]).map((clinic) => (
-                  <TableRow key={clinic._id}>
-                    <TableCell>
-                      <a href={clinic?.profilePictureUrl} target="_blank" rel="noreferrer">
-                        <MainAvatar
-                          name={clinic?.name}
-                          src={clinic && clinic?.profilePictureUrl}
-                          size="lg"
-                        />
-                      </a>
-                    </TableCell>
-                    <TableCell>{clinic?.name}</TableCell>
-                    <TableCell>{clinic?.totalClinicDoctors}</TableCell>
-                    <TableCell>
-                      <a
-                        href={clinic?.license}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-primary-Variant underline">
-                        License
-                      </a>
-                    </TableCell>
-                    <TableCell>
-                      <a
-                        href={clinic?.website}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-primary-Variant underline">
-                        Website link
-                      </a>
-                    </TableCell>
-                    <TableCell>
-                      {clinic?.trnDocuments?.map((e, index) => (
-                        <li key={index} className="text-primary-Variant underline">
-                          <a href={e} target="_blank" rel="noreferrer">
-                            TRN #{index + 1}
-                          </a>
-                        </li>
-                      ))}
-                    </TableCell>
-                    <TableCell>{truncateString(clinic?.address?.street, 20)}</TableCell>
-                    <TableCell>{clinic?.address?.emirate}</TableCell>
-                    <TableCell>
-                      <Select
-                        disabled={!canUpdate}
-                        value={clinic?.clinicAdminApproveStatus}
-                        onValueChange={(e) => {
-                          handelClinicsStatus(e, clinic?._id);
-                        }}>
-                        <SelectTrigger
-                          className={classNames('w-[150px] capitalize', {
-                            '!text-success': clinic?.clinicAdminApproveStatus === 'approved',
-                            '!text-black': clinic?.clinicAdminApproveStatus === 'pending',
-                            '!text-error': clinic?.clinicAdminApproveStatus === 'rejected',
-                          })}>
-                          <SelectValue placeholder="Select state" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            {stateValue?.map((e) => (
-                              <SelectItem
-                                key={e}
-                                value={e}
-                                className={classNames('w-[150px] capitalize', {
-                                  '!text-success': e === 'approved',
-                                  '!text-black': e === 'pending',
-                                  '!text-error': e === 'rejected',
-                                })}>
-                                {isloadingValue ? (
-                                  <div className="flex items-center gap-2 text-primary-Variant">
-                                    <ImSpinner3 size={15} className="animate-spin" />
-                                    <p>loading...</p>
-                                  </div>
-                                ) : (
-                                  e
-                                )}
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </TableCell>
-                    <TableCell
-                      className="cursor-pointer"
-                      onClick={() =>
-                        navigate(generatePath(ROUTES.CLINICS_DETAILS, { clinicsId: clinic?._id }))
-                      }>
-                      <FaEye size={20} />
-                    </TableCell>
+        <div>
+          <p className="my-4 text-sm font-medium text-placeholder">
+            Total {dataList?.length} clinics
+          </p>
+          <div
+            id="scrollableDiv"
+            className=" rounded-xl bg-white p-4 shadow"
+            style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
+            <InfiniteScroll
+              dataLength={dataList?.length || 0}
+              next={handleLoadMore}
+              hasMore={hasMore}
+              loader={<ProductsListSkeleton />}
+              scrollableTarget="scrollableDiv">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Image</TableHead>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Number of doctors</TableHead>
+                    <TableHead>Trade license</TableHead>
+                    <TableHead>Website</TableHead>
+                    <TableHead>TRN</TableHead>
+                    <TableHead>Address</TableHead>
+                    <TableHead>Emirate</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>View details</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            {clinicsLoading && <ProductsListSkeleton />}
-          </InfiniteScroll>
+                </TableHeader>
+                <TableBody>
+                  {(dataList as IclinicsList[]).map((clinic) => (
+                    <TableRow key={clinic._id}>
+                      <TableCell>
+                        <a href={clinic?.profilePictureUrl} target="_blank" rel="noreferrer">
+                          <MainAvatar
+                            name={clinic?.name}
+                            src={clinic && clinic?.profilePictureUrl}
+                            size="lg"
+                          />
+                        </a>
+                      </TableCell>
+                      <TableCell>{clinic?.name}</TableCell>
+                      <TableCell>{clinic?.totalClinicDoctors}</TableCell>
+                      <TableCell>
+                        <a
+                          href={clinic?.license}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-primary-Variant underline">
+                          License
+                        </a>
+                      </TableCell>
+                      <TableCell>
+                        <a
+                          href={clinic?.website}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-primary-Variant underline">
+                          Website link
+                        </a>
+                      </TableCell>
+                      <TableCell>
+                        {clinic?.trnDocuments?.map((e, index) => (
+                          <li key={index} className="text-primary-Variant underline">
+                            <a href={e} target="_blank" rel="noreferrer">
+                              TRN #{index + 1}
+                            </a>
+                          </li>
+                        ))}
+                      </TableCell>
+                      <TableCell>{truncateString(clinic?.address?.street, 20)}</TableCell>
+                      <TableCell>{clinic?.address?.emirate}</TableCell>
+                      <TableCell>
+                        <Select
+                          disabled={!canUpdate}
+                          value={clinic?.clinicAdminApproveStatus}
+                          onValueChange={(e) => {
+                            handelClinicsStatus(e, clinic?._id);
+                          }}>
+                          <SelectTrigger
+                            className={classNames('w-[150px] capitalize', {
+                              '!text-success': clinic?.clinicAdminApproveStatus === 'approved',
+                              '!text-black': clinic?.clinicAdminApproveStatus === 'pending',
+                              '!text-error': clinic?.clinicAdminApproveStatus === 'rejected',
+                            })}>
+                            <SelectValue placeholder="Select state" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {stateValue?.map((e) => (
+                                <SelectItem
+                                  key={e}
+                                  value={e}
+                                  className={classNames('w-[150px] capitalize', {
+                                    '!text-success': e === 'approved',
+                                    '!text-black': e === 'pending',
+                                    '!text-error': e === 'rejected',
+                                  })}>
+                                  {isloadingValue ? (
+                                    <div className="flex items-center gap-2 text-primary-Variant">
+                                      <ImSpinner3 size={15} className="animate-spin" />
+                                      <p>loading...</p>
+                                    </div>
+                                  ) : (
+                                    e
+                                  )}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </TableCell>
+                      <TableCell
+                        className="cursor-pointer"
+                        onClick={() =>
+                          navigate(generatePath(ROUTES.CLINICS_DETAILS, { clinicsId: clinic?._id }))
+                        }>
+                        <FaEye size={20} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {clinicsLoading && <ProductsListSkeleton />}
+            </InfiniteScroll>
+          </div>
         </div>
       )}
 

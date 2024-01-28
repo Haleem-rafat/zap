@@ -17,6 +17,7 @@ import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
 import { ReactSVG } from 'react-svg';
 import { toast } from 'react-toastify';
 import useSWR from 'swr';
+import { formatEnumsText } from '@app/utils/format-enums-text';
 import OrderListSkeleton from './_Components/OrderListSkeleton';
 import { isStatusDisabled } from './_data/isStatusDisabled';
 import { ordersStatusOptions } from './_data/ordersStatusOptions';
@@ -144,82 +145,94 @@ export default function OrdersList() {
           </div>
         </div>
       ) : (
-        <div
-          id="scrollableDiv"
-          className=" rounded-xl bg-white p-4 shadow"
-          style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
-          <InfiniteScroll
-            dataLength={dataList?.length || 0}
-            next={handleLoadMore}
-            hasMore={hasMore}
-            loader={<OrderListSkeleton />}
-            scrollableTarget="scrollableDiv">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Generated code</TableHead>
-                  <TableHead>User</TableHead>
-                  <TableHead>Total amount</TableHead>
-                  <TableHead>Created date</TableHead>
-                  <TableHead>payment Method</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>View details</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(dataList as IOrdersList[]).map((order) => (
-                  <TableRow key={order._id}>
-                    <TableCell className="text-placeholder">{`#_${order?.generatedCode}`}</TableCell>
-                    <TableCell>{order?.user?.name}</TableCell>
-                    <TableCell>{`${order?.amountTotal} ${order?.currency}`}</TableCell>
-                    <TableCell>{moment(order?.createdAt).format('DD-MM-YYYY')}</TableCell>
-                    <TableCell>{order?.paymentMethod?.name?.en}</TableCell>
-                    <TableCell>
-                      <Select
-                        disabled={!canUpdate}
-                        value={order?.status}
-                        onValueChange={(e) => handelOrderChangeStatus(e, order?._id)}>
-                        <SelectTrigger className="w-[180px]">
-                          <SelectValue placeholder="Select state" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            {ordersStatusOptions?.map((e) =>
-                              e?.value === '' ? (
-                                ''
-                              ) : (
-                                <SelectItem
-                                  disabled={isStatusDisabled(order?.status, e.value)}
-                                  key={e?.value}
-                                  value={e?.value}>
-                                  {isloadingValue ? (
-                                    <div className="flex items-center gap-2 text-primary-Variant">
-                                      <ImSpinner3 size={15} className="animate-spin " />
-                                      <p>loading...</p>
-                                    </div>
-                                  ) : (
-                                    e?.label
-                                  )}
-                                </SelectItem>
-                              )
-                            )}
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </TableCell>
-
-                    <TableCell
-                      className=" cursor-pointer"
-                      onClick={() =>
-                        navigate(generatePath(ROUTES.ORDERS_DETAILS, { orderId: order?._id }))
-                      }>
-                      <FaEye size={20} />
-                    </TableCell>
+        <div>
+          <p className="my-4 text-sm font-medium text-placeholder">
+            Total {dataList?.length}{' '}
+            <span className="">
+              {status === undefined || ''
+                ? 'All'
+                : status === 'pendingAdminConfirmation'
+                ? 'Pending'
+                : formatEnumsText(status)}
+            </span>
+          </p>
+          <div
+            id="scrollableDiv"
+            className=" rounded-xl bg-white p-4 shadow"
+            style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+            <InfiniteScroll
+              dataLength={dataList?.length || 0}
+              next={handleLoadMore}
+              hasMore={hasMore}
+              loader={<OrderListSkeleton />}
+              scrollableTarget="scrollableDiv">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Generated code</TableHead>
+                    <TableHead>User</TableHead>
+                    <TableHead>Total amount</TableHead>
+                    <TableHead>Created date</TableHead>
+                    <TableHead>payment Method</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>View details</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </InfiniteScroll>
+                </TableHeader>
+                <TableBody>
+                  {(dataList as IOrdersList[]).map((order) => (
+                    <TableRow key={order._id}>
+                      <TableCell className="text-placeholder">{`#_${order?.generatedCode}`}</TableCell>
+                      <TableCell>{order?.user?.name}</TableCell>
+                      <TableCell>{`${order?.amountTotal} ${order?.currency}`}</TableCell>
+                      <TableCell>{moment(order?.createdAt).format('DD-MM-YYYY')}</TableCell>
+                      <TableCell>{order?.paymentMethod?.name?.en}</TableCell>
+                      <TableCell>
+                        <Select
+                          disabled={!canUpdate}
+                          value={order?.status}
+                          onValueChange={(e) => handelOrderChangeStatus(e, order?._id)}>
+                          <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select state" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {ordersStatusOptions?.map((e) =>
+                                e?.value === '' ? (
+                                  ''
+                                ) : (
+                                  <SelectItem
+                                    disabled={isStatusDisabled(order?.status, e.value)}
+                                    key={e?.value}
+                                    value={e?.value}>
+                                    {isloadingValue ? (
+                                      <div className="flex items-center gap-2 text-primary-Variant">
+                                        <ImSpinner3 size={15} className="animate-spin " />
+                                        <p>loading...</p>
+                                      </div>
+                                    ) : (
+                                      e?.label
+                                    )}
+                                  </SelectItem>
+                                )
+                              )}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </TableCell>
+
+                      <TableCell
+                        className=" cursor-pointer"
+                        onClick={() =>
+                          navigate(generatePath(ROUTES.ORDERS_DETAILS, { orderId: order?._id }))
+                        }>
+                        <FaEye size={20} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </InfiniteScroll>
+          </div>
         </div>
       )}
     </div>

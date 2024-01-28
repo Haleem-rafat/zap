@@ -127,6 +127,9 @@ export default function Users() {
         </TabsList>
 
         <TabsContent value="">
+          <p className="my-4 text-sm font-medium text-placeholder">
+            Total {dataList?.length} users
+          </p>
           <UsersListTable
             usersDataList={usersDataList}
             dataList={dataList}
@@ -137,6 +140,9 @@ export default function Users() {
           />
         </TabsContent>
         <TabsContent value="doctor">
+          <p className="my-4 text-sm font-medium text-placeholder">
+            Total {dataList?.length} doctor
+          </p>
           <UserDoctorTable
             usersDataList={usersDataList}
             dataList={dataList}
@@ -147,6 +153,9 @@ export default function Users() {
           />
         </TabsContent>
         <TabsContent value="clinicOwner">
+          <p className="my-4 text-sm font-medium text-placeholder">
+            Total {dataList?.length} Clinc owner
+          </p>
           <UserClincOwnerTable
             usersDataList={usersDataList}
             dataList={dataList}

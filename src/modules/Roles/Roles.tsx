@@ -76,40 +76,46 @@ export default function Roles() {
           </div>
         </div>
       ) : (
-        <div
-          id="scrollableDiv"
-          className=" rounded-xl bg-white p-4 shadow"
-          style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
-          <InfiniteScroll
-            dataLength={dataList?.length || 0}
-            next={handleLoadMore}
-            hasMore={hasMore}
-            loader={<RoleListSkeleton />}
-            scrollableTarget="scrollableDiv">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name Role</TableHead>
-                  <TableHead>Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(dataList as IRoleList[]).map((role) => (
-                  <TableRow key={role._id}>
-                    <TableCell>{role.name}</TableCell>
-                    <TableCell>
-                      <PopOverMenuRoles
-                        role={role}
-                        setOpenRolesSheet={setOpenRolesSheet}
-                        roleMutate={roleMutate}
-                      />
-                    </TableCell>
+        <div>
+          <p className="my-4 text-sm font-medium text-placeholder">
+            {' '}
+            Total {dataList?.length} <span className="">role</span>
+          </p>
+          <div
+            id="scrollableDiv"
+            className=" rounded-xl bg-white p-4 shadow"
+            style={{ height: 'calc(100vh - 300px)', overflow: 'auto' }}>
+            <InfiniteScroll
+              dataLength={dataList?.length || 0}
+              next={handleLoadMore}
+              hasMore={hasMore}
+              loader={<RoleListSkeleton />}
+              scrollableTarget="scrollableDiv">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Name Role</TableHead>
+                    <TableHead>Actions</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            {roleIsloading && <RoleListSkeleton />}
-          </InfiniteScroll>
+                </TableHeader>
+                <TableBody>
+                  {(dataList as IRoleList[]).map((role) => (
+                    <TableRow key={role._id}>
+                      <TableCell>{role.name}</TableCell>
+                      <TableCell>
+                        <PopOverMenuRoles
+                          role={role}
+                          setOpenRolesSheet={setOpenRolesSheet}
+                          roleMutate={roleMutate}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {roleIsloading && <RoleListSkeleton />}
+            </InfiniteScroll>
+          </div>
         </div>
       )}
 

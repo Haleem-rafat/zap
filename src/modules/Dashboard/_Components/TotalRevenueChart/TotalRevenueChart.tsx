@@ -33,13 +33,11 @@ export default function TotalRevenueChart() {
   const { data: TotalRevenuData, isLoading: TotalRevenuloading } = useSWR(
     ['get-Order-Total-Revenue', dateTo, dateFrom],
     () =>
-      canRead
-        ? dateTo &&
-          dateFrom &&
-          ordersService
-            .getOrderTotalRevenue({ dateFrom, dateTo })
-            .then(({ payload }) => payload.data as ITotalRevenu[])
-        : undefined
+      dateTo &&
+      dateFrom &&
+      ordersService
+        .getOrderTotalRevenue({ dateFrom, dateTo })
+        .then(({ payload }) => payload.data as ITotalRevenu[])
   );
 
   const chartData = TotalRevenuData?.map((totalData) => ({

@@ -8,13 +8,19 @@ export default function useOffline() {
 
   // Set up handlers
   function onOffline() {
-    setIsOffline(true);
-    localStorage.setItem('isOffline', JSON.stringify(true));
+    updateOfflineState(true);
   }
 
   function onOnline() {
-    setIsOffline(false);
-    localStorage.setItem('isOffline', JSON.stringify(false));
+    updateOfflineState(false);
+  }
+
+  function updateOfflineState(newOfflineState) {
+    // Compare with the stored value and update only if different
+    if (isOffline !== newOfflineState) {
+      setIsOffline(newOfflineState);
+      localStorage.setItem('isOffline', JSON.stringify(newOfflineState));
+    }
   }
 
   useEffect(() => {
@@ -22,12 +28,18 @@ export default function useOffline() {
     window.addEventListener('offline', onOffline);
     window.addEventListener('online', onOnline);
 
+    // Check if the stored value is inconsistent with the actual online/offline status
+    const isCurrentlyOffline = !navigator.onLine;
+    if (isOffline !== isCurrentlyOffline) {
+      updateOfflineState(isCurrentlyOffline);
+    }
+
     // Return a function removing these handlers on unmount
     return () => {
       window.removeEventListener('offline', onOffline);
       window.removeEventListener('online', onOnline);
     };
-  }, []);
+  }, [isOffline]);
 
   // Return an object with loading and offline states
   return { isOffline };

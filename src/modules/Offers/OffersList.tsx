@@ -33,7 +33,7 @@ export default function OffersList() {
   const [indexPage, setIndexPage] = useState<number>(1);
 
   const canCreate = usePermission({
-    role: EPermissionRole.OFFERS,
+    role: EPermissionRole.PRODUCTS,
     action: EPermissionAction.CREATE,
   });
 

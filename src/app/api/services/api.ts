@@ -43,6 +43,12 @@ const responseInterceptor = instance.interceptors.response.use(
   async (error: AxiosError) => {
     const originalConfig = error.config as AxiosRequestConfigWithRetry | undefined;
 
+    if (error.response && error.response.status === 403) {
+      // Handle 403 error, for example, navigate to a Forbidden component or route
+      router.navigate(ROUTES.FORBIDDEN);
+      return Promise.reject(error);
+    }
+
     if (
       error.response &&
       (error.response.status === 401 || error.response.status === 403) &&

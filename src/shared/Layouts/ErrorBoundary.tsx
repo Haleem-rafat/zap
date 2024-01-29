@@ -1,4 +1,5 @@
 import { Button } from '@UI/index';
+import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { useNavigate, useRouteError } from 'react-router-dom';
 
@@ -9,6 +10,7 @@ interface ErrorBoundaryProps {
 const ErrorBoundary = ({ isRoot }: ErrorBoundaryProps) => {
   const error = useRouteError() as { status: number };
   const navigate = useNavigate();
+
 
   let errorText: JSX.Element;
 
@@ -23,6 +25,10 @@ const ErrorBoundary = ({ isRoot }: ErrorBoundaryProps) => {
       break;
 
     case 401:
+      errorText = <div>You aren&apos;t authorized to see this</div>;
+      break;
+
+    case 403:
       errorText = <div>You aren&apos;t authorized to see this</div>;
       break;
 
@@ -50,7 +56,7 @@ const ErrorBoundary = ({ isRoot }: ErrorBoundaryProps) => {
         <Button variant="secondary" onClick={() => navigate(-1)}>
           Go back
         </Button>
-        <Button onClick={() => navigate('/')}>Go home</Button>
+        <Button onClick={() => navigate(ROUTES.MAIN)}>Go home</Button>
       </div>
     </div>
   );

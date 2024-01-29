@@ -21,18 +21,25 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 export default function ProfileForm() {
   const lang = i18n.language as 'en' | 'ar';
 
   const { _id } = JSON.parse(localStorage.getItem('zap-user'));
 
+  const canRead = usePermission({
+    role: EPermissionRole.ADMINS,
+    action: EPermissionAction.READ,
+  });
+
   const {
     data: adminInfo,
     mutate: adminMutate,
     isLoading: adminIsloading,
-  } = useSWR(
-    ['admin-profile'],
-    () => _id && profileService.getAdminInfo(_id).then(({ payload }) => payload?.data as IProfile)
+  } = useSWR(['admin-profile'], () =>
+    canRead
+      ? _id && profileService.getAdminInfo(_id).then(({ payload }) => payload?.data as IProfile)
+      : undefined
   );
 
   const form = useForm({

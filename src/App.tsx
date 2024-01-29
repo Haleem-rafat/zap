@@ -12,25 +12,37 @@ import profileService from '@services/profile.service';
 import { IProfile } from '@servicesTypes/profile.types';
 import SidebarLayouts from './shared/Layouts/SidebarLayouts';
 import { selectAuth } from './store/slices/auth.slice';
+import useOffline from './hooks/useOffline';
+import NoInternet from './shared/Layouts/NoInternet';
+import { EPermissionAction, EPermissionRole, usePermission } from './hooks/usePermission';
 
 const App = (): React.ReactElement => {
   const { i18n } = useTranslation();
   const auth = useAppSelector(selectAuth);
+  const { isOffline } = useOffline();
+  const { isLoggedIn } = useLoaderData() as { isLoggedIn: boolean };
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [_, setSearchParams] = useSearchParams();
 
+  const canRead = usePermission({
+    role: EPermissionRole.ADMINS,
+    action: EPermissionAction.READ,
+  });
+
   const { _id } = JSON.parse(localStorage.getItem('zap-user'));
 
-  const { data: adminInfo } = useSWR(
-    ['admin-profile'],
-    () => _id && profileService.getAdminInfo(_id).then(({ payload }) => payload?.data as IProfile)
+  const { data: adminInfo } = useSWR(['admin-profile'], () =>
+    canRead
+      ? _id && profileService.getAdminInfo(_id).then(({ payload }) => payload?.data as IProfile)
+      : undefined
   );
 
   useEffect(() => {
     document.documentElement.dir = i18n.dir();
   }, [i18n.language]);
 
-  const { isLoggedIn } = useLoaderData() as { isLoggedIn: boolean };
+  if (isOffline) return <NoInternet />;
+
   if (!isLoggedIn) return <Navigate to={ROUTES.SIGNIN} />;
 
   return (

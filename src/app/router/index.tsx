@@ -27,6 +27,7 @@ import UsersList from '@/modules/Users/Users';
 import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
 import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
+import NoAcsess from '@/shared/Layouts/NoAcsess';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -51,14 +52,18 @@ export const router = createBrowserRouter([
   },
   {
     path: ROUTES.MAIN,
+    errorElement: <ErrorBoundary isRoot />,
     loader: async (): TLoginLoader => ({ isLoggedIn: await authService.isLoggedIn() }),
     element: (
       <ProtectedRoute>
         <App />
       </ProtectedRoute>
     ),
-    errorElement: <ErrorBoundary isRoot />,
     children: [
+      {
+        path: ROUTES.FORBIDDEN,
+        element: <NoAcsess />,
+      },
       {
         path: ROUTES.DASHBOARD,
         element: <Dashboard />,

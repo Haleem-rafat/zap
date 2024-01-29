@@ -1,5 +1,9 @@
 export enum ROUTES {
   MAIN = '/',
+
+  // forbidden
+  FORBIDDEN = '/forbidden',
+
   // auth
   SIGNIN = '/auth/sign-in',
   FORGOTPASSWORD = '/auth/forget-password',

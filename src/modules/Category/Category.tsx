@@ -58,7 +58,7 @@ export default function Category() {
     action: EPermissionAction.CREATE,
   });
 
-  const fetchCategoryList = () => {
+  const fetchList = () => {
     return categoryService
       .categoryList({
         search: search ? search : undefined,
@@ -73,7 +73,7 @@ export default function Category() {
     data: categoryDataList,
     isLoading: categoryloading,
     mutate: categoryMutate,
-  } = useSWR(['category-list', indexPage, status, search], fetchCategoryList);
+  } = useSWR(['category-list', indexPage, status, search], fetchList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     categoryDataList,

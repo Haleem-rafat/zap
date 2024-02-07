@@ -1,0 +1,71 @@
+import { Button } from '@UI/index';
+import eventService from '@services/event.service';
+import React, { Dispatch, SetStateAction } from 'react';
+import { useForm } from 'react-hook-form';
+import { Input } from '@/shadecn/components/ui/input';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/shadecn/components/ui/form';
+
+interface EventInfoFormProps {
+  nextStep: () => void;
+  eventData: any;
+  setEventData: Dispatch<any>;
+  setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
+}
+
+export default function EventInfoForm({
+  nextStep,
+  eventData,
+  setEventData,
+  setOpenEventSheet,
+}: EventInfoFormProps) {
+  const form = useForm({});
+  const handelOnSubmit = (values) => {
+    console.log(values);
+  };
+
+  return (
+    <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-28 pt-5">
+      <Form {...form}>
+        <form className="flex w-full flex-col gap-5" onSubmit={form.handleSubmit(handelOnSubmit)}>
+          {eventService?.eventInfoFormFields?.map(({ key, label, type, placeholder, min }: any) => (
+            <FormField
+              key={key}
+              control={form.control}
+              name={key as any}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{label}</FormLabel>
+                  <FormControl>
+                    <Input type={type} min={min} placeholder={placeholder} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          ))}
+          <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
+            <div className="flex w-full justify-between">
+              <div className="flex-grow">
+                <Button variant="tertiary" type="button" className="h-[48px]  ">
+                  Cancel
+                </Button>
+              </div>
+              <div className="flex-grow">
+                <Button type="submit" className="h-[48px]  flex-grow ">
+                  Next
+                </Button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </Form>
+    </div>
+  );
+}

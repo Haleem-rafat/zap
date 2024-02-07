@@ -3,12 +3,12 @@ import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { BsBoxSeam } from 'react-icons/bs';
+import { BsBoxSeam, BsCalendar4Event } from 'react-icons/bs';
 import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
 import { LiaUsersCogSolid } from 'react-icons/lia';
 import { LuUserCheck2 } from 'react-icons/lu';
 import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
-import { TbCategory, TbClipboardList, TbDiscount2, TbUserCircle, TbUsers } from 'react-icons/tb';
+import { TbCategory, TbClipboardList, TbDiscount2, TbUsers } from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
@@ -78,6 +78,12 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         role: EPermissionRole.PRODUCTS,
         action: EPermissionAction.READ,
       }),
+    },
+    {
+      label: 'Event',
+      link: ROUTES.EVENT,
+      icon: <BsCalendar4Event size={20} />,
+      canAccess: true,
     },
   ];
 

@@ -111,7 +111,6 @@ class ProductService {
   }
 
   // use in dropdawen
-
   public async getAllCurrenie() {
     const { data } = await api.get(EAPI.PRODUCT_CURRENIES);
     return data;

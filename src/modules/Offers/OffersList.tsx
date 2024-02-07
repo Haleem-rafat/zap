@@ -37,7 +37,7 @@ export default function OffersList() {
     action: EPermissionAction.CREATE,
   });
 
-  const fetchCategoryList = () => {
+  const fetchList = () => {
     return offersService
       .offerList({
         page: indexPage,
@@ -51,7 +51,7 @@ export default function OffersList() {
     data: offerDataList,
     isLoading: offerloading,
     mutate: offerMutate,
-  } = useSWR(['offers-list', indexPage, status], fetchCategoryList);
+  } = useSWR(['offers-list', indexPage, status], fetchList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     offerDataList,

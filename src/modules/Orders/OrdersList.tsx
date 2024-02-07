@@ -58,7 +58,7 @@ export default function OrdersList() {
     action: EPermissionAction.UPDATE,
   });
 
-  const fetchCategoryList = () => {
+  const fetchList = () => {
     return ordersService
       .getOrderList({
         search: search ? search : undefined,
@@ -75,7 +75,7 @@ export default function OrdersList() {
     data: orderDataList,
     isLoading: orderloading,
     mutate: orderMutate,
-  } = useSWR(['order-list', indexPage, status, search, dateFrom, dateTo], fetchCategoryList);
+  } = useSWR(['order-list', indexPage, status, search, dateFrom, dateTo], fetchList);
 
   const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
     orderDataList,

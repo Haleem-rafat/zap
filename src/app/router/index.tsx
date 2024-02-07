@@ -28,6 +28,7 @@ import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
 import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
 import NoAcsess from '@/shared/Layouts/NoAcsess';
+import EvevntList from '@/modules/Events/EvevntList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -111,6 +112,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.OFFERS_DETAILS,
         element: <OfferDetails />,
+      },
+      {
+        path: ROUTES.EVENT,
+        element: <EvevntList />,
       },
 
       {

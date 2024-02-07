@@ -1,0 +1,118 @@
+import { EAPI } from '@constants/endpoints';
+import api from '..';
+import { ICustomResponse } from '../api-types';
+
+class eventService {
+  public async eventList(params): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.get(EAPI.EVENT, { params });
+    return data;
+  }
+  // form filds
+  public eventDetailsFormFields = [
+    {
+      key: 'eventPricingType',
+      label: 'Event pricing type',
+      type: 'select',
+      placeholder: 'Selct event pricing type',
+      options: [
+        { label: 'Free', value: 'free' },
+        { label: 'Paid', value: 'paid' },
+      ],
+    },
+    {
+      key: 'price',
+      label: 'Price',
+      type: 'number',
+      placeholder: 'Enter price',
+    },
+    {
+      key: 'currency',
+      label: 'Currency',
+      type: 'select',
+      placeholder: 'Select currency',
+    },
+    {
+      key: 'eventType',
+      label: 'Event type',
+      type: 'select',
+      placeholder: 'Select event type',
+      options: [
+        { label: 'Virtual', value: 'virtual' },
+        { label: 'Offline', value: 'offline' },
+      ],
+    },
+    {
+      key: 'street',
+      label: 'Street name',
+      type: 'text',
+      placeholder: 'Enter street name',
+    },
+    {
+      key: 'eventType',
+      label: 'Event type',
+      type: 'select',
+      placeholder: 'Select event type',
+      options: [
+        { label: 'Abu Dhabi', value: 'Abu Dhabi' },
+        { label: 'Dubai', value: 'Dubai' },
+        { label: 'Sharjah', value: 'Sharjah' },
+        { label: 'Ajman', value: 'Ajman' },
+        { label: 'Umm Al Quwain', value: 'Umm Al Quwain' },
+        { label: 'Ras Al Khaimah', value: 'Ras Al Khaimah' },
+        { label: 'Fujairah', value: 'Fujairah' },
+      ],
+    },
+    {
+      key: 'buildingNumber',
+      label: 'Building number',
+      type: 'text',
+      placeholder: 'Enter building number',
+    },
+  ];
+  public eventInfoFormFields = [
+    {
+      key: 'presenterName',
+      label: 'Presenter name',
+      type: 'text',
+      placeholder: 'Enter presenter name',
+    },
+    {
+      key: 'title',
+      label: 'Title',
+      type: 'text',
+      placeholder: 'Enter title',
+    },
+    {
+      key: 'description',
+      label: 'Description',
+      type: 'textArea',
+      placeholder: 'Enter description',
+    },
+    {
+      key: 'capacity',
+      label: 'Capacity',
+      type: 'number',
+      min: 1,
+      placeholder: 'Enter capacity',
+    },
+    {
+      key: 'startDate',
+      label: 'Start date',
+      type: 'date',
+      placeholder: 'Enter start date',
+    },
+    {
+      key: 'endDate',
+      label: 'End date',
+      type: 'date',
+      placeholder: 'Enter end date',
+    },
+    {
+      key: 'media',
+      label: 'Media',
+      type: 'media',
+    },
+  ];
+}
+
+export default Object.freeze(new eventService());

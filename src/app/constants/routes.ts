@@ -23,6 +23,7 @@ export enum ROUTES {
   PRODUCT_BUNDLE_DETAILS = '/product/bundle-Details/:productId',
   OFFERS = '/offers',
   OFFERS_DETAILS = '/offers/details/:offerId',
+  EVENT = '/event',
 
   ROLES = '/roles',
   ADMINS = '/admins',

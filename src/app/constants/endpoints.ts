@@ -59,6 +59,9 @@ export enum EAPI {
   // offer
   OFFERS = '/products/admin/offers',
 
+  // events
+  EVENT = '/events/admin/events',
+
   // brand
   BRAND = '/products/admin/brand',
   APPLICATION_SITE = '/products/admin/application-Site',

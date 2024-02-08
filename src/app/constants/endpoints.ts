@@ -61,6 +61,7 @@ export enum EAPI {
 
   // events
   EVENT = '/events/admin/events',
+  EVENT_PRE_SIGNED_URL = '/events/admin/events/pre-signed-url',
 
   // brand
   BRAND = '/products/admin/brand',

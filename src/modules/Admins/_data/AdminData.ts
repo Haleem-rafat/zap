@@ -72,6 +72,18 @@ export const permissions: PermissionCategory[] = [
     actions: ['read', 'update', 'selectRow'],
   },
   {
+    name: 'events',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
+    name: 'guests',
+    actions: ['read', 'selectRow'],
+  },
+  {
+    name: 'paymentMethods',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
     name: 'cities',
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },

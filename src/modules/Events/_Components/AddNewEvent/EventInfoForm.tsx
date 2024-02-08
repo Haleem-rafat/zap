@@ -1,7 +1,9 @@
-import { Button } from '@UI/index';
+import { Button, MainDatePicker } from '@UI/index';
 import eventService from '@services/event.service';
 import React, { Dispatch, SetStateAction } from 'react';
 import { useForm } from 'react-hook-form';
+import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
+import productService from '@services/product.service';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -43,7 +45,17 @@ export default function EventInfoForm({
                 <FormItem>
                   <FormLabel>{label}</FormLabel>
                   <FormControl>
-                    <Input type={type} min={min} placeholder={placeholder} {...field} />
+                    {type === 'date' ? (
+                      <MainDatePicker field={field as any} placeholder={placeholder} />
+                    ) : type === 'media' ? (
+                      <MainIMediaListUpload
+                        api={eventService.uploadImage}
+                        field={field as any}
+                        textButton="+ Add more"
+                      />
+                    ) : (
+                      <Input type={type} min={min} placeholder={placeholder} {...field} />
+                    )}
                   </FormControl>
                   <FormMessage />
                 </FormItem>

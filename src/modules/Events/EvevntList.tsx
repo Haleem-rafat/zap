@@ -3,7 +3,9 @@ import { useState } from 'react';
 import useSWR from 'swr';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Button } from '@UI/index';
+import { IEvantList } from '@servicesTypes/event.types';
 import AddEventSheetContent from './_Components/AddNewEvent/AddEventSheetContent';
+import Eventcard from './_Components/EventCard';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 
@@ -11,27 +13,28 @@ export default function EvevntList() {
   const [openEventSheet, setOpenEventSheet] = useState(false);
   const [indexPage, setIndexPage] = useState<number>(1);
 
-  // const fetchList = () => {
-  //   return eventService
-  //     .eventList({
-  //       page: indexPage,
-  //       limit: 20,
-  //     })
-  //     .then(({ payload }) => payload);
-  // };
+  const fetchList = () => {
+    return eventService
+      .eventList({
+        page: indexPage,
+        limit: 20,
+      })
+      .then(({ payload }) => payload);
+  };
 
-  // const {
-  //   data: eventDataList,
-  //   isLoading: eventloading,
-  //   mutate: eventMutate,
-  // } = useSWR(['event-list', indexPage], fetchList);
+  const {
+    data: eventDataList,
+    isLoading: eventloading,
+    mutate: eventMutate,
+  } = useSWR(['event-list', indexPage], fetchList);
 
-  // const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
-  //   eventDataList,
-  //   eventMutate,
-  //   setIndexPage,
-  //   eventloading
-  // );
+  const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
+    eventDataList,
+    eventMutate,
+    setIndexPage,
+    eventloading
+  );
+  console.log(dataList);
 
   return (
     <div className="relative">
@@ -41,6 +44,23 @@ export default function EvevntList() {
         <div>
           <Button onClick={() => setOpenEventSheet(true)}>+ Add new event</Button>
         </div>
+      </div>
+
+      <div className="flex flex-wrap gap-4">
+        {(dataList as IEvantList[])?.map((e) => (
+          <Eventcard
+            key={e?._id}
+            images={e?.media}
+            title={e?.title}
+            startDate={e?.startDate}
+            endDate={e?.endDate}
+            description={e?.description}
+            eventType={e?.eventType}
+            eventPricingType={e?.eventPricingType}
+            presenterName={e?.presenterName}
+            capacity={e?.capacity}
+          />
+        ))}
       </div>
 
       <Sheet open={openEventSheet} onOpenChange={() => setOpenEventSheet(false)}>

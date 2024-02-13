@@ -4,6 +4,7 @@ import React, { Dispatch, SetStateAction } from 'react';
 import { useForm } from 'react-hook-form';
 import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
 import productService from '@services/product.service';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -13,6 +14,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
+import { Textarea } from '@/shadecn/components/ui/textarea';
 
 interface EventInfoFormProps {
   nextStep: () => void;
@@ -27,9 +29,21 @@ export default function EventInfoForm({
   setEventData,
   setOpenEventSheet,
 }: EventInfoFormProps) {
-  const form = useForm({});
+  const form = useForm({
+    // resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
+    defaultValues: {
+      presenterName: eventData?.presenterName || '',
+      title: eventData?.title || '',
+      description: eventData?.description || '',
+      capacity: eventData?.capacity || undefined,
+      startDate: eventData?.startDate || '',
+      endDate: eventData?.endDate || '',
+      media: eventData?.media || '',
+    },
+  });
   const handelOnSubmit = (values) => {
-    console.log(values);
+    setEventData(values);
+    nextStep();
   };
 
   return (
@@ -49,10 +63,12 @@ export default function EventInfoForm({
                       <MainDatePicker field={field as any} placeholder={placeholder} />
                     ) : type === 'media' ? (
                       <MainIMediaListUpload
-                        api={eventService.uploadImage}
+                        api={eventService.uploadEventMedia}
                         field={field as any}
                         textButton="+ Add more"
                       />
+                    ) : type === 'textArea' ? (
+                      <Textarea placeholder={placeholder} {...field} />
                     ) : (
                       <Input type={type} min={min} placeholder={placeholder} {...field} />
                     )}
@@ -65,7 +81,11 @@ export default function EventInfoForm({
           <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
             <div className="flex w-full justify-between">
               <div className="flex-grow">
-                <Button variant="tertiary" type="button" className="h-[48px]  ">
+                <Button
+                  onClick={() => setOpenEventSheet(false)}
+                  variant="tertiary"
+                  type="button"
+                  className="h-[48px]  ">
                   Cancel
                 </Button>
               </div>

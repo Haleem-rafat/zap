@@ -1,6 +1,7 @@
 import { Stepper } from '@UI/index';
 import { Dispatch, SetStateAction, useState } from 'react';
 import EventInfoForm from './EventInfoForm';
+import EventDetailsForm from './EventDetailsForm';
 // {
 //   "presenterName": "string"
 //   "title": "string",
@@ -49,6 +50,14 @@ export default function AddEventSheetContent({ setOpenEventSheet }: AddEventShee
     <EventInfoForm
       key="EventInfoForm"
       nextStep={nextStep}
+      eventData={eventData}
+      setEventData={setEventData}
+      setOpenEventSheet={setOpenEventSheet}
+    />,
+    <EventDetailsForm
+      key="EventDetailsForm"
+      nextStep={nextStep}
+      prevStep={prevStep}
       eventData={eventData}
       setEventData={setEventData}
       setOpenEventSheet={setOpenEventSheet}

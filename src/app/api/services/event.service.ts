@@ -1,5 +1,6 @@
 import { EAPI } from '@constants/endpoints';
 import axios from 'axios';
+import * as Yup from 'yup';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
@@ -8,27 +9,72 @@ class eventService {
     const { data } = await api.get(EAPI.EVENT, { params });
     return data;
   }
+  public async eventCategory(): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.get(EAPI.EVENT_CATEGORY);
+    return data;
+  }
+  public async eventSubCategory(categoryIds: string[]): Promise<ICustomResponse<any[]>> {
+    console.log(categoryIds);
+    const params: { [key: string]: string } = {};
+    categoryIds.forEach((categoryId, index) => {
+      params[`eventCategoriesIds[${index}]`] = categoryId;
+    });
+    const { data } = await api.get(EAPI.EVENT_SUB_CATEGORY, {
+      params: params,
+    });
+    return data;
+  }
 
-  public async uploadImage(file: File): Promise<any> {
+  public async uploadEventMedia(file: File): Promise<any> {
     const { name: filename, type: fileType } = file;
-
     const fileExt = file.name.split('.').pop();
-
-    // getting the required link from our server (with our auth)
-    const { data } = await api.get(EAPI.EVENT_PRE_SIGNED_URL, {
+    const { data } = await api.get(EAPI.EVENT_MEDIA_PRE_SIGNED_URL, {
       params: { filename: 'image.' + fileExt },
     });
-
     const preSignedURL = data?.payload?.data?.preSignedUrl;
     const cloudURL = data?.payload?.data?.cloudFrontUrl;
-
-    // put the image to aws service (without our auth)
     const putPreSignedUrl = await axios.put(preSignedURL, file, {
       headers: { 'Content-Type': fileType },
     });
-
     return cloudURL;
   }
+
+  public async uploadCategoryEvent(file: File): Promise<any> {
+    const { name: filename, type: fileType } = file;
+    const fileExt = file.name.split('.').pop();
+    const { data } = await api.get(EAPI.EVENT_CATEGORY_PRE_SIGNED_URL, {
+      params: { filename: 'image.' + fileExt },
+    });
+    const preSignedURL = data?.payload?.data?.preSignedUrl;
+    const cloudURL = data?.payload?.data?.cloudFrontUrl;
+    const putPreSignedUrl = await axios.put(preSignedURL, file, {
+      headers: { 'Content-Type': fileType },
+    });
+    return cloudURL;
+  }
+
+  //Schema
+  public eventInfoFormFieldSchemas = Yup.object().shape({
+    presenterName: Yup.string().trim().required('Presenter name can not be empty'),
+    title: Yup.string().trim().required('Title can not be empty'),
+    description: Yup.string().trim().required('description can not be empty'),
+    capacity: Yup.number().required('Capacity can not be empty'),
+    startDate: Yup.string().trim().required('Start date can not be empty'),
+    endDate: Yup.string().trim().required('End date can not be empty'),
+    media: Yup.array().required('Media can not be empty'),
+  });
+  public eventDetailsFormFieldsSchemas = Yup.object().shape({
+    eventCategories: Yup.array().required('Media can not be empty'),
+
+    media: Yup.array().required('Media can not be empty'),
+
+    eventPricingType: Yup.string().trim().required('Presenter name can not be empty'),
+    price: Yup.string().trim().required('Title can not be empty'),
+    currency: Yup.string().trim().required('description can not be empty'),
+    eventType: Yup.number().required('Capacity can not be empty'),
+    street: Yup.string().trim().required('Start date can not be empty'),
+    onlineMeetLink: Yup.string().trim().required('End date can not be empty'),
+  });
   // form filds
   public eventDetailsFormFields = [
     {
@@ -70,25 +116,10 @@ class eventService {
       placeholder: 'Enter street name',
     },
     {
-      key: 'eventType',
-      label: 'Event type',
-      type: 'select',
-      placeholder: 'Select event type',
-      options: [
-        { label: 'Abu Dhabi', value: 'Abu Dhabi' },
-        { label: 'Dubai', value: 'Dubai' },
-        { label: 'Sharjah', value: 'Sharjah' },
-        { label: 'Ajman', value: 'Ajman' },
-        { label: 'Umm Al Quwain', value: 'Umm Al Quwain' },
-        { label: 'Ras Al Khaimah', value: 'Ras Al Khaimah' },
-        { label: 'Fujairah', value: 'Fujairah' },
-      ],
-    },
-    {
-      key: 'buildingNumber',
-      label: 'Building number',
+      key: 'onlineMeetLink',
+      label: 'Online meet Link',
       type: 'text',
-      placeholder: 'Enter building number',
+      placeholder: 'Enter online meet Link',
     },
   ];
   public eventInfoFormFields = [

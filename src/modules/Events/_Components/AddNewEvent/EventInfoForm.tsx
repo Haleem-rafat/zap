@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
 import productService from '@services/product.service';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { IEventCategoryForm } from '@servicesTypes/event.types';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -18,8 +19,8 @@ import { Textarea } from '@/shadecn/components/ui/textarea';
 
 interface EventInfoFormProps {
   nextStep: () => void;
-  eventData: any;
-  setEventData: Dispatch<any>;
+  eventData: IEventCategoryForm;
+  setEventData: Dispatch<SetStateAction<IEventCategoryForm>>;
   setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
 }
 

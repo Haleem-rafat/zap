@@ -157,7 +157,7 @@ export default function ProductsListBundlesTable({
                       className="cursor-pointer"
                       onClick={() =>
                         navigate(
-                          generatePath(ROUTES.PRODUCT_BUNDLE_DETAILS, {
+                          generatePath(ROUTES.SUPPLIES_PRODUCT_BUNDLE_DETAILS, {
                             productId: product?._id,
                           })
                         )

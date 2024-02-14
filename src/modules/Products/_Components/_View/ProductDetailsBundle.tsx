@@ -47,7 +47,7 @@ export default function ProductDetailsBundle() {
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
-            onClick={() => navigate(ROUTES.PRODUCT)}
+            onClick={() => navigate(ROUTES.SUPPLIES_PRODUCT)}
             size={30}
           />
           <h1 className=" text-2xl">Bundle details</h1>

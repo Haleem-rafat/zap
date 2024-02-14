@@ -137,7 +137,7 @@ export default function ClinicsDetails() {
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
-            onClick={() => navigate(ROUTES.CLINICS)}
+            onClick={() => navigate(ROUTES.SUPPLIES_CLINICS)}
             size={30}
           />
           <h1 className="text-2xl">Clinics details</h1>

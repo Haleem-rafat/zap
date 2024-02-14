@@ -11,7 +11,13 @@ export interface IEvantList {
   eventPricingType: 'free' | 'paid';
   presenterName: string;
   eventCategories: EventCategory[];
-  onlineMeetLink: string;
+  onlineMeetLink?: string;
+  placeLocation?: PlaceLocation;
+  price?: number;
+  currency?: string;
+}
+export interface PlaceLocation {
+  street: string;
 }
 
 export interface CreatedBy {
@@ -30,4 +36,30 @@ export interface EventCategory {
   _id: string;
   name: string;
   pictureUrl: string;
+}
+
+export interface IEventCategoryForm {
+  startDate: number;
+  endDate: number;
+  eventCategories: IOptions[];
+  title: string;
+  description: string;
+  media: Medum[];
+  capacity: number;
+  eventType: IOptions;
+  eventPricingType: IOptions;
+  price: number;
+  currency: IOptions;
+  presenterName: string;
+  street: string;
+  onlineMeetLink: string;
+}
+
+export interface Medum {
+  type: string;
+  url: string;
+}
+export interface IOptions {
+  label: string;
+  value: string;
 }

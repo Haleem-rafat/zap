@@ -18,6 +18,8 @@ interface EventcardProps {
   eventPricingType: 'free' | 'paid';
   presenterName: string;
   capacity: number;
+  placeLocation: string;
+  price: string;
 }
 
 export default function Eventcard({
@@ -30,6 +32,8 @@ export default function Eventcard({
   eventPricingType,
   presenterName,
   capacity,
+  placeLocation,
+  price,
 }: EventcardProps): JSX.Element {
   const OPTIONS: EmblaOptionsType = { dragFree: true, containScroll: 'trimSnaps' };
   const SLIDE_COUNT = images?.length || 0;
@@ -37,13 +41,13 @@ export default function Eventcard({
   const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
 
   return (
-    <div className="h-[347px] w-[369px] overflow-hidden rounded-xl shadow">
-      <div className=" w-full">
+    <div className=" mx-auto min-h-[347px] w-full  overflow-hidden rounded-xl shadow">
+      <div className="">
         <EmblaCarousel slides={SLIDES} options={OPTIONS} images={images} />
       </div>
       <div className="px-2">
         <div className="pt-2 font-medium">{truncateString(title, 44)}</div>
-        <div className="pt-1 text-sm">{truncateString(description, 80)}</div>
+        <div className="text-clip pt-1 text-sm">{truncateString(description, 80)}</div>
         <div className="flex items-center justify-between pt-1">
           <p className="flex items-center gap-2 ">
             <IoCalendarOutline className="text-primary-Variant" size={15} />
@@ -54,7 +58,7 @@ export default function Eventcard({
           {eventPricingType === 'free' ? (
             <p className="font-bold text-primary-Variant">Free</p>
           ) : (
-            <p></p>
+            <p className="font-bold text-primary-Variant">{price}</p>
           )}
         </div>
         <div className="flex justify-between">
@@ -80,7 +84,7 @@ export default function Eventcard({
           ) : (
             <p className="flex items-center gap-2 ">
               <IoLocationOutline className="text-primary-Variant" size={15} />
-              <span className="pt-1 text-sm font-medium">Online</span>
+              <span className="pt-1 text-sm font-medium">{placeLocation}</span>
             </p>
           )}
         </div>

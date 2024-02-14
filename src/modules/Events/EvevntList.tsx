@@ -40,13 +40,13 @@ export default function EvevntList() {
     <div className="relative">
       {false && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
-        <h1 className="text-2xl">Events</h1>
+        <h1 className="text-2xl">Event List</h1>
         <div>
           <Button onClick={() => setOpenEventSheet(true)}>+ Add new event</Button>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
         {(dataList as IEvantList[])?.map((e) => (
           <Eventcard
             key={e?._id}
@@ -59,6 +59,8 @@ export default function EvevntList() {
             eventPricingType={e?.eventPricingType}
             presenterName={e?.presenterName}
             capacity={e?.capacity}
+            price={`${e?.price} ${'AED'}`}
+            placeLocation={e?.placeLocation?.street}
           />
         ))}
       </div>
@@ -67,7 +69,7 @@ export default function EvevntList() {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>Add new Event</SheetTitle>
-            <AddEventSheetContent setOpenEventSheet={setOpenEventSheet} />
+            <AddEventSheetContent eventMutate={eventMutate} setOpenEventSheet={setOpenEventSheet} />
           </SheetHeader>
         </SheetContent>
       </Sheet>

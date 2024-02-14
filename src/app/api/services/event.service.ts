@@ -9,12 +9,27 @@ class eventService {
     const { data } = await api.get(EAPI.EVENT, { params });
     return data;
   }
+  public async addEnevt(body) {
+    const { data } = await api.post(EAPI.EVENT, body);
+    return data;
+  }
+  public async editEvent(eventId, body) {
+    const { data } = await api.patch(EAPI.EVENT, body);
+    return data;
+  }
   public async eventCategory(): Promise<ICustomResponse<any[]>> {
     const { data } = await api.get(EAPI.EVENT_CATEGORY);
     return data;
   }
+  public async addEventCategory(body) {
+    const { data } = await api.post(EAPI.EVENT_CATEGORY, body);
+    return data;
+  }
+  public async editEventCategory(categoryId, body): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.patch(EAPI.EVENT_CATEGORY, body);
+    return data;
+  }
   public async eventSubCategory(categoryIds: string[]): Promise<ICustomResponse<any[]>> {
-    console.log(categoryIds);
     const params: { [key: string]: string } = {};
     categoryIds.forEach((categoryId, index) => {
       params[`eventCategoriesIds[${index}]`] = categoryId;
@@ -65,15 +80,18 @@ class eventService {
   });
   public eventDetailsFormFieldsSchemas = Yup.object().shape({
     eventCategories: Yup.array().required('Media can not be empty'),
-
     media: Yup.array().required('Media can not be empty'),
-
     eventPricingType: Yup.string().trim().required('Presenter name can not be empty'),
     price: Yup.string().trim().required('Title can not be empty'),
     currency: Yup.string().trim().required('description can not be empty'),
     eventType: Yup.number().required('Capacity can not be empty'),
     street: Yup.string().trim().required('Start date can not be empty'),
     onlineMeetLink: Yup.string().trim().required('End date can not be empty'),
+  });
+  /* API SCHEMAS */
+  public addEventCategorySchema = Yup.object().shape({
+    name: Yup.string().trim().required('Event category name can not be empty'),
+    pictureUrl: Yup.string().required('Picture can not be empty'),
   });
   // form filds
   public eventDetailsFormFields = [

@@ -1,5 +1,8 @@
 import { Stepper } from '@UI/index';
 import { Dispatch, SetStateAction, useState } from 'react';
+import { IEventCategoryForm } from '@servicesTypes/event.types';
+import { KeyedMutator } from 'swr';
+import { IResponsePayload } from '@app/api/api-types';
 import EventInfoForm from './EventInfoForm';
 import EventDetailsForm from './EventDetailsForm';
 // {
@@ -33,10 +36,14 @@ import EventDetailsForm from './EventDetailsForm';
 
 interface AddEventSheetContentProps {
   setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
+  eventMutate: KeyedMutator<IResponsePayload<any[]>>;
 }
 
-export default function AddEventSheetContent({ setOpenEventSheet }: AddEventSheetContentProps) {
-  const [eventData, setEventData] = useState(null);
+export default function AddEventSheetContent({
+  eventMutate,
+  setOpenEventSheet,
+}: AddEventSheetContentProps) {
+  const [eventData, setEventData] = useState<IEventCategoryForm>(null);
   const [step, setStep] = useState<number>(0);
   const stepperDate = [{ name: 'Event info' }, { name: 'Event details' }];
 
@@ -46,6 +53,9 @@ export default function AddEventSheetContent({ setOpenEventSheet }: AddEventShee
   const nextStep = (): void => {
     setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
   };
+
+  console.log(eventData);
+
   const componentsSteps = [
     <EventInfoForm
       key="EventInfoForm"
@@ -59,6 +69,7 @@ export default function AddEventSheetContent({ setOpenEventSheet }: AddEventShee
       nextStep={nextStep}
       prevStep={prevStep}
       eventData={eventData}
+      eventMutate={eventMutate}
       setEventData={setEventData}
       setOpenEventSheet={setOpenEventSheet}
     />,

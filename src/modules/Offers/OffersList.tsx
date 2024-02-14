@@ -138,7 +138,9 @@ export default function OffersList() {
                       <TableCell
                         className="cursor-pointer"
                         onClick={() =>
-                          navigate(generatePath(ROUTES.OFFERS_DETAILS, { offerId: offer?._id }))
+                          navigate(
+                            generatePath(ROUTES.SUPPLIES_OFFERS_DETAILS, { offerId: offer?._id })
+                          )
                         }>
                         <FaEye size={20} />
                       </TableCell>

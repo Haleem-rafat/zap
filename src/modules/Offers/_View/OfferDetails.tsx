@@ -70,7 +70,7 @@ export default function OfferDetails() {
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
-            onClick={() => navigate(ROUTES.OFFERS)}
+            onClick={() => navigate(ROUTES.SUPPLIES_OFFERS)}
             size={30}
           />
           <h1 className=" text-2xl">Offer details</h1>

@@ -56,7 +56,7 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
 
   return (
     <FormItem className={cn({ 'pointer-events-none px-2 opacity-50': disabled })}>
-      <FormLabel className="text-black-font text-sm font-semibold">{label}</FormLabel>
+      <FormLabel>{label}</FormLabel>
       <FormControl
         className={classNames('rounded-3xl ring-1 ring-placeholder', 'focus-within:outline-none ')}>
         <Select

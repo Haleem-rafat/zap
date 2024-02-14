@@ -29,6 +29,8 @@ import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
 import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
 import NoAcsess from '@/shared/Layouts/NoAcsess';
 import EvevntList from '@/modules/Events/EvevntList';
+import ErrorComponent from '@/shared/Layouts/ErrorComponent';
+import EventCategoryList from '@/modules/Events/Category/EventCategoryList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -66,56 +68,64 @@ export const router = createBrowserRouter([
         element: <NoAcsess />,
       },
       {
-        path: ROUTES.DASHBOARD,
+        path: ROUTES.SUPPLIES_DASHBOARD,
         element: <Dashboard />,
       },
       {
-        path: ROUTES.USERS,
+        path: ROUTES.SUPPLIES_USERS,
         element: <UsersList />,
       },
       {
-        path: ROUTES.USER_DETAILS,
+        path: ROUTES.SUPPLIES_USER_DETAILS,
         element: <UsersDetails />,
       },
       {
-        path: ROUTES.CLINICS,
+        path: ROUTES.SUPPLIES_CLINICS,
         element: <ClinicsList />,
       },
       {
-        path: ROUTES.CLINICS_DETAILS,
+        path: ROUTES.SUPPLIES_CLINICS_DETAILS,
         element: <ClinicsDetails />,
       },
       {
-        path: ROUTES.ORDERS,
+        path: ROUTES.SUPPLIES_ORDERS,
         element: <OrdersList />,
       },
       {
-        path: ROUTES.ORDERS_DETAILS,
+        path: ROUTES.SUPPLIES_ORDERS_DETAILS,
         element: <OrderDetails />,
       },
       {
-        path: ROUTES.CATEGORY,
+        path: ROUTES.SUPPLIES_CATEGORY,
         element: <Category />,
       },
       {
-        path: ROUTES.PRODUCT,
+        path: ROUTES.SUPPLIES_PRODUCT,
         element: <Products />,
       },
       {
-        path: ROUTES.PRODUCT_BUNDLE_DETAILS,
+        path: ROUTES.SUPPLIES_PRODUCT_BUNDLE_DETAILS,
         element: <ProductDetailsBundle />,
       },
       {
-        path: ROUTES.OFFERS,
+        path: ROUTES.SUPPLIES_OFFERS,
         element: <OffersList />,
       },
       {
-        path: ROUTES.OFFERS_DETAILS,
+        path: ROUTES.SUPPLIES_OFFERS_DETAILS,
         element: <OfferDetails />,
       },
       {
-        path: ROUTES.EVENT,
+        path: ROUTES.EVENT_EVENT_LIST,
         element: <EvevntList />,
+      },
+      {
+        path: ROUTES.EVENT_CATEGORY,
+        element: <EventCategoryList />,
+      },
+      {
+        path: ROUTES.MARKETING_MARKETING_LIST,
+        element: <ErrorComponent error="soon" />,
       },
 
       {

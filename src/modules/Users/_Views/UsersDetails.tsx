@@ -135,7 +135,7 @@ export default function UsersDetails() {
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
-            onClick={() => navigate(ROUTES.USERS)}
+            onClick={() => navigate(ROUTES.SUPPLIES_USERS)}
             size={30}
           />
           <h1 className="text-2xl">Users details</h1>

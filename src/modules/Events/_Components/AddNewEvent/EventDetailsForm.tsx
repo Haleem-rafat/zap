@@ -1,9 +1,17 @@
-import { Button, MinaSelect } from '@UI/index';
-import { Dispatch, SetStateAction, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { Button, MinaSelect, TostMessage } from '@UI/index';
 import eventService from '@services/event.service';
 import productService from '@services/product.service';
-import useSWR from 'swr';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import useSWR, { KeyedMutator } from 'swr';
+import { IEventCategoryForm } from '@servicesTypes/event.types';
+import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ICustomError, IResponsePayload } from '@app/api/api-types';
+import { AxiosError } from 'axios';
+import { toast } from 'react-toastify';
+import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
+import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
   FormControl,
@@ -12,26 +20,33 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
-import { Input } from '@/shadecn/components/ui/input';
 
 interface EventDetailsFormProps {
   nextStep: () => void;
   prevStep: () => void;
-  eventData: any;
-  setEventData: Dispatch<any>;
+  eventData: IEventCategoryForm;
+  eventMutate: KeyedMutator<IResponsePayload<any[]>>;
+  setEventData: Dispatch<SetStateAction<IEventCategoryForm>>;
   setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
 }
 export default function EventDetailsForm({
   nextStep,
   prevStep,
   eventData,
+  eventMutate,
   setEventData,
   setOpenEventSheet,
 }: EventDetailsFormProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const eventId = searchParams.get('eventId');
+  const [isloading, setIsLoading] = useState(false);
+
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
   const form = useForm({});
   const eventPricingType = form.watch('eventPricingType');
   const eventType = form.watch('eventType');
-  const eventCategories = form.watch('eventCategories');
   const {
     data: currenieOptions,
     isLoading: currenieloading,
@@ -46,39 +61,60 @@ export default function EventDetailsForm({
   } = useSWR(['get-all-eventCategory'], () =>
     eventService.eventCategory().then((data) => data?.payload.data)
   );
-  const {
-    data: eventSubCategoryOptions,
-    isLoading: eventSubCategoryloading,
-    mutate: eventSubCategoryMutate,
-  } = useSWR(
-    ['get-all-eventSubCategory', eventCategories],
-    () =>
-      eventCategories?.map((e) => e?.value) &&
-      eventService
-        .eventSubCategory(eventCategories?.map((e) => e?.value))
-        .then((data) => data?.payload.data)
-  );
-  console.log(eventSubCategoryOptions);
 
-  const currencyOptions = currenieOptions?.map((currency) => ({
-    label: currency?.currency,
-    value: currency?._id,
-  }));
+  const currencyOptions =
+    currenieOptions &&
+    currenieOptions?.map((currency) => ({
+      label: currency?.currency,
+      value: currency?._id,
+    }));
 
-  const categoryOptions = eventCategoryOptions?.map((eventCategory) => ({
-    label: eventCategory?.name,
-    value: eventCategory?._id,
-  }));
-  const subCategoryOptions = eventSubCategoryOptions?.map((eventSubCategory) => ({
-    label: eventSubCategory?.name,
-    value: eventSubCategory?._id,
-  }));
-
-  console.log(subCategoryOptions);
+  const categoryOptions =
+    eventCategoryOptions &&
+    eventCategoryOptions?.map((eventCategory) => ({
+      label: eventCategory?.name,
+      value: eventCategory?._id,
+    }));
 
   const handelOnSubmit = (values) => {
-    setEventData(values);
-    nextStep();
+    setIsLoading(true);
+    setEventData({ ...values, ...eventData });
+    const body = {
+      presenterName: eventData?.presenterName,
+      title: eventData?.title,
+      description: eventData?.description,
+      capacity: eventData?.capacity,
+      startDate: formateUtsDateToTimeStamp(eventData?.startDate).toString(),
+      endDate: formateUtsDateToTimeStamp(eventData?.endDate).toString(),
+      media: eventData?.media?.map((e) => e),
+      eventCategories: values?.eventCategories?.map((e) => e?.value),
+      eventType: values?.eventType?.value,
+      eventPricingType: values?.eventPricingType?.value,
+      price: parseInt(values?.price) || undefined,
+      currency: values?.currency?.label || undefined,
+      placeLocation: values?.street
+        ? {
+            street: values?.street,
+          }
+        : undefined,
+      onlineMeetLink: values?.onlineMeetLink || undefined,
+    };
+    const api = eventId ? eventService.editEvent(eventId, body) : eventService.addEnevt(body);
+    api
+      .then(() => {
+        setOpenEventSheet(false);
+        setSearchParams({});
+        eventMutate();
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   return (
@@ -92,9 +128,10 @@ export default function EventDetailsForm({
               name="eventCategories"
               render={({ field }) => (
                 <MinaSelect
+                  label="Select Categoty"
                   isMulti
                   field={field as any}
-                  placeholder="Selct Categoty"
+                  placeholder="Select Categoty"
                   isLoading={eventCategoryloading}
                   options={categoryOptions}
                 />
@@ -103,26 +140,6 @@ export default function EventDetailsForm({
             <div className="flex justify-start">
               <Button className="w-fit" variant="tertiary">
                 + Add new category
-              </Button>
-            </div>
-          </div>
-          <div>
-            <FormField
-              key="eventSubCategory"
-              control={form.control}
-              name="eventSubCategory"
-              render={({ field }) => (
-                <MinaSelect
-                  isMulti
-                  field={field as any}
-                  placeholder="Selct Sub Category"
-                  options={subCategoryOptions}
-                />
-              )}
-            />
-            <div className="flex justify-start">
-              <Button className="w-fit" variant="tertiary">
-                + Add new sub category
               </Button>
             </div>
           </div>
@@ -193,8 +210,8 @@ export default function EventDetailsForm({
                 }}>
                 Back to Info
               </Button>
-              <Button type="submit" className="h-[48px] !w-44 ">
-                Next
+              <Button loading={isloading} type="submit" className="h-[48px] !w-44 ">
+                Add
               </Button>
             </div>
           </div>

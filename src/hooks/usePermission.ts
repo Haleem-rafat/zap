@@ -19,6 +19,9 @@ export enum EPermissionRole {
   OFFERS = 'Offers',
   PRODUCTS = 'products',
   USERS = 'users',
+  EVENTS = 'events',
+  GUESTS = 'guests',
+  PAYMENTMETHODS = 'paymentMethods',
 }
 
 export const usePermission = ({

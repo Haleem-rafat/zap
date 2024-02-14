@@ -62,7 +62,7 @@ export enum EAPI {
   // events
   EVENT = '/events/admin/events',
   EVENT_MEDIA_PRE_SIGNED_URL = '/events/admin/events/pre-signed-url',
-  EVENT_CATEGORY_PRE_SIGNED_URL = '/events/admin/events-categories/pre-signed-url',
+  EVENT_CATEGORY_PRE_SIGNED_URL = '/events/admin/event-categories/pre-signed-url',
   EVENT_CATEGORY = '/events/admin/event-categories',
   EVENT_SUB_CATEGORY = '/events/admin/event-categories/subcategories',
 

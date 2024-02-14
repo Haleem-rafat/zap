@@ -227,7 +227,9 @@ export default function OrdersList() {
                       <TableCell
                         className=" cursor-pointer"
                         onClick={() =>
-                          navigate(generatePath(ROUTES.ORDERS_DETAILS, { orderId: order?._id }))
+                          navigate(
+                            generatePath(ROUTES.SUPPLIES_ORDERS_DETAILS, { orderId: order?._id })
+                          )
                         }>
                         <FaEye size={20} />
                       </TableCell>

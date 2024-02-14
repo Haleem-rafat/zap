@@ -63,7 +63,7 @@ export default function StockReportTable() {
           </p>
         </div>
         <div>
-          <Button onClick={() => navigate(ROUTES.PRODUCT)}>View all products</Button>
+          <Button onClick={() => navigate(ROUTES.SUPPLIES_PRODUCT)}>View all products</Button>
         </div>
       </div>
 

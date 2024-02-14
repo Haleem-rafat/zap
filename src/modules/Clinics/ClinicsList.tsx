@@ -309,7 +309,11 @@ export default function ClinicsList() {
                       <TableCell
                         className="cursor-pointer"
                         onClick={() =>
-                          navigate(generatePath(ROUTES.CLINICS_DETAILS, { clinicsId: clinic?._id }))
+                          navigate(
+                            generatePath(ROUTES.SUPPLIES_CLINICS_DETAILS, {
+                              clinicsId: clinic?._id,
+                            })
+                          )
                         }>
                         <FaEye size={20} />
                       </TableCell>

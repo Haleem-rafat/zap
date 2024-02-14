@@ -31,7 +31,7 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               {mediaByType(index) === 'IMAGE' ? (
                 <img className="embla__slide__img" src={mediaByUrl(index)} alt="Your alt text" />
               ) : (
-                <video className="embla__slide__img" src={mediaByUrl(index)} muted />
+                <video className="embla__slide__img" src={mediaByUrl(index)} muted autoPlay />
               )}
             </div>
           ))}

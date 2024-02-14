@@ -85,7 +85,7 @@ export default function UserClincOwnerTable({
                     <TableCell
                       className="cursor-pointer"
                       onClick={() =>
-                        navigate(generatePath(ROUTES.USER_DETAILS, { userId: user?._id }))
+                        navigate(generatePath(ROUTES.SUPPLIES_USER_DETAILS, { userId: user?._id }))
                       }>
                       <FaEye size={20} />
                     </TableCell>

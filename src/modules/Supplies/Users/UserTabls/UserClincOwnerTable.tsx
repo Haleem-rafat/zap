@@ -10,6 +10,7 @@ import emtyState from '@assets/icons/emty-state.svg';
 import { IResponsePayload } from '@app/api/api-types';
 import moment from 'moment';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import ProductsListSkeleton from '../../Products/_Components/Products/ProductsListSkeleton';
 import {
   Table,
   TableBody,
@@ -18,7 +19,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
-import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
 import { Badge } from '@/shadecn/components/ui/badge';
 
 interface IClincOwnerTableProps {

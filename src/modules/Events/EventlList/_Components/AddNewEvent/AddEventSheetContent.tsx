@@ -5,34 +5,6 @@ import { KeyedMutator } from 'swr';
 import { IResponsePayload } from '@app/api/api-types';
 import EventInfoForm from './EventInfoForm';
 import EventDetailsForm from './EventDetailsForm';
-// {
-//   "presenterName": "string"
-//   "title": "string",
-//   "description": "string",
-//   "capacity": 0,
-//   "startDate": 0,
-//   "endDate": 0,
-//   "media": [
-//     {
-//       "type": "IMAGE",
-//       "url": "string"
-//     }
-//   ],
-
-//   "eventPricingType": "free",
-//   "price": 0,
-//   "currency": "string",
-
-//   "eventType": "virtual",
-//   "placeLocation": {
-//     "street": "string",
-//     "emirate": "Abu Dhabi",
-//     "buildingNumber": "string",
-//     "lat": 90,
-//     "lng": 180,
-//   },
-
-// }
 
 interface AddEventSheetContentProps {
   setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
@@ -53,8 +25,6 @@ export default function AddEventSheetContent({
   const nextStep = (): void => {
     setStep((prevIndex) => (prevIndex > 2 ? step : step + 1));
   };
-
-  console.log(eventData);
 
   const componentsSteps = [
     <EventInfoForm

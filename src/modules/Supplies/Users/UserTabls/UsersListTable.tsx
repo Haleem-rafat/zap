@@ -18,6 +18,7 @@ import { generatePath, useNavigate } from 'react-router-dom';
 import { ReactSVG } from 'react-svg';
 import { toast } from 'react-toastify';
 import { KeyedMutator } from 'swr';
+import ProductsListSkeleton from '../../Products/_Components/Products/ProductsListSkeleton';
 import { Textarea } from '@/shadecn/components/ui/textarea';
 import {
   Table,
@@ -36,7 +37,6 @@ import {
   SelectValue,
 } from '@/shadecn/components/ui/select';
 import { Badge } from '@/shadecn/components/ui/badge';
-import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface IClincOwnerTableProps {

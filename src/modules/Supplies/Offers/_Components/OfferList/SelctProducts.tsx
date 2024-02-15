@@ -1,32 +1,39 @@
-import { Button, MainAvatar, TostMessage } from '@UI/index';
-import { ICustomError } from '@app/api/api-types';
-import offersService from '@services/offers.service';
 import productService from '@services/product.service';
-import { IProductListItems } from '@servicesTypes/product.type';
-import { AxiosError } from 'axios';
-import classNames from 'classnames';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import useSWR from 'swr';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { useParams } from 'react-router-dom';
+import classNames from 'classnames';
+import { Button, MainAvatar, TostMessage } from '@UI/index';
+import { IProductListItems } from '@servicesTypes/product.type';
 import { toast } from 'react-toastify';
-import useSWR, { KeyedMutator } from 'swr';
-import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
-import CategoryListSkeleton from '@/modules/Products/_Components/Category/categoryListSkeleton';
+import offersService from '@services/offers.service';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import { useTranslation } from 'react-i18next';
+import { IOfferData } from '@servicesTypes/offer.types';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
+import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 
 interface ISelctProductsProps {
-  offerProductMutate: KeyedMutator<any>;
-  setOpenProductSheet: Dispatch<SetStateAction<boolean>>;
+  prevStep: () => void;
+  nextStep: () => void;
+  offerMutate: any;
+  offerData: IOfferData;
+  setOfferData: Dispatch<any>;
+  setOpenOfferSheet: Dispatch<SetStateAction<boolean>>;
 }
 
-export default function AddProductInOffer({
-  offerProductMutate,
-  setOpenProductSheet,
+export default function SelctProducts({
+  prevStep,
+  nextStep,
+  offerData,
+  offerMutate,
+  setOfferData,
+  setOpenOfferSheet,
 }: ISelctProductsProps): JSX.Element {
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
-  const { offerId } = useParams();
   const [productId, setProductId] = useState<string[]>([]);
   const [tabsStatus, setTabsStatus] = useState<string>('item');
   const [isloading, setIsloading] = useState(false);
@@ -56,14 +63,23 @@ export default function AddProductInOffer({
       return;
     }
     setIsloading(true);
+
     const body = {
+      name: offerData.name,
+      discount: +offerData?.discount,
+      discountType: offerData?.discountType?.value,
+      startDate: new Date(new Date(offerData?.startDate).toLocaleString().split('T')[0]).getTime(),
+      expiryDate: new Date(
+        new Date(offerData?.expiryDate).toLocaleString().split('T')[0]
+      ).getTime(),
       products: productId?.map((e) => e),
     };
     offersService
-      .addProductsInOfferDetails(offerId, body)
+      .addNewOffer(body)
       .then(() => {
-        offerProductMutate();
-        setOpenProductSheet(false);
+        offerMutate({ status: 'active' });
+        setOfferData(null);
+        setOpenOfferSheet(false);
       })
       .catch((error: AxiosError<ICustomError>) => {
         if (error.response?.data) {
@@ -75,6 +91,7 @@ export default function AddProductInOffer({
         setIsloading(false);
       });
   };
+
   const handleProductTabsChange = (newTabStatus: string) => {
     setIndexPage(1);
     setTabsStatus(newTabStatus);
@@ -148,27 +165,35 @@ export default function AddProductInOffer({
           {productloading && <CategoryListSkeleton />}
         </InfiniteScroll>
         <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
-          <div className="flex w-full justify-between">
-            <div className="flex-grow">
-              <Button
-                variant="tertiary"
-                type="button"
-                className="h-[48px]"
-                onClick={() => {
-                  setOpenProductSheet(false);
-                }}>
-                Cancel
-              </Button>
-            </div>
-            <div className="flex-grow">
-              <Button
-                loading={isloading}
-                type="submit"
-                className="h-[48px] "
-                onClick={() => handelOnSelect()}>
-                Submit
-              </Button>
-            </div>
+          <div>
+            <Button
+              variant="tertiary"
+              type="button"
+              className="h-[48px]"
+              onClick={() => {
+                setOpenOfferSheet(false);
+                setOfferData(null);
+              }}>
+              Cancel
+            </Button>
+          </div>
+          <div className="flex gap-5 ">
+            <Button
+              variant="secondary"
+              className="h-[48px] w-fit"
+              onClick={() => {
+                prevStep();
+                setOfferData(offerData);
+              }}>
+              Back to offer
+            </Button>
+            <Button
+              loading={isloading}
+              type="submit"
+              className="h-[48px] !w-44 "
+              onClick={() => handelOnSelect()}>
+              Submit
+            </Button>
           </div>
         </div>
       </div>

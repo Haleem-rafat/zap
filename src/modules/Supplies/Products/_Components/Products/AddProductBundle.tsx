@@ -2,7 +2,6 @@ import { Stepper } from '@UI/index';
 import { IResponsePayload } from '@app/api/api-types';
 import productService from '@services/product.service';
 import {
-  IItemProduct,
   IProductBundelStoredData,
   IProductListBundle,
   IProductListItems,
@@ -12,7 +11,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import useSWR, { KeyedMutator } from 'swr';
 import ProductBundleForm from './ProductBundleForm';
 import SelectProductBundle from './SelectProductBundle';
-import AdminFormSkeleton from '@/modules/Admins/_Components/AdminFormSkeleton';
+import AdminFormSkeleton from '@/modules/Management/Admins/_Components/AdminFormSkeleton';
 
 interface IAddProductBundleProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;

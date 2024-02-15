@@ -7,6 +7,7 @@ import { Dispatch, SetStateAction, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
+import AddOptionsForm from './AddOptionsForm';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -16,7 +17,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
-import AddOptionsForm from '@/modules/Products/_Components/Measure/AddOptionsForm';
 
 interface IMeasureFormProps {
   nextStep: () => void;

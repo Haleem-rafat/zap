@@ -8,7 +8,6 @@ import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import { Button, MainAvatar } from '@UI/index';
 import AddEventCategoryForm from './_Components/AddEventCategoryForm';
-import CategoryListSkeleton from '@/modules/Category/_Components/CategoryListSkeleton';
 import {
   Table,
   TableBody,
@@ -18,6 +17,7 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 
 export default function EventCategoryList() {
   const lang = i18n.language as 'en' | 'ar';

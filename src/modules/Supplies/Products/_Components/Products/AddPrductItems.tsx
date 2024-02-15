@@ -12,7 +12,7 @@ import productService from '@services/product.service';
 import MeasureForm from '../Measure/MeasureForm';
 import CategoryProduct from '../Category/Category';
 import ProductForm from './ProductForm';
-import AdminFormSkeleton from '@/modules/Admins/_Components/AdminFormSkeleton';
+import AdminFormSkeleton from '@/modules/Management/Admins/_Components/AdminFormSkeleton';
 
 interface IAddPrductItemsProps {
   setOpenProductSheet: Dispatch<SetStateAction<boolean>>;

@@ -4,33 +4,38 @@ import { createBrowserRouter } from 'react-router-dom';
 
 import { ProtectedRoute } from './protected-route';
 import App from '@/App';
+
+import SignIn from '@/modules/Auth/SignIn';
+import Verification from '@/modules/Auth/Verification';
 import ForgotPassword from '@/modules/Auth/ForgotPassword';
 import ResetYourPassword from '@/modules/Auth/ResetYourPassword';
-import SignIn from '@/modules/Auth/SignIn';
-import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
 
-import Admins from '@/modules/Admins/Admins';
-import Verification from '@/modules/Auth/Verification';
-import Category from '@/modules/Category/Category';
-import ClinicsList from '@/modules/Clinics/ClinicsList';
-import ClinicsDetails from '@/modules/Clinics/_View/ClinicsDetails';
-import Dashboard from '@/modules/Dashboard/Dashboard';
-import OffersList from '@/modules/Offers/OffersList';
-import OfferDetails from '@/modules/Offers/_View/OfferDetails';
-import OrdersList from '@/modules/Orders/OrdersList';
-import OrderDetails from '@/modules/Orders/_View/OrderDetails';
-import Products from '@/modules/Products/ProductsList';
-import ProductDetailsBundle from '@/modules/Products/_Components/_View/ProductDetailsBundle';
-import Roles from '@/modules/Roles/Roles';
-import Setting from '@/modules/Setting/Setting';
-import UsersList from '@/modules/Users/Users';
-import UsersDetails from '@/modules/Users/_Views/UsersDetails';
 import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
 import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
+
 import NoAcsess from '@/shared/Layouts/NoAcsess';
-import EvevntList from '@/modules/Events/EvevntList';
+import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
+
 import ErrorComponent from '@/shared/Layouts/ErrorComponent';
+
 import EventCategoryList from '@/modules/Events/Category/EventCategoryList';
+import Dashboard from '@/modules/Supplies/Dashboard/Dashboard';
+import UsersDetails from '@/modules/Supplies/Users/_Views/UsersDetails';
+import ClinicsList from '@/modules/Supplies/Clinics/ClinicsList';
+import EvevntList from '@/modules/Events/EventlList/EvevntList';
+import OfferDetails from '@/modules/Supplies/Offers/_View/OfferDetails';
+import OffersList from '@/modules/Supplies/Offers/OffersList';
+import ProductDetailsBundle from '@/modules/Supplies/Products/_Components/_View/ProductDetailsBundle';
+import Products from '@/modules/Supplies/Products/ProductsList';
+import Category from '@/modules/Supplies/Category/Category';
+import OrderDetails from '@/modules/Supplies/Orders/_View/OrderDetails';
+import OrdersList from '@/modules/Supplies/Orders/OrdersList';
+import ClinicsDetails from '@/modules/Supplies/Clinics/_View/ClinicsDetails';
+
+import Admins from '@/modules/Management/Admins/Admins';
+import Roles from '@/modules/Management/Roles/Roles';
+import Setting from '@/modules/Management/Setting/Setting';
+import Users from '@/modules/Supplies/Users/Users';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -73,7 +78,7 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.SUPPLIES_USERS,
-        element: <UsersList />,
+        element: <Users />,
       },
       {
         path: ROUTES.SUPPLIES_USER_DETAILS,

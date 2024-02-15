@@ -12,7 +12,7 @@ import productService from '@services/product.service';
 import { IProductListBundle } from '@servicesTypes/product.type';
 import ProductsSheerContent from '../Products/ProductsSheerContent';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
-import MainSkeleton from '@/modules/Offers/_Components/ProductsInOfferDetails/MainSkeleton';
+import MainSkeleton from '@/modules/Supplies/Offers/_Components/ProductsInOfferDetails/MainSkeleton';
 
 export default function ProductDetailsBundle() {
   const lang = i18n.language as 'en' | 'ar';

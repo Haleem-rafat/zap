@@ -14,7 +14,7 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import useSWR, { KeyedMutator } from 'swr';
-import CategoryListSkeleton from '@/modules/Products/_Components/Category/categoryListSkeleton';
+import CategoryListSkeleton from '../Category/categoryListSkeleton';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 interface ISelctProductsProps {

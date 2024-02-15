@@ -19,6 +19,7 @@ import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import moment from 'moment';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import ProductsListSkeleton from '../../Products/_Components/Products/ProductsListSkeleton';
 import {
   Table,
   TableBody,
@@ -35,7 +36,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shadecn/components/ui/select';
-import ProductsListSkeleton from '@/modules/Products/_Components/Products/ProductsListSkeleton';
 import { TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import { Textarea } from '@/shadecn/components/ui/textarea';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';

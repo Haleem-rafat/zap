@@ -32,6 +32,8 @@ export default function MainIMediaListUpload({
   const [isLoading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState(13);
   const [filePreviews, setFilePreviews] = useState([]);
+  console.log(media);
+  console.log(filePreviews);
 
   useEffect(() => {
     if (field?.value) {
@@ -43,6 +45,9 @@ export default function MainIMediaListUpload({
   useEffect(() => {
     field?.onChange(media);
   }, [media]);
+
+  console.log(media);
+  console.log(filePreviews);
 
   const { getRootProps, getInputProps, open } = useDropzone({
     accept: {
@@ -109,14 +114,17 @@ export default function MainIMediaListUpload({
   };
 
   const deleteFilePreview = (index) => {
+    // Create copies of filePreviews and media arrays
     const newFilePreviews = [...filePreviews];
-    newFilePreviews.splice(index, 1);
-    setFilePreviews(newFilePreviews);
-    setMedia(field?.value);
+    const newMedia = [...media];
 
-    const newCloudURLs = [...media];
-    newCloudURLs.splice(index, 1);
-    setMedia(newCloudURLs);
+    // Remove the item at the specified index from both arrays
+    newFilePreviews.splice(index, 1);
+    newMedia.splice(index, 1);
+
+    // Update both states with the new arrays
+    setFilePreviews(newFilePreviews);
+    setMedia(newMedia);
   };
 
   useEffect(() => {
@@ -129,7 +137,7 @@ export default function MainIMediaListUpload({
   }, [isLoading]);
 
   return (
-    <div>
+    <FormItem className={cn({ 'pointer-events-none opacity-50': disabled })}>
       <div>
         {isLoading ? (
           <div className="flex h-[160px] w-full animate-pulse cursor-wait items-center justify-center rounded-lg border border-placeholder  ">
@@ -189,6 +197,7 @@ export default function MainIMediaListUpload({
         )}
       </div>
       <p className="text-[0.8rem] font-medium text-red-500">{fileRejections}</p>
-    </div>
+      <FormMessage />
+    </FormItem>
   );
 }

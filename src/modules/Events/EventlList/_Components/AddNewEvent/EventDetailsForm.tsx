@@ -1,7 +1,7 @@
 import { Button, MinaSelect, TostMessage } from '@UI/index';
 import eventService from '@services/event.service';
 import productService from '@services/product.service';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import useSWR, { KeyedMutator } from 'swr';
 import { IEventCategoryForm } from '@servicesTypes/event.types';
@@ -79,6 +79,19 @@ export default function EventDetailsForm({
       label: eventCategory?.name,
       value: eventCategory?._id,
     }));
+
+  useEffect(() => {
+    form.setValue(
+      'eventCategories',
+      eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label }))
+    );
+    form.setValue('eventPricingType', eventData?.eventPricingType?.);
+    form.setValue('description', eventData?.description);
+    form.setValue('capacity', eventData?.capacity);
+    form.setValue('startDate', eventData?.startDate);
+    form.setValue('endDate', eventData?.endDate);
+    form.setValue('media', eventData?.media);
+  }, [eventId, eventData]);
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);

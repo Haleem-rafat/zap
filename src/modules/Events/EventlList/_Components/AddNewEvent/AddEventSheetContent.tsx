@@ -101,17 +101,10 @@ export default function AddEventSheetContent({
 
   if (eventDetailLoading && !eventDetail) return <AdminFormSkeleton />;
 
-  const renderContent = () => {
-    if (eventId && eventDetail) {
-      return componentsSteps[step] ?? componentsSteps[0];
-    } else {
-      return <AdminFormSkeleton />;
-    }
-  };
   return (
     <div className="h-[calc(100vh] mt-6 overflow-hidden">
       <Stepper active={step} stepperDate={stepperDate} />
-      <div className="h-[calc(100vh-100px)]">{renderContent()}</div>
+      <div className="h-[calc(100vh-100px)]">{componentsSteps[step] ?? componentsSteps[0]}</div>
     </div>
   );
 }

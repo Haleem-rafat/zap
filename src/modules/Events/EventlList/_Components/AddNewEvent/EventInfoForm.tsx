@@ -42,7 +42,7 @@ export default function EventInfoForm({
       capacity: eventData?.capacity || undefined,
       startDate: eventData?.startDate || '',
       endDate: eventData?.endDate || '',
-      media: eventData?.media || [],
+      media: eventData?.media || null,
     },
   });
 
@@ -53,14 +53,8 @@ export default function EventInfoForm({
     form.setValue('capacity', eventData?.capacity);
     form.setValue('startDate', eventData?.startDate);
     form.setValue('endDate', eventData?.endDate);
-    form.setValue(
-      'media',
-      eventData?.media?.map((e) => ({ type: e?.type, url: e?.url }))
-    );
+    form.setValue('media', eventData?.media);
   }, [eventId, eventData]);
-
-  console.log(form.formState);
-  console.log(eventData?.media);
 
   const handelOnSubmit = (values) => {
     setEventData({ ...eventData, ...values });

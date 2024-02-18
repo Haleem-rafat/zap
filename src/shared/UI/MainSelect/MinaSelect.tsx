@@ -21,6 +21,7 @@ interface IMinaSelectProps {
   validationRules?: any;
   isLoading?: boolean;
   disabled?: boolean;
+  withFormMessage?: boolean;
   [x: string]: unknown;
 }
 
@@ -41,6 +42,7 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
   isLoading,
   validationRules,
   disabled,
+  withFormMessage,
   ...inputProps
 }) => {
   const [value, setValue] = useState<IOption | IOption[]>(field?.value ?? null);
@@ -89,7 +91,7 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
           {...inputProps}
         />
       </FormControl>
-      {/* <FormMessage /> */}
+      {withFormMessage && <FormMessage />}
     </FormItem>
   );
 };

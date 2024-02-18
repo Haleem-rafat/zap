@@ -1,15 +1,18 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { EmblaOptionsType } from 'embla-carousel';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { media } from '@servicesTypes/event.types';
 import './EmblaCarousel.css';
+import PopOverMenuEvent from '../PopOverMenuEvent';
 import { DotButton, useDotButton } from './EmblaCarouselDotButton';
 
 type PropType = {
   slides: number[];
   options?: EmblaOptionsType;
   images: media[];
+  eventId?: string;
+  setOpenEventSheet?: Dispatch<SetStateAction<boolean>>;
 };
 
 const EmblaCarousel: React.FC<PropType> = (props) => {
@@ -28,6 +31,7 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               <div className="embla__slide__number">
                 <span>{index + 1}</span>
               </div>
+              <div className="absolute h-full w-full bg-gradient-to-b from-black/60"></div>
               {mediaByType(index) === 'IMAGE' ? (
                 <img className="embla__slide__img" src={mediaByUrl(index)} alt="Your alt text" />
               ) : (
@@ -35,6 +39,9 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               )}
             </div>
           ))}
+        </div>
+        <div className="absolute  right-2 top-2">
+          <PopOverMenuEvent eventId={props.eventId} setOpenEventSheet={props.setOpenEventSheet} />
         </div>
       </div>
       <div className="embla__dots ">

@@ -44,8 +44,6 @@ export default function MainIMediaListUpload({
     field?.onChange(media);
   }, [media]);
 
-  console.log(field?.value);
-
   const { getRootProps, getInputProps, open } = useDropzone({
     accept: {
       'image/png': ['.png'],

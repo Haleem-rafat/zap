@@ -117,7 +117,6 @@ export default function AddProductBundle({
         return componentsSteps[step] ?? componentsSteps[0];
       }
     }
-
     return <AdminFormSkeleton />;
   };
 

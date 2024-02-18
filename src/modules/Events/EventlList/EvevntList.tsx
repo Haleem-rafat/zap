@@ -1,9 +1,10 @@
 import eventService from '@services/event.service';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import useSWR from 'swr';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Button } from '@UI/index';
 import { IEvantList } from '@servicesTypes/event.types';
+import { useSearchParams } from 'react-router-dom';
 import AddEventSheetContent from './_Components/AddNewEvent/AddEventSheetContent';
 import Eventcard from './_Components/EventCard';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
@@ -11,6 +12,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/componen
 
 export default function EvevntList() {
   const [openEventSheet, setOpenEventSheet] = useState(false);
+  const [, setSearchParams] = useSearchParams();
+
   const [indexPage, setIndexPage] = useState<number>(1);
 
   const fetchList = () => {
@@ -34,7 +37,10 @@ export default function EvevntList() {
     setIndexPage,
     eventloading
   );
-  console.log(dataList);
+
+  useEffect(() => {
+    !openEventSheet && setSearchParams({});
+  }, [openEventSheet]);
 
   return (
     <div className="relative">
@@ -50,6 +56,7 @@ export default function EvevntList() {
         {(dataList as IEvantList[])?.map((e) => (
           <Eventcard
             key={e?._id}
+            eventId={e?._id}
             images={e?.media}
             title={e?.title}
             startDate={e?.startDate}
@@ -61,6 +68,8 @@ export default function EvevntList() {
             capacity={e?.capacity}
             price={`${e?.price} ${'AED'}`}
             placeLocation={e?.placeLocation?.street}
+            eventMutate={eventMutate}
+            setOpenEventSheet={setOpenEventSheet}
           />
         ))}
       </div>

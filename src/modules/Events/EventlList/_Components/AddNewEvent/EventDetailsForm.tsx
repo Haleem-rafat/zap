@@ -11,6 +11,7 @@ import { ICustomError, IResponsePayload } from '@app/api/api-types';
 import { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
 import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -44,9 +45,12 @@ export default function EventDetailsForm({
 
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
-  const form = useForm({});
+  const form = useForm({
+    resolver: yupResolver(eventService.eventDetailsFormFieldsSchemas),
+  });
   const eventPricingType = form.watch('eventPricingType');
   const eventType = form.watch('eventType');
+
   const {
     data: currenieOptions,
     isLoading: currenieloading,
@@ -130,10 +134,11 @@ export default function EventDetailsForm({
                 <MinaSelect
                   label="Select Categoty"
                   isMulti
-                  field={field as any}
+                  field={{ ...field }}
                   placeholder="Select Categoty"
                   isLoading={eventCategoryloading}
                   options={categoryOptions}
+                  withFormMessage
                 />
               )}
             />

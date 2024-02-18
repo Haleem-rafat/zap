@@ -6,10 +6,14 @@ import { HiOutlineDesktopComputer } from 'react-icons/hi';
 import { IoCalendarOutline, IoLocationOutline } from 'react-icons/io5';
 import { PiUsersBold } from 'react-icons/pi';
 import { TbPresentationAnalytics } from 'react-icons/tb';
+import { IResponsePayload } from '@app/api/api-types';
+import { KeyedMutator } from 'swr';
+import { Dispatch, SetStateAction } from 'react';
 import EmblaCarousel from './Carousel/EmblaCarousel';
 
 interface EventcardProps {
   images: media[];
+  eventId: string;
   title: string;
   startDate: string;
   endDate: string;
@@ -20,10 +24,13 @@ interface EventcardProps {
   capacity: number;
   placeLocation: string;
   price: string;
+  eventMutate: KeyedMutator<IResponsePayload<any[]>>;
+  setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
 }
 
 export default function Eventcard({
   images,
+  eventId,
   title,
   startDate,
   endDate,
@@ -34,6 +41,7 @@ export default function Eventcard({
   capacity,
   placeLocation,
   price,
+  setOpenEventSheet,
 }: EventcardProps): JSX.Element {
   const OPTIONS: EmblaOptionsType = { dragFree: true, containScroll: 'trimSnaps' };
   const SLIDE_COUNT = images?.length || 0;
@@ -43,7 +51,13 @@ export default function Eventcard({
   return (
     <div className=" mx-auto min-h-[347px] w-full  overflow-hidden rounded-xl shadow">
       <div className="">
-        <EmblaCarousel slides={SLIDES} options={OPTIONS} images={images} />
+        <EmblaCarousel
+          slides={SLIDES}
+          options={OPTIONS}
+          images={images}
+          eventId={eventId}
+          setOpenEventSheet={setOpenEventSheet}
+        />
       </div>
       <div className="px-2">
         <div className="pt-2 font-medium">{truncateString(title, 44)}</div>

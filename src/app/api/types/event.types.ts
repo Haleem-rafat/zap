@@ -39,8 +39,8 @@ export interface EventCategory {
 }
 
 export interface IEventCategoryForm {
-  startDate: number;
-  endDate: number;
+  startDate: string;
+  endDate: string;
   eventCategories: IOptions[];
   title: string;
   description: string;
@@ -62,4 +62,42 @@ export interface Medum {
 export interface IOptions {
   label: string;
   value: string;
+}
+
+export interface IEvantById {
+  _id: string;
+  createdBy: CreatedBy;
+  title: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  eventType: string;
+  media: Medum[];
+  capacity: number;
+  eventPricingType: string;
+  presenterName: string;
+  eventCategories: EventCategory[];
+  onlineMeetLink: string;
+  isOverdued: boolean;
+  price: number;
+  currency: string;
+  street;
+}
+
+export interface CreatedBy {
+  _id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+}
+
+export interface Medum {
+  type: string;
+  url: string;
+}
+
+export interface EventCategory {
+  _id: string;
+  name: string;
+  pictureUrl: string;
 }

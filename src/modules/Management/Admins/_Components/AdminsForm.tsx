@@ -264,6 +264,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
                   placeholder="Select role"
                   options={roleOptions}
                   isLoading={roleIsloading}
+                  withFormMessage
                 />
               )}
             />

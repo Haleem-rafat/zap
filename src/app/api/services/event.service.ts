@@ -9,6 +9,10 @@ class eventService {
     const { data } = await api.get(EAPI.EVENT, { params });
     return data;
   }
+  public async eventDetails(eventId): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(`${EAPI.EVENT}/${eventId}`);
+    return data;
+  }
   public async addEnevt(body) {
     const { data } = await api.post(EAPI.EVENT, body);
     return data;
@@ -76,17 +80,60 @@ class eventService {
     capacity: Yup.number().required('Capacity can not be empty'),
     startDate: Yup.string().trim().required('Start date can not be empty'),
     endDate: Yup.string().trim().required('End date can not be empty'),
-    media: Yup.array().required('Media can not be empty'),
+    media: Yup.array()
+      .of(
+        Yup.object().shape({
+          type: Yup.string(),
+          url: Yup.string(),
+        })
+      )
+      .required('Media can not be empty'),
   });
   public eventDetailsFormFieldsSchemas = Yup.object().shape({
-    eventCategories: Yup.array().required('Media can not be empty'),
-    media: Yup.array().required('Media can not be empty'),
-    eventPricingType: Yup.string().trim().required('Presenter name can not be empty'),
-    price: Yup.string().trim().required('Title can not be empty'),
-    currency: Yup.string().trim().required('description can not be empty'),
-    eventType: Yup.number().required('Capacity can not be empty'),
-    street: Yup.string().trim().required('Start date can not be empty'),
-    onlineMeetLink: Yup.string().trim().required('End date can not be empty'),
+    eventCategories: Yup.array().required('Categories can not be empty'),
+    eventPricingType: Yup.object()
+      .shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+      .required('Presenter name can not be empty'),
+    price: Yup.number().when('eventPricingType', (eventPricingType, schema) => {
+      if (eventPricingType?.[0]?.value === 'paid') {
+        return schema.required('price can not be empt');
+      } else {
+        return schema.notRequired();
+      }
+    }),
+    currency: Yup.object().when('eventPricingType', (eventPricingType, schema) => {
+      if (eventPricingType?.[0]?.value === 'paid') {
+        return schema.required('currency can not be empty');
+      } else {
+        return schema.notRequired();
+      }
+    }),
+
+    eventType: Yup.object()
+      .shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+      .required('Event type can not be empty'),
+    street: Yup.string().when('eventType', (eventType, schema) => {
+      if (eventType?.[0]?.value === 'offline') {
+        return schema.required('Street can not be empty');
+      } else {
+        return schema.notRequired();
+      }
+    }),
+    onlineMeetLink: Yup.string().when('eventType', (eventType, schema) => {
+      if (eventType?.[0]?.value === 'virtual') {
+        return schema
+          .required('On line meetLink can not be empty')
+          .matches(/^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/, 'You must write URL');
+      } else {
+        return schema.notRequired();
+      }
+    }),
   });
   /* API SCHEMAS */
   public addEventCategorySchema = Yup.object().shape({

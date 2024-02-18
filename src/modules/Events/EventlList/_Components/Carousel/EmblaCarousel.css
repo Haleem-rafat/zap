@@ -3,11 +3,11 @@
   --slide-size: 100%;
   --slide-height: 173px;
 }
-.embla__viewport {
+/* .embla__viewport {
   overflow: hidden;
-}
+} */
 .embla__container {
-  backface-visibility: hidden;
+  /* backface-visibility: hidden; */
   display: flex;
   touch-action: pan-y;
   margin-left: calc(var(--slide-spacing) * -1);

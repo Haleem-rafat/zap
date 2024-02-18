@@ -1,11 +1,12 @@
 import { Button, MainDatePicker } from '@UI/index';
 import eventService from '@services/event.service';
-import React, { Dispatch, SetStateAction } from 'react';
+import React, { Dispatch, SetStateAction, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
 import productService from '@services/product.service';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { IEventCategoryForm } from '@servicesTypes/event.types';
+import { useSearchParams } from 'react-router-dom';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -30,8 +31,10 @@ export default function EventInfoForm({
   setEventData,
   setOpenEventSheet,
 }: EventInfoFormProps) {
+  const [searchParams] = useSearchParams();
+  const eventId = searchParams.get('eventId');
   const form = useForm({
-    // resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
+    resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
     defaultValues: {
       presenterName: eventData?.presenterName || '',
       title: eventData?.title || '',
@@ -39,11 +42,28 @@ export default function EventInfoForm({
       capacity: eventData?.capacity || undefined,
       startDate: eventData?.startDate || '',
       endDate: eventData?.endDate || '',
-      media: eventData?.media || '',
+      media: eventData?.media || [],
     },
   });
+
+  useEffect(() => {
+    form.setValue('presenterName', eventData?.presenterName);
+    form.setValue('title', eventData?.title);
+    form.setValue('description', eventData?.description);
+    form.setValue('capacity', eventData?.capacity);
+    form.setValue('startDate', eventData?.startDate);
+    form.setValue('endDate', eventData?.endDate);
+    form.setValue(
+      'media',
+      eventData?.media?.map((e) => ({ type: e?.type, url: e?.url }))
+    );
+  }, [eventId, eventData]);
+
+  console.log(form.formState);
+  console.log(eventData?.media);
+
   const handelOnSubmit = (values) => {
-    setEventData(values);
+    setEventData({ ...eventData, ...values });
     nextStep();
   };
 

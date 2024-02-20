@@ -40,7 +40,7 @@ export default function ProductForm({
     isLoading: currenieloading,
     mutate: currenieMutate,
   } = useSWR(['get-all-currenie'], () =>
-    productService.getAllCurrenie().then((data) => data?.payload.data)
+    productService.getAllCurrencies().then((data) => data?.payload.data)
   );
 
   const currencyOptions = currenieOptions?.map((currency) => ({

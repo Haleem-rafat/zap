@@ -1,17 +1,19 @@
-import { Button, MinaSelect, TostMessage } from '@UI/index';
-import eventService from '@services/event.service';
-import productService from '@services/product.service';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import useSWR, { KeyedMutator } from 'swr';
-import { IEventCategoryForm } from '@servicesTypes/event.types';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ICustomError, IResponsePayload } from '@app/api/api-types';
-import { AxiosError } from 'axios';
 import { toast } from 'react-toastify';
-import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
+
+import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { AxiosError } from 'axios';
+import { ICustomError, IResponsePayload } from '@app/api/api-types';
+import eventService from '@services/event.service';
+import productService from '@services/product.service';
+import { IEventCategoryForm } from '@servicesTypes/event.types';
+import useSWR, { KeyedMutator } from 'swr';
+
+import { Button, MainModal, MinaSelect, TostMessage } from '@UI/index';
+import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -21,6 +23,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
+import AddEventCategoryForm from '@/modules/Events/Category/_Components/AddEventCategoryForm';
 
 interface EventDetailsFormProps {
   nextStep: () => void;
@@ -31,39 +34,37 @@ interface EventDetailsFormProps {
   setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
 }
 export default function EventDetailsForm({
-  nextStep,
   prevStep,
   eventData,
   eventMutate,
   setEventData,
   setOpenEventSheet,
 }: EventDetailsFormProps) {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { i18n } = useTranslation();
+  const lang = i18n.language as 'en' | 'ar';
 
+  const [openAddGategoryEvent, setOpenAddGategoryEvent] = useState(false);
+
+  const [searchParams, setSearchParams] = useSearchParams();
   const eventId = searchParams.get('eventId');
   const [isloading, setIsLoading] = useState(false);
 
-  const { i18n } = useTranslation();
-  const lang = i18n.language as 'en' | 'ar';
   const form = useForm({
     resolver: yupResolver(eventService.eventDetailsFormFieldsSchemas),
   });
   const eventPricingType = form.watch('eventPricingType');
   const eventType = form.watch('eventType');
 
-  const {
-    data: currenieOptions,
-    isLoading: currenieloading,
-    mutate: currenieMutate,
-  } = useSWR(['get-all-currenie'], () =>
-    productService.getAllCurrenie().then((data) => data?.payload.data)
+  const { data: currenieOptions, isLoading: currenieloading } = useSWR(['get-all-currencies'], () =>
+    productService.getAllCurrencies().then((data) => data?.payload?.data)
   );
+
   const {
     data: eventCategoryOptions,
     isLoading: eventCategoryloading,
     mutate: eventCategoryMutate,
   } = useSWR(['get-all-eventCategory'], () =>
-    eventService.eventCategory().then((data) => data?.payload.data)
+    eventService.eventCategory().then((data) => data?.payload?.data)
   );
 
   const currencyOptions =
@@ -74,24 +75,35 @@ export default function EventDetailsForm({
     }));
 
   const categoryOptions =
-    eventCategoryOptions &&
+    eventCategoryOptions?.length &&
     eventCategoryOptions?.map((eventCategory) => ({
       label: eventCategory?.name,
       value: eventCategory?._id,
     }));
 
   useEffect(() => {
-    form.setValue(
-      'eventCategories',
-      eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label }))
-    );
-    form.setValue('eventPricingType', eventData?.eventPricingType?.);
-    form.setValue('description', eventData?.description);
-    form.setValue('capacity', eventData?.capacity);
-    form.setValue('startDate', eventData?.startDate);
-    form.setValue('endDate', eventData?.endDate);
-    form.setValue('media', eventData?.media);
-  }, [eventId, eventData]);
+    if (eventId) {
+      form.setValue(
+        'eventCategories',
+        eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label })) || undefined
+      );
+      form.setValue('eventPricingType', {
+        label: eventData?.eventPricingType?.value,
+        value: eventData?.eventPricingType?.value,
+      });
+      form.setValue('price', eventData?.price);
+      form.setValue('currency', {
+        label: eventData?.currency?.label,
+        value: eventData?.currency?.label,
+      });
+      form.setValue('eventType', {
+        label: eventData?.eventType?.value,
+        value: eventData?.eventType?.value,
+      });
+      form.setValue('onlineMeetLink', eventData?.onlineMeetLink);
+      form.setValue('street', eventData?.street);
+    }
+  }, []);
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);
@@ -156,7 +168,10 @@ export default function EventDetailsForm({
               )}
             />
             <div className="flex justify-start">
-              <Button className="w-fit" variant="tertiary">
+              <Button
+                onClick={() => setOpenAddGategoryEvent(true)}
+                className="w-fit"
+                variant="tertiary">
                 + Add new category
               </Button>
             </div>
@@ -229,12 +244,19 @@ export default function EventDetailsForm({
                 Back to Info
               </Button>
               <Button loading={isloading} type="submit" className="h-[48px] !w-44 ">
-                Add
+                {eventId ? 'Edit' : 'Add'}
               </Button>
             </div>
           </div>
         </form>
       </Form>
+      <MainModal open={openAddGategoryEvent} onOpenChange={() => setOpenAddGategoryEvent(false)}>
+        <AddEventCategoryForm
+          isModal
+          categoryMutate={eventCategoryMutate}
+          setOpenAddGategoryEvent={setOpenAddGategoryEvent}
+        />
+      </MainModal>
     </div>
   );
 }

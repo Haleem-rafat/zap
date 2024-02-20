@@ -8,9 +8,10 @@ import { BiCloudUpload } from 'react-icons/bi';
 import { BsFillTrash3Fill } from 'react-icons/bs';
 import TostMessage from '@UI/Toast/TostMessage';
 import { toast } from 'react-toastify';
+import { truncateString } from '@app/utils/truncateString';
 import { cn } from '@/shadecn/lib/utils';
 import { Progress } from '@/shadecn/components/ui/progress';
-import { FormItem, FormLabel, FormMessage } from '@/shadecn/components/ui/form';
+import { FormItem, FormMessage } from '@/shadecn/components/ui/form';
 
 interface MainIMediaListUploadProps {
   hint?: string;
@@ -32,22 +33,17 @@ export default function MainIMediaListUpload({
   const [isLoading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState(13);
   const [filePreviews, setFilePreviews] = useState([]);
-  console.log(media);
-  console.log(filePreviews);
 
   useEffect(() => {
     if (field?.value) {
       setFilePreviews(field?.value);
       setMedia(field?.value);
     }
-  }, []);
+  }, [field?.value?.length >= 0]);
 
   useEffect(() => {
     field?.onChange(media);
   }, [media]);
-
-  console.log(media);
-  console.log(filePreviews);
 
   const { getRootProps, getInputProps, open } = useDropzone({
     accept: {
@@ -79,9 +75,7 @@ export default function MainIMediaListUpload({
         const cloudURL = await api(file);
         return cloudURL;
       });
-
       const cloudURLArray = await Promise.all(cloudURLPromises);
-
       const filePreviewPromises = acceptedFiles.map(
         async (file) =>
           new Promise((resolve) => {
@@ -95,14 +89,12 @@ export default function MainIMediaListUpload({
           })
       );
       const filePreviewArray = await Promise.all(filePreviewPromises);
-      setFilePreviews((prevFilePreviews) => [...prevFilePreviews, ...filePreviewArray]);
-
       const mediaList = acceptedFiles.map((file, index) => ({
         type: file.type.startsWith('image') ? 'IMAGE' : 'VIDEO',
         url: cloudURLArray[index],
       }));
-      console.log(mediaList);
 
+      setFilePreviews((prevFilePreviews) => [...prevFilePreviews, ...mediaList]);
       setMedia((prevmediaList) => [...prevmediaList, ...mediaList]);
     } catch (error) {
       const errorList = [error.response?.data?.localizedMessage[lang]] || ["Something went wrong'"];
@@ -153,7 +145,12 @@ export default function MainIMediaListUpload({
               <div
                 key={index}
                 className="my-1 flex  items-center justify-between gap-y-1 rounded-lg bg-gray-100 px-4 py-1">
-                <p>{preview?.name || `Attachments ${index + 1}`}</p>
+                <a href={preview?.url} target="_blank" rel="noreferrer">
+                  <p>
+                    {`${truncateString(preview?.url, 30)} - ${preview?.type}` ||
+                      `Attachments ${index + 1}`}
+                  </p>
+                </a>
                 <button type="button" onClick={() => deleteFilePreview(index)}>
                   <BsFillTrash3Fill size={20} className="text-red-500" />
                 </button>

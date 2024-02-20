@@ -5,14 +5,18 @@ import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Button } from '@UI/index';
 import { IEvantList } from '@servicesTypes/event.types';
 import { useSearchParams } from 'react-router-dom';
+import InfiniteScroll from 'react-infinite-scroll-component';
 import AddEventSheetContent from './_Components/AddNewEvent/AddEventSheetContent';
 import Eventcard from './_Components/EventCard';
+import EventCardSkeleton from './_Components/EventCardSkeleton';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 
 export default function EvevntList() {
   const [openEventSheet, setOpenEventSheet] = useState(false);
-  const [, setSearchParams] = useSearchParams();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const eventId = searchParams.get('eventId');
 
   const [indexPage, setIndexPage] = useState<number>(1);
 
@@ -44,7 +48,7 @@ export default function EvevntList() {
 
   return (
     <div className="relative">
-      {false && <ThreeDotsLoader />}
+      {eventloading && <ThreeDotsLoader />}
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Event List</h1>
         <div>
@@ -52,32 +56,43 @@ export default function EvevntList() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-        {(dataList as IEvantList[])?.map((e) => (
-          <Eventcard
-            key={e?._id}
-            eventId={e?._id}
-            images={e?.media}
-            title={e?.title}
-            startDate={e?.startDate}
-            endDate={e?.endDate}
-            description={e?.description}
-            eventType={e?.eventType}
-            eventPricingType={e?.eventPricingType}
-            presenterName={e?.presenterName}
-            capacity={e?.capacity}
-            price={`${e?.price} ${'AED'}`}
-            placeLocation={e?.placeLocation?.street}
-            eventMutate={eventMutate}
-            setOpenEventSheet={setOpenEventSheet}
-          />
-        ))}
+      <div id="scrollableDiv" style={{ height: 'calc(100vh - 250px)', overflow: 'auto' }}>
+        <InfiniteScroll
+          dataLength={dataList?.length || 0}
+          next={handleLoadMore}
+          hasMore={hasMore}
+          loader={<EventCardSkeleton />}
+          scrollableTarget="scrollableDiv">
+          <div className="mx-auto grid grid-cols-1 gap-5 pb-3 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {(dataList as IEvantList[])?.map((e) => (
+              <Eventcard
+                key={e?._id}
+                eventId={e?._id}
+                images={e?.media}
+                title={e?.title}
+                startDate={e?.startDate}
+                endDate={e?.endDate}
+                description={e?.description}
+                eventType={e?.eventType}
+                eventPricingType={e?.eventPricingType}
+                presenterName={e?.presenterName}
+                capacity={e?.capacity}
+                price={`${e?.price} ${'AED'}`}
+                placeLocation={e?.placeLocation?.street}
+                eventMutate={eventMutate}
+                setOpenEventSheet={setOpenEventSheet}
+              />
+            ))}
+          </div>
+
+          {eventloading && <EventCardSkeleton />}
+        </InfiniteScroll>
       </div>
 
       <Sheet open={openEventSheet} onOpenChange={() => setOpenEventSheet(false)}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Add new Event</SheetTitle>
+            <SheetTitle>{eventId ? 'Edit new Event' : 'Add new Event'}</SheetTitle>
             <AddEventSheetContent eventMutate={eventMutate} setOpenEventSheet={setOpenEventSheet} />
           </SheetHeader>
         </SheetContent>

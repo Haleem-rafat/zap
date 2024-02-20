@@ -1,12 +1,11 @@
-import { Button, MainDatePicker } from '@UI/index';
-import eventService from '@services/event.service';
-import React, { Dispatch, SetStateAction, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
-import productService from '@services/product.service';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { IEventCategoryForm } from '@servicesTypes/event.types';
+import { Dispatch, SetStateAction, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import eventService from '@services/event.service';
+import { IEventCategoryForm } from '@servicesTypes/event.types';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { Button, MainDatePicker } from '@UI/index';
+import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -34,12 +33,12 @@ export default function EventInfoForm({
   const [searchParams] = useSearchParams();
   const eventId = searchParams.get('eventId');
   const form = useForm({
-    resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
+    // resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
     defaultValues: {
       presenterName: eventData?.presenterName || '',
       title: eventData?.title || '',
       description: eventData?.description || '',
-      capacity: eventData?.capacity || undefined,
+      capacity: eventData?.capacity || 0,
       startDate: eventData?.startDate || '',
       endDate: eventData?.endDate || '',
       media: eventData?.media || null,
@@ -54,7 +53,7 @@ export default function EventInfoForm({
     form.setValue('startDate', eventData?.startDate);
     form.setValue('endDate', eventData?.endDate);
     form.setValue('media', eventData?.media);
-  }, [eventId, eventData]);
+  }, []);
 
   const handelOnSubmit = (values) => {
     setEventData({ ...eventData, ...values });

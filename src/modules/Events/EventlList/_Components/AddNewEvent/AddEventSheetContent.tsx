@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { IEvantById, IEventCategoryForm } from '@servicesTypes/event.types';
 import useSWR, { KeyedMutator } from 'swr';
 import { IResponsePayload } from '@app/api/api-types';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import eventService from '@services/event.service';
 import EventInfoForm from './EventInfoForm';
 import EventDetailsForm from './EventDetailsForm';

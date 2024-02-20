@@ -2,7 +2,7 @@ import { ThreeDots } from 'react-loader-spinner';
 
 export default function ThreeDotsLoader() {
   return (
-    <div className="absolute z-10 h-full w-full animate-pulse overflow-hidden bg-white/60 ">
+    <div className="absolute z-10 h-full w-full animate-pulse overflow-hidden bg-white/30 ">
       <div
         className=" absolute"
         style={{

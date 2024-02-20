@@ -28,12 +28,16 @@ import {
 } from '@/shadecn/components/ui/form';
 
 interface ICategoryFormProps {
-  setOpenCategorySheet: Dispatch<SetStateAction<boolean>>;
+  isModal?: boolean;
+  setOpenCategorySheet?: Dispatch<SetStateAction<boolean>>;
+  setOpenAddGategoryEvent?: Dispatch<SetStateAction<boolean>>;
   categoryMutate: KeyedMutator<IResponsePayload<any>>;
 }
 
 export default function AddEventCategoryForm({
+  isModal = false,
   setOpenCategorySheet,
+  setOpenAddGategoryEvent,
   categoryMutate,
 }: ICategoryFormProps): JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -66,7 +70,8 @@ export default function AddEventCategoryForm({
       : eventService.addEventCategory(values);
     api
       .then(() => {
-        setOpenCategorySheet(false);
+        isModal && setOpenAddGategoryEvent(false);
+        !isModal && setOpenCategorySheet(false);
         setSearchParams({});
         categoryMutate();
         categoryIdMutate();
@@ -105,7 +110,7 @@ export default function AddEventCategoryForm({
     );
 
   return (
-    <div className="relative h-[calc(100vh-100px)] pt-5">
+    <div className={isModal ? 'my-5' : 'relative h-[calc(100vh-100px)] pt-5'}>
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
           <FormField
@@ -137,7 +142,7 @@ export default function AddEventCategoryForm({
             )}
           />
 
-          <div className="absolute bottom-0 w-full  ">
+          <div className={isModal ? 'mt-5' : 'absolute bottom-0 w-full'}>
             <Button type="submit" className="h-[48px]" loading={isloading}>
               {categoryId ? 'Update' : '+ Add'}
             </Button>

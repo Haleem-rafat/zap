@@ -28,6 +28,7 @@ export enum ROUTES {
 
   // event
   EVENT_EVENT_LIST = '/event/event-list',
+  EVENT_EVENT_DETAILS = '/event/event-list/:eventId',
   EVENT_CATEGORY = '/event/category',
 
   // Marketing

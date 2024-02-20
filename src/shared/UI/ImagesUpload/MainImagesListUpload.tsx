@@ -175,7 +175,6 @@ export default function MainAttachmentUpload({
             className="w-fit p-0 pt-2 text-sm font-semibold"
             onClick={open}
             loading={false}
-            isHeight={false}
             type="button"
             variant="tertiary">
             {textButton}

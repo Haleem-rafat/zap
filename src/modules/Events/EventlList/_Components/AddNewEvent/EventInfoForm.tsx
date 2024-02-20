@@ -33,7 +33,7 @@ export default function EventInfoForm({
   const [searchParams] = useSearchParams();
   const eventId = searchParams.get('eventId');
   const form = useForm({
-    // resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
+    resolver: yupResolver(eventService.eventInfoFormFieldSchemas),
     defaultValues: {
       presenterName: eventData?.presenterName || '',
       title: eventData?.title || '',
@@ -45,20 +45,22 @@ export default function EventInfoForm({
     },
   });
 
-  useEffect(() => {
-    form.setValue('presenterName', eventData?.presenterName);
-    form.setValue('title', eventData?.title);
-    form.setValue('description', eventData?.description);
-    form.setValue('capacity', eventData?.capacity);
-    form.setValue('startDate', eventData?.startDate);
-    form.setValue('endDate', eventData?.endDate);
-    form.setValue('media', eventData?.media);
-  }, []);
-
   const handelOnSubmit = (values) => {
     setEventData({ ...eventData, ...values });
     nextStep();
   };
+
+  useEffect(() => {
+    if (eventData || eventId) {
+      form.setValue('presenterName', eventData?.presenterName);
+      form.setValue('title', eventData?.title);
+      form.setValue('description', eventData?.description);
+      form.setValue('capacity', eventData?.capacity);
+      form.setValue('startDate', eventData?.startDate);
+      form.setValue('endDate', eventData?.endDate);
+      form.setValue('media', eventData?.media);
+    }
+  }, [eventData]);
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-28 pt-5">

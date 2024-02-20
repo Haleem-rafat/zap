@@ -51,6 +51,25 @@ export default function EventDetailsForm({
 
   const form = useForm({
     resolver: yupResolver(eventService.eventDetailsFormFieldsSchemas),
+    defaultValues: {
+      eventCategories:
+        eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label })) || undefined,
+      eventPricingType: {
+        label: eventData?.eventPricingType?.value || undefined,
+        value: eventData?.eventPricingType?.value || undefined,
+      },
+      price: eventData?.price || undefined,
+      currency: {
+        label: eventData?.currency?.label || undefined,
+        value: eventData?.currency?.label || undefined,
+      },
+      eventType: {
+        label: eventData?.eventType?.value || undefined,
+        value: eventData?.eventType?.value || undefined,
+      },
+      onlineMeetLink: eventData?.onlineMeetLink || undefined,
+      street: eventData?.street || undefined,
+    },
   });
   const eventPricingType = form.watch('eventPricingType');
   const eventType = form.watch('eventType');

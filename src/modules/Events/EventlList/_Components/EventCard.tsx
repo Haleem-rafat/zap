@@ -50,8 +50,10 @@ export default function Eventcard({
 
   return (
     <div className=" mx-auto min-h-[347px] w-full  overflow-hidden rounded-xl shadow">
-      <div className="">
+      <div className="h-[173px]">
         <EmblaCarousel
+          className="h-[173px]"
+          withPopOver
           slides={SLIDES}
           options={OPTIONS}
           images={images}

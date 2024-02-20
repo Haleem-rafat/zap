@@ -1,15 +1,16 @@
 import { EAPI } from '@constants/endpoints';
 import axios from 'axios';
 import * as Yup from 'yup';
+import { IEvantList } from '@servicesTypes/event.types';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class eventService {
-  public async eventList(params): Promise<ICustomResponse<any[]>> {
+  public async eventList(params): Promise<ICustomResponse<IEvantList[]>> {
     const { data } = await api.get(EAPI.EVENT, { params });
     return data;
   }
-  public async eventDetails(eventId): Promise<ICustomResponse<any>> {
+  public async eventDetails(eventId): Promise<ICustomResponse<IEvantList>> {
     const { data } = await api.get(`${EAPI.EVENT}/${eventId}`);
     return data;
   }
@@ -74,7 +75,7 @@ class eventService {
 
   //Schema
   public eventInfoFormFieldSchemas = Yup.object().shape({
-    presenterName: Yup.string().trim().required('Presenter name can not be empty'),
+    presenterName: Yup.string().trim().notRequired(),
     title: Yup.string().trim().required('Title can not be empty'),
     description: Yup.string().trim().required('description can not be empty'),
     capacity: Yup.number().required('Capacity can not be empty'),

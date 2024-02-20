@@ -1,3 +1,5 @@
+import { ILocalizedText } from '../api-types';
+
 export interface IEvantList {
   _id: string;
   createdBy: CreatedBy;
@@ -8,6 +10,7 @@ export interface IEvantList {
   eventType: 'virtual' | 'offline';
   media: media[];
   capacity: number;
+  isOverdued: boolean;
   eventPricingType: 'free' | 'paid';
   presenterName: string;
   eventCategories: EventCategory[];
@@ -18,6 +21,17 @@ export interface IEvantList {
 }
 export interface PlaceLocation {
   street: string;
+  city: ICity;
+  country: ICountry;
+}
+
+export interface ICity {
+  _id: string;
+  name: ILocalizedText;
+}
+export interface ICountry {
+  _id: string;
+  name: ILocalizedText;
 }
 
 export interface CreatedBy {

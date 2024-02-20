@@ -11,7 +11,6 @@ interface ButtonProps
   variant?: 'primary' | 'secondary' | 'tertiary' | 'danger' | 'success' | 'warning';
   loading?: boolean;
   disable?: boolean;
-  isHeight?: boolean;
   className?: string;
   [x: string]: any;
 }

@@ -36,6 +36,7 @@ import Admins from '@/modules/Management/Admins/Admins';
 import Roles from '@/modules/Management/Roles/Roles';
 import Setting from '@/modules/Management/Setting/Setting';
 import Users from '@/modules/Supplies/Users/Users';
+import EventDetails from '@/modules/Events/EventlList/_View/EventDetails';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -123,6 +124,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.EVENT_EVENT_LIST,
         element: <EvevntList />,
+      },
+      {
+        path: ROUTES.EVENT_EVENT_DETAILS,
+        element: <EventDetails />,
       },
       {
         path: ROUTES.EVENT_CATEGORY,

@@ -3,9 +3,10 @@ import { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BiDotsVerticalRounded } from 'react-icons/bi';
 import { HiOutlinePencil } from 'react-icons/hi2';
-import { useSearchParams } from 'react-router-dom';
+import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
 import classNames from 'classnames';
 import { MdOutlineRemoveRedEye } from 'react-icons/md';
+import { ROUTES } from '@constants/routes';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface PopOverMenuEventProps {
@@ -20,6 +21,7 @@ export default function PopOverMenuEvent({
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
+  const navigate = useNavigate();
   const [, setSearchParams] = useSearchParams();
 
   const canUpdate = usePermission({
@@ -52,8 +54,7 @@ export default function PopOverMenuEvent({
           <button
             type="button"
             onClick={() => {
-              // setOpenEventSheet(true);
-              // setSearchParams({ eventId });
+              navigate(generatePath(ROUTES.EVENT_EVENT_DETAILS, { eventId }));
             }}
             className={classNames(
               'flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 '

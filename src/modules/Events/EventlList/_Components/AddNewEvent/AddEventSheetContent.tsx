@@ -99,7 +99,9 @@ export default function AddEventSheetContent({
     />,
   ];
 
-  if (eventDetailLoading && !eventDetail) return <AdminFormSkeleton />;
+  console.log(eventDetail);
+
+  if (eventDetailLoading && eventDetail !== null) return <AdminFormSkeleton />;
 
   return (
     <div className="h-[calc(100vh] mt-6 overflow-hidden">

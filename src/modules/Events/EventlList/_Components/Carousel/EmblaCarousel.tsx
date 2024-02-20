@@ -13,6 +13,8 @@ type PropType = {
   images: media[];
   eventId?: string;
   setOpenEventSheet?: Dispatch<SetStateAction<boolean>>;
+  className?: string;
+  withPopOver?: boolean;
 };
 
 const EmblaCarousel: React.FC<PropType> = (props) => {
@@ -31,18 +33,24 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               <div className="embla__slide__number">
                 <span>{index + 1}</span>
               </div>
-              <div className="absolute h-full w-full bg-gradient-to-b from-black/60"></div>
-              {mediaByType(index) === 'IMAGE' ? (
-                <img className="embla__slide__img" src={mediaByUrl(index)} alt="Your alt text" />
-              ) : (
-                <video className="embla__slide__img" src={mediaByUrl(index)} muted autoPlay />
+              {props.withPopOver && (
+                <div className="absolute h-full w-full bg-gradient-to-b from-black/60"></div>
               )}
+              <div className={props.className}>
+                {mediaByType(index) === 'IMAGE' ? (
+                  <img className="embla__slide__img" src={mediaByUrl(index)} alt="Your alt text" />
+                ) : (
+                  <video className="embla__slide__img" src={mediaByUrl(index)} muted autoPlay />
+                )}
+              </div>
             </div>
           ))}
         </div>
-        <div className="absolute  right-2 top-2">
-          <PopOverMenuEvent eventId={props.eventId} setOpenEventSheet={props.setOpenEventSheet} />
-        </div>
+        {props.withPopOver && (
+          <div className="absolute  right-2 top-2">
+            <PopOverMenuEvent eventId={props.eventId} setOpenEventSheet={props.setOpenEventSheet} />
+          </div>
+        )}
       </div>
       <div className="embla__dots ">
         {scrollSnaps.map((_, index) => (

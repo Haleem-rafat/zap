@@ -107,7 +107,6 @@ export default function MainImageUpload({
             className={classNames({ 'cursor-wait': isLoading }, ' w-fit p-0 text-sm')}
             onClick={open}
             loading={isLoading}
-            isHeight={false}
             type="button"
             variant="tertiary">
             {isLoading ? 'Wating for uploading... ' : textButton}

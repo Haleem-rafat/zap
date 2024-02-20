@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import i18n from '@app/locales/i18n';
 import eventService from '@services/event.service';
@@ -7,7 +7,9 @@ import useSWR from 'swr';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import { Button, MainAvatar } from '@UI/index';
+import { EventCategory } from '@servicesTypes/event.types';
 import AddEventCategoryForm from './_Components/AddEventCategoryForm';
+import PopOverMenuCategory from './_Components/PopOverMenuCategory';
 import {
   Table,
   TableBody,
@@ -22,7 +24,14 @@ import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/Catego
 export default function EventCategoryList() {
   const lang = i18n.language as 'en' | 'ar';
   const [searchParams, setSearchParams] = useSearchParams();
+  const categoryId = searchParams.get('categoryId');
   const [openCategorySheet, setOpenCategorySheet] = useState(false);
+
+  const [oldData, setOldData] = useState<{
+    name: string;
+    pictureUrl: string;
+  }>();
+
   const {
     data: eventCategoryList,
     isLoading: eventCategoryloading,
@@ -30,6 +39,10 @@ export default function EventCategoryList() {
   } = useSWR(['get-all-eventCategory'], () =>
     eventService.eventCategory().then((data) => data?.payload)
   );
+
+  useEffect(() => {
+    !openCategorySheet && setSearchParams({});
+  }, [openCategorySheet]);
 
   return (
     <div className="relative">
@@ -69,7 +82,7 @@ export default function EventCategoryList() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {(eventCategoryList?.data as any[])?.map((Category) => (
+                  {(eventCategoryList?.data as EventCategory[])?.map((Category) => (
                     <TableRow key={Category?._id}>
                       <TableCell>
                         <a href={Category?.pictureUrl} target="_blank" rel="noreferrer">
@@ -77,7 +90,17 @@ export default function EventCategoryList() {
                         </a>
                       </TableCell>
                       <TableCell>{Category?.name}</TableCell>
-                      <TableCell>Comming soon</TableCell>
+                      <TableCell>
+                        <PopOverMenuCategory
+                          categoryOldData={{
+                            name: Category?.name,
+                            pictureUrl: Category?.pictureUrl,
+                          }}
+                          setOldData={setOldData}
+                          categoryId={Category?._id}
+                          setOpenCategorySheet={setOpenCategorySheet}
+                        />
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -90,8 +113,9 @@ export default function EventCategoryList() {
       <Sheet open={openCategorySheet} onOpenChange={() => setOpenCategorySheet(false)}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>{'Add new category'}</SheetTitle>
+            <SheetTitle>{categoryId ? 'Edit category' : 'Add new category'}</SheetTitle>
             <AddEventCategoryForm
+              oldData={oldData}
               categoryMutate={eventCategoryMutate}
               setOpenCategorySheet={setOpenCategorySheet}
             />

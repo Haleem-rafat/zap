@@ -29,6 +29,10 @@ import {
 
 interface ICategoryFormProps {
   isModal?: boolean;
+  oldData?: {
+    name: string;
+    pictureUrl: string;
+  };
   setOpenCategorySheet?: Dispatch<SetStateAction<boolean>>;
   setOpenAddGategoryEvent?: Dispatch<SetStateAction<boolean>>;
   categoryMutate: KeyedMutator<IResponsePayload<any>>;
@@ -36,6 +40,7 @@ interface ICategoryFormProps {
 
 export default function AddEventCategoryForm({
   isModal = false,
+  oldData,
   setOpenCategorySheet,
   setOpenAddGategoryEvent,
   categoryMutate,
@@ -87,13 +92,12 @@ export default function AddEventCategoryForm({
       });
   };
 
-  // useEffect(() => {
-  //   if (categoryId) {
-  //     form.setValue('nameEn', categoryIdByIdData?.name.en);
-  //     form.setValue('nameAr', categoryIdByIdData?.name.ar);
-  //     form.setValue('pictureUrl', categoryIdByIdData?.pictureUrl);
-  //   }
-  // }, [categoryIdByIdData, categoryId]);
+  useEffect(() => {
+    if (categoryId) {
+      form.setValue('name', oldData?.name);
+      form.setValue('pictureUrl', oldData?.pictureUrl);
+    }
+  }, [categoryIdByIdData, categoryId]);
 
   if (categoryIdIsLoading)
     return (

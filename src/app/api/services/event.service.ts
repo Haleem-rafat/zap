@@ -31,7 +31,7 @@ class eventService {
     return data;
   }
   public async editEventCategory(categoryId, body): Promise<ICustomResponse<any[]>> {
-    const { data } = await api.patch(EAPI.EVENT_CATEGORY, body);
+    const { data } = await api.patch(`${EAPI.EVENT_CATEGORY}/${categoryId}`, body);
     return data;
   }
   public async eventSubCategory(categoryIds: string[]): Promise<ICustomResponse<any[]>> {

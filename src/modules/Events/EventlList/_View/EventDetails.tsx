@@ -3,7 +3,7 @@ import { IoArrowBackCircleOutline } from 'react-icons/io5';
 
 import useSWR from 'swr';
 import eventService from '@services/event.service';
-import { IEvantList } from '@servicesTypes/event.types';
+import { EventCategory, IEvantList } from '@servicesTypes/event.types';
 
 import { ROUTES } from '@constants/routes';
 import moment from 'moment';
@@ -86,7 +86,7 @@ export default function EventDetails() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(eventdetailsdData?.eventCategories as any[])?.map((Category) => (
+              {(eventdetailsdData?.eventCategories as EventCategory[])?.map((Category) => (
                 <TableRow key={Category?._id}>
                   <TableCell>
                     <a href={Category?.pictureUrl} target="_blank" rel="noreferrer">

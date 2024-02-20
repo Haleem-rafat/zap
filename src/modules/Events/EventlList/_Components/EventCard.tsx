@@ -78,12 +78,14 @@ export default function Eventcard({
           )}
         </div>
         <div className="flex justify-between">
-          <div className="flex items-center justify-between">
-            <p className="flex items-center gap-2 ">
-              <TbPresentationAnalytics className="text-primary-Variant" size={15} />
-              <span className="pt-1 text-sm font-medium">{presenterName}</span>
-            </p>
-          </div>
+          {presenterName && (
+            <div className="flex items-center justify-between">
+              <p className="flex items-center gap-2 ">
+                <TbPresentationAnalytics className="text-primary-Variant" size={15} />
+                <span className="pt-1 text-sm font-medium">{presenterName}</span>
+              </p>
+            </div>
+          )}
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 ">
               <PiUsersBold className="text-primary-Variant" size={15} />

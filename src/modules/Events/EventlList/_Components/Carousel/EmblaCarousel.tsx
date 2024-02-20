@@ -3,6 +3,7 @@ import { EmblaOptionsType } from 'embla-carousel';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { media } from '@servicesTypes/event.types';
+import img from '@assets/img/img-plasholder.jpg';
 import './EmblaCarousel.css';
 import PopOverMenuEvent from '../PopOverMenuEvent';
 import { DotButton, useDotButton } from './EmblaCarouselDotButton';
@@ -38,7 +39,11 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
               )}
               <div className={props.className}>
                 {mediaByType(index) === 'IMAGE' ? (
-                  <img className="embla__slide__img" src={mediaByUrl(index)} alt="Your alt text" />
+                  <img
+                    className="embla__slide__img"
+                    src={mediaByUrl(index) || img}
+                    alt="not real imge added"
+                  />
                 ) : (
                   <video className="embla__slide__img" src={mediaByUrl(index)} muted autoPlay />
                 )}

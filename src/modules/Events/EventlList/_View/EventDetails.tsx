@@ -10,6 +10,7 @@ import moment from 'moment';
 
 import { EmblaOptionsType } from 'embla-carousel';
 import { MainAvatar } from '@UI/index';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import EmblaCarousel from '../_Components/Carousel/EmblaCarousel';
 import {
   Table,
@@ -19,6 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import { Skeleton } from '@/shadecn/components/ui/skeleton';
 
 export default function EventDetails() {
   const { eventId } = useParams();
@@ -39,6 +41,19 @@ export default function EventDetails() {
   const SLIDE_COUNT = eventdetailsdData?.media?.length || 0;
   const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
 
+  if (eventdetailsLoading)
+    return (
+      <div className="relative  my-10">
+        {eventdetailsLoading && <ThreeDotsLoader />}
+        <Skeleton className="mb-10 h-10 w-1/3" />
+        <div className="flex justify-between gap-5">
+          <Skeleton className="h-[200px] w-full" />
+          <Skeleton className="h-[200px] w-full" />
+        </div>
+        <Skeleton className="mt-5 h-[400px] w-full" />
+      </div>
+    );
+
   return (
     <div>
       <div className="my-10 flex items-center justify-between">
@@ -52,7 +67,7 @@ export default function EventDetails() {
         </div>
       </div>
 
-      <div className="flex justify-between gap-10">
+      <div className="flex flex-wrap justify-between gap-10">
         <div className="h-[300px] w-[800px] overflow-hidden rounded-xl shadow-md">
           <EmblaCarousel
             className="h-[300px] w-[800px]"
@@ -61,7 +76,7 @@ export default function EventDetails() {
             images={eventdetailsdData?.media}
           />
         </div>
-        <div className="flex-grow rounded-xl bg-white px-2 shadow">
+        <div className="h-[300px] flex-grow overflow-y-scroll rounded-xl bg-white px-2 shadow">
           <h1 className="pt-3 text-lg font-bold">Category in event </h1>
           <Table>
             <TableHeader>
@@ -88,30 +103,30 @@ export default function EventDetails() {
 
       <div className="my-5 mb-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
         <h1 className="pt-6 text-lg font-bold">Event info</h1>
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Title:</p>
           <p className="text-textGray1 pt-2 text-lg font-normal ">{eventdetailsdData?.title}</p>
         </div>
-        <div className="flex justify-between gap-5 border-b-[1px]">
+        <div className="flex  justify-between gap-5 border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Description:</p>
           <p className=" pb-1 pt-4 text-lg font-normal ">{eventdetailsdData?.description}</p>
         </div>
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Capacity:</p>
           <p className="text-textGray1 pt-2 text-lg font-normal ">{eventdetailsdData?.capacity}</p>
         </div>
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Presenter name:</p>
           <p className="text-textGray1 pt-2 text-lg font-normal ">
             {eventdetailsdData?.presenterName}
           </p>
         </div>
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Event type:</p>
           <p className=" pt-2 text-lg font-normal ">{eventdetailsdData?.eventType}</p>
         </div>
         {eventdetailsdData?.onlineMeetLink && (
-          <div className="flex justify-between border-b-[1px]">
+          <div className="flex flex-wrap justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">Online meet link:</p>
             <a
               href={eventdetailsdData?.onlineMeetLink}
@@ -124,19 +139,19 @@ export default function EventDetails() {
         )}
         {eventdetailsdData?.placeLocation?.street && (
           <>
-            <div className="flex justify-between border-b-[1px]">
+            <div className="flex flex-wrap justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Street:</p>
               <p className=" pt-2 text-lg font-normal ">
                 {eventdetailsdData?.placeLocation?.street}
               </p>
             </div>
-            <div className="flex justify-between border-b-[1px]">
+            <div className="flex flex-wrap justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">City:</p>
               <p className=" pt-2 text-lg font-normal ">
                 {eventdetailsdData?.placeLocation?.city?.name?.en}
               </p>
             </div>
-            <div className="flex justify-between border-b-[1px]">
+            <div className="flex flex-wrap justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Country :</p>
               <p className=" pt-2 text-lg font-normal ">
                 {eventdetailsdData?.placeLocation?.country?.name?.en}
@@ -144,19 +159,19 @@ export default function EventDetails() {
             </div>
           </>
         )}
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Pricing Type:</p>
           <p className=" pt-2 text-lg font-normal ">{eventdetailsdData?.eventPricingType}</p>
         </div>
         {eventdetailsdData?.price && (
-          <div className="flex justify-between border-b-[1px]">
+          <div className="flex flex-wrap justify-between border-b-[1px]">
             <p className="py-3 text-lg font-medium text-Grey-500">Price:</p>
             <p className=" pt-2 text-lg font-normal ">{`${eventdetailsdData?.price} ${eventdetailsdData?.currency}`}</p>
           </div>
         )}
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Event time:</p>
-          <p className=" flex items-center gap-2 pt-2 text-lg font-normal ">
+          <p className=" flex flex-wrap items-center gap-2 pt-2 text-lg font-normal ">
             {`${moment(eventdetailsdData?.startDate).format('DD MMM')} to ${moment(
               eventdetailsdData?.endDate
             ).format('DD MMM')}`}
@@ -167,7 +182,7 @@ export default function EventDetails() {
             )}
           </p>
         </div>
-        <div className="flex justify-between border-b-[1px]">
+        <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Created by:</p>
           <p className=" pt-2 text-lg font-normal ">{eventdetailsdData?.createdBy?.email}</p>
         </div>

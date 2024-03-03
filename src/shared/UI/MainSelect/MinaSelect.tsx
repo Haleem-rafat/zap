@@ -45,7 +45,7 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
   withFormMessage,
   ...inputProps
 }) => {
-  const [value, setValue] = useState<IOption | IOption[]>(field?.value ?? null);
+  const [value, setValue] = useState<IOption | IOption[]>(field?.value ?? undefined);
 
   const isMaxSelected = (): boolean =>
     Array.isArray(field?.value) &&
@@ -55,6 +55,8 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
   useEffect(() => {
     field?.onChange(value || null);
   }, [value]);
+
+  console.log(field);
 
   return (
     <FormItem className={cn({ 'pointer-events-none px-2 opacity-50': disabled })}>

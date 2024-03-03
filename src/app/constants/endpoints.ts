@@ -71,4 +71,8 @@ export enum EAPI {
   APPLICATION_SITE = '/products/admin/application-Site',
   DEGREE_OF_PENTRATION = '/products/admin/degree-of-penetration',
   INGREDIENT = '/products/admin/ingredient',
+
+  // areas
+  CONTRIES = '/areas/admin/countries',
+  CITIES = '/areas/admin/cities',
 }

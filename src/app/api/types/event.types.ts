@@ -24,6 +24,11 @@ export interface PlaceLocation {
   city: ICity;
   country: ICountry;
 }
+export interface PlaceLocationFrom {
+  street: string;
+  city: IOptions;
+  country: IOptions;
+}
 
 export interface ICity {
   _id: string;
@@ -65,7 +70,7 @@ export interface IEventCategoryForm {
   price: number;
   currency: IOptions;
   presenterName: string;
-  street: string;
+  placeLocation?: PlaceLocationFrom;
   onlineMeetLink: string;
 }
 
@@ -95,7 +100,7 @@ export interface IEvantById {
   isOverdued: boolean;
   price: number;
   currency: string;
-  street;
+  placeLocation: PlaceLocation;
 }
 
 export interface CreatedBy {

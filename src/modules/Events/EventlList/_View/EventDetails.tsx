@@ -146,15 +146,15 @@ export default function EventDetails() {
               </p>
             </div>
             <div className="flex flex-wrap justify-between border-b-[1px]">
-              <p className="py-3 text-lg font-medium text-Grey-500">City:</p>
-              <p className=" pt-2 text-lg font-normal ">
-                {eventdetailsdData?.placeLocation?.city?.name?.en}
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Country :</p>
               <p className=" pt-2 text-lg font-normal ">
                 {eventdetailsdData?.placeLocation?.country?.name?.en}
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-between border-b-[1px]">
+              <p className="py-3 text-lg font-medium text-Grey-500">City:</p>
+              <p className=" pt-2 text-lg font-normal ">
+                {eventdetailsdData?.placeLocation?.city?.name?.en}
               </p>
             </div>
           </>

@@ -14,6 +14,8 @@ import useSWR, { KeyedMutator } from 'swr';
 
 import { Button, MainModal, MinaSelect, TostMessage } from '@UI/index';
 import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
+import areaService from '@services/area.service';
+import { IArea } from '@servicesTypes/area.type';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -54,25 +56,49 @@ export default function EventDetailsForm({
     defaultValues: {
       eventCategories:
         eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label })) || undefined,
-      eventPricingType: {
-        label: eventData?.eventPricingType?.value || undefined,
-        value: eventData?.eventPricingType?.value || undefined,
-      },
+      eventPricingType:
+        eventData?.eventPricingType === undefined
+          ? undefined
+          : {
+              label: eventData?.eventPricingType?.value || undefined,
+              value: eventData?.eventPricingType?.value || undefined,
+            },
       price: eventData?.price || undefined,
-      currency: {
-        label: eventData?.currency?.label || undefined,
-        value: eventData?.currency?.label || undefined,
-      },
-      eventType: {
-        label: eventData?.eventType?.value || undefined,
-        value: eventData?.eventType?.value || undefined,
-      },
+      currency:
+        eventData?.currency === undefined
+          ? undefined
+          : {
+              label: eventData?.currency?.label,
+              value: eventData?.currency?.label,
+            },
+      eventType:
+        eventData?.eventType === undefined
+          ? undefined
+          : {
+              label: eventData?.eventType?.value,
+              value: eventData?.eventType?.value,
+            },
       onlineMeetLink: eventData?.onlineMeetLink || undefined,
-      street: eventData?.street || undefined,
+      city:
+        eventData?.currency === undefined
+          ? undefined
+          : {
+              label: eventData?.placeLocation?.city?.label,
+              value: eventData?.placeLocation?.city?.value,
+            },
+      country:
+        eventData?.currency === undefined
+          ? undefined
+          : {
+              label: eventData?.placeLocation?.country?.label,
+              value: eventData?.placeLocation?.country?.value,
+            },
+      street: eventData?.placeLocation?.street || undefined,
     },
   });
   const eventPricingType = form.watch('eventPricingType');
   const eventType = form.watch('eventType');
+  const countryId = form.watch('country.value');
 
   const { data: currenieOptions, isLoading: currenieloading } = useSWR(['get-all-currencies'], () =>
     productService.getAllCurrencies().then((data) => data?.payload?.data)
@@ -84,6 +110,17 @@ export default function EventDetailsForm({
     mutate: eventCategoryMutate,
   } = useSWR(['get-all-eventCategory'], () =>
     eventService.eventCategory().then((data) => data?.payload?.data)
+  );
+
+  const { data: contriesOptions, isLoading: contriesloading } = useSWR(['get-all-contries'], () =>
+    areaService.contriesList().then((data) => data?.payload?.data as IArea[])
+  );
+
+  const { data: citiesOptions, isLoading: citiesloading } = useSWR(
+    ['get-all-cities', countryId],
+    () =>
+      countryId &&
+      areaService.citiesList({ countryId }).then((data) => data?.payload?.data as IArea[])
   );
 
   const currencyOptions =
@@ -99,28 +136,51 @@ export default function EventDetailsForm({
       label: eventCategory?.name,
       value: eventCategory?._id,
     }));
+  const contryOptions =
+    contriesOptions?.length &&
+    contriesOptions?.map((eventCategory) => ({
+      label: eventCategory?.name?.en,
+      value: eventCategory?._id,
+    }));
+  const cityOptions =
+    citiesOptions?.length &&
+    citiesOptions?.map((eventCategory) => ({
+      label: eventCategory?.name?.en,
+      value: eventCategory?._id,
+    }));
 
   useEffect(() => {
     if (eventId) {
       form.setValue(
         'eventCategories',
-        eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label })) || undefined
+        eventData?.eventCategories?.map((e) => ({ value: e?.value, label: e?.label }))
       );
       form.setValue('eventPricingType', {
         label: eventData?.eventPricingType?.value,
         value: eventData?.eventPricingType?.value,
       });
       form.setValue('price', eventData?.price);
-      form.setValue('currency', {
-        label: eventData?.currency?.label,
-        value: eventData?.currency?.label,
-      });
+      form.setValue(
+        'currency',
+        {
+          label: eventData?.currency?.label,
+          value: eventData?.currency?.label,
+        } || undefined
+      );
       form.setValue('eventType', {
-        label: eventData?.eventType?.value,
-        value: eventData?.eventType?.value,
+        label: eventData?.eventType?.value || undefined,
+        value: eventData?.eventType?.value || undefined,
       });
       form.setValue('onlineMeetLink', eventData?.onlineMeetLink);
-      form.setValue('street', eventData?.street);
+      form.setValue('street', eventData?.placeLocation?.street);
+      form.setValue('country', {
+        label: eventData?.placeLocation?.country?.label || undefined,
+        value: eventData?.placeLocation?.country?.value || undefined,
+      });
+      form.setValue('city', {
+        label: eventData?.placeLocation?.city?.label || undefined,
+        value: eventData?.placeLocation?.city?.value || undefined,
+      });
     }
   }, []);
 
@@ -135,14 +195,16 @@ export default function EventDetailsForm({
       startDate: formateUtsDateToTimeStamp(eventData?.startDate).toString(),
       endDate: formateUtsDateToTimeStamp(eventData?.endDate).toString(),
       media: eventData?.media?.map((e) => e),
-      eventCategories: values?.eventCategories?.map((e) => e?.value),
-      eventType: values?.eventType?.value,
-      eventPricingType: values?.eventPricingType?.value,
+      eventCategories: values?.eventCategories?.map((e) => e?.value) || undefined,
+      eventType: values?.eventType?.value || undefined,
+      eventPricingType: values?.eventPricingType?.value || undefined,
       price: parseInt(values?.price) || undefined,
       currency: values?.currency?.label || undefined,
       placeLocation: values?.street
         ? {
             street: values?.street,
+            country: values?.country?.value,
+            city: values?.city?.value,
           }
         : undefined,
       onlineMeetLink: values?.onlineMeetLink || undefined,
@@ -204,7 +266,7 @@ export default function EventDetailsForm({
                   eventPricingType !== undefined &&
                   eventPricingType !== null &&
                   eventPricingType?.value !== 'free';
-              } else if (key === 'street') {
+              } else if (key === 'street' || key === 'country' || key === 'city') {
                 shouldRenderField =
                   eventType !== undefined && eventType !== null && eventType?.value === 'offline';
               } else if (key === 'onlineMeetLink') {
@@ -225,8 +287,16 @@ export default function EventDetailsForm({
                           <MinaSelect
                             field={field as any}
                             placeholder={placeholder}
-                            isLoading={currenieloading}
-                            options={key === 'currency' ? currencyOptions : options}
+                            isLoading={currenieloading || contriesloading || citiesloading}
+                            options={
+                              key === 'currency'
+                                ? currencyOptions
+                                : key === 'country'
+                                ? contryOptions
+                                : key === 'city'
+                                ? cityOptions
+                                : options
+                            }
                           />
                         ) : (
                           <Input type={type} min={min} placeholder={placeholder} {...field} />

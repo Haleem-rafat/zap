@@ -79,6 +79,7 @@ export default function EvevntList() {
                 capacity={e?.capacity}
                 price={`${e?.price} ${'AED'}`}
                 placeLocation={e?.placeLocation?.street}
+                isOverdued={e?.isOverdued}
                 eventMutate={eventMutate}
                 setOpenEventSheet={setOpenEventSheet}
               />

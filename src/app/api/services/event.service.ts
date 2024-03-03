@@ -126,6 +126,30 @@ class eventService {
         return schema.notRequired();
       }
     }),
+    country: Yup.object()
+      .shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+      .when('eventType', (eventType, schema) => {
+        if (eventType?.[0]?.value === 'offline') {
+          return schema.required('Country can not be empty');
+        } else {
+          return schema.notRequired();
+        }
+      }),
+    city: Yup.object()
+      .shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+      .when('eventType', (eventType, schema) => {
+        if (eventType?.[0]?.value === 'offline') {
+          return schema.required('City can not be empty');
+        } else {
+          return schema.notRequired();
+        }
+      }),
     onlineMeetLink: Yup.string().when('eventType', (eventType, schema) => {
       if (eventType?.[0]?.value === 'virtual') {
         return schema
@@ -180,6 +204,18 @@ class eventService {
       label: 'Street name',
       type: 'text',
       placeholder: 'Enter street name',
+    },
+    {
+      key: 'country',
+      label: 'Country',
+      type: 'select',
+      placeholder: 'Select country',
+    },
+    {
+      key: 'city',
+      label: 'City',
+      type: 'select',
+      placeholder: 'Select city',
     },
     {
       key: 'onlineMeetLink',

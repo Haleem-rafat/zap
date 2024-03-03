@@ -24,6 +24,7 @@ interface EventcardProps {
   capacity: number;
   placeLocation: string;
   price: string;
+  isOverdued: boolean;
   eventMutate: KeyedMutator<IResponsePayload<any[]>>;
   setOpenEventSheet: Dispatch<SetStateAction<boolean>>;
 }
@@ -41,6 +42,7 @@ export default function Eventcard({
   capacity,
   placeLocation,
   price,
+  isOverdued,
   setOpenEventSheet,
 }: EventcardProps): JSX.Element {
   const OPTIONS: EmblaOptionsType = { dragFree: true, containScroll: 'trimSnaps' };
@@ -70,6 +72,11 @@ export default function Eventcard({
             <span className="pt-1 text-sm font-medium">
               {`${moment(startDate).format('DD MMM')} to ${moment(endDate).format('DD MMM')}`}
             </span>
+            {isOverdued && (
+              <div className="rounded-full border border-red-500 bg-red-500/10 px-2 text-center text-sm text-red-500">
+                Overdued
+              </div>
+            )}
           </p>
           {eventPricingType === 'free' ? (
             <p className="font-bold text-primary-Variant">Free</p>

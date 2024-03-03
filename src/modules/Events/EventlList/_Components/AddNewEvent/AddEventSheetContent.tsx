@@ -71,7 +71,17 @@ export default function AddEventSheetContent({
           value: eventDetail?.eventType,
         },
         onlineMeetLink: eventDetail?.onlineMeetLink,
-        street: eventDetail?.street,
+        placeLocation: {
+          street: eventDetail?.placeLocation.street,
+          city: {
+            label: eventDetail?.placeLocation.city?.name?.en,
+            value: eventDetail?.placeLocation.city?._id,
+          },
+          country: {
+            label: eventDetail?.placeLocation.country?.name?.en,
+            value: eventDetail?.placeLocation.country?._id,
+          },
+        },
       });
     }
   }, [eventDetail]);

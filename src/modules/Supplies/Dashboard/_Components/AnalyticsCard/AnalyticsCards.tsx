@@ -24,10 +24,10 @@ export default function AnalyticsCards({ name, icon, number, isUp, total, canAcc
         <p
           className={classNames(
             'pt-2 text-sm font-bold',
-            { ' text-success': isUp },
+            { 'text-success': isUp },
             { 'text-error': !isUp }
           )}>
-          {isUp ? '+' : '-'}
+          {isUp ? '+' : ''}
           {total}%
         </p>
       </div>

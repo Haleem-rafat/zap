@@ -34,16 +34,16 @@ class eventService {
     const { data } = await api.patch(`${EAPI.EVENT_CATEGORY}/${categoryId}`, body);
     return data;
   }
-  public async eventSubCategory(categoryIds: string[]): Promise<ICustomResponse<any[]>> {
-    const params: { [key: string]: string } = {};
-    categoryIds.forEach((categoryId, index) => {
-      params[`eventCategoriesIds[${index}]`] = categoryId;
-    });
-    const { data } = await api.get(EAPI.EVENT_SUB_CATEGORY, {
-      params: params,
-    });
-    return data;
-  }
+  // public async eventSubCategory(categoryIds: string[]): Promise<ICustomResponse<any[]>> {
+  //   const params: { [key: string]: string } = {};
+  //   categoryIds.forEach((categoryId, index) => {
+  //     params[`eventCategoriesIds[${index}]`] = categoryId;
+  //   });
+  //   const { data } = await api.get(EAPI.EVENT_SUB_CATEGORY, {
+  //     params: params,
+  //   });
+  //   return data;
+  // }
 
   public async uploadEventMedia(file: File): Promise<any> {
     const { name: filename, type: fileType } = file;

@@ -66,6 +66,10 @@ export enum EAPI {
   EVENT_CATEGORY = '/events/admin/event-categories',
   EVENT_SUB_CATEGORY = '/events/admin/event-categories/subcategories',
 
+  // markting
+  MARKTING_CATEGORY = '/marketingservices/admin/marketing-service-categories',
+  MARKTING_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketing-service-categories/pre-signed-url/categories',
+
   // brand
   BRAND = '/products/admin/brand',
   APPLICATION_SITE = '/products/admin/application-Site',

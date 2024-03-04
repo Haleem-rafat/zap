@@ -37,6 +37,7 @@ import Roles from '@/modules/Management/Roles/Roles';
 import Setting from '@/modules/Management/Setting/Setting';
 import Users from '@/modules/Supplies/Users/Users';
 import EventDetails from '@/modules/Events/EventlList/_View/EventDetails';
+import MarktingCategoryList from '@/modules/Markting/Category/MarktingCategoryList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -132,6 +133,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.EVENT_CATEGORY,
         element: <EventCategoryList />,
+      },
+      {
+        path: ROUTES.MARKETING_CATEGORY,
+        element: <MarktingCategoryList />,
+      },
+      {
+        path: ROUTES.MARKETING_MARKETING_LIST,
+        element: <ErrorComponent error="soon" />,
       },
       {
         path: ROUTES.MARKETING_MARKETING_LIST,

@@ -27,11 +27,13 @@ export enum ROUTES {
   SUPPLIES_OFFERS_DETAILS = '/supplies/offers/details/:offerId',
 
   // event
+  EVENT_CATEGORY = '/event/category',
   EVENT_EVENT_LIST = '/event/event-list',
   EVENT_EVENT_DETAILS = '/event/event-list/:eventId',
-  EVENT_CATEGORY = '/event/category',
 
   // Marketing
+  MARKETING_CATEGORY = '/marketing/category-list',
+  MARKETING_SUB_CATEGORY = '/marketing/sub-category-list',
   MARKETING_MARKETING_LIST = '/marketing/marketing-list',
 
   ROLES = '/roles',

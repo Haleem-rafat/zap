@@ -8,7 +8,13 @@ import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
 import { LiaUsersCogSolid } from 'react-icons/lia';
 import { LuUserCheck2 } from 'react-icons/lu';
 import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
-import { TbCategory, TbClipboardList, TbDiscount2, TbUsers } from 'react-icons/tb';
+import {
+  TbCategory,
+  TbClipboardList,
+  TbDiscount2,
+  TbLayersSubtract,
+  TbUsers,
+} from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 import { MdOutlineAddBusiness } from 'react-icons/md';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
@@ -89,18 +95,18 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
       label: 'Event',
       nsetedtabs: [
         {
-          label: 'Event list',
-          link: ROUTES.EVENT_EVENT_LIST,
-          icon: <BsCalendar4Event size={20} />,
+          label: 'Category',
+          link: ROUTES.EVENT_CATEGORY,
+          icon: <TbCategory size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.EVENTS,
             action: EPermissionAction.READ,
           }),
         },
         {
-          label: 'Category',
-          link: ROUTES.EVENT_CATEGORY,
-          icon: <TbCategory size={20} />,
+          label: 'Event list',
+          link: ROUTES.EVENT_EVENT_LIST,
+          icon: <BsCalendar4Event size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.EVENTS,
             action: EPermissionAction.READ,
@@ -111,6 +117,18 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
     {
       label: 'Markting',
       nsetedtabs: [
+        {
+          label: 'Category',
+          link: ROUTES.MARKETING_CATEGORY,
+          icon: <TbCategory size={20} />,
+          canAccess: true,
+        },
+        {
+          label: 'Sub category',
+          link: ROUTES.MARKETING_SUB_CATEGORY,
+          icon: <TbLayersSubtract size={20} />,
+          canAccess: true,
+        },
         {
           label: 'Markting list',
           link: ROUTES.MARKETING_MARKETING_LIST,

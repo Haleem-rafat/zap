@@ -91,4 +91,12 @@ export const permissions: PermissionCategory[] = [
     name: 'countries',
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
+  {
+    name: 'marketingService',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
+    name: 'marketingServiceCategories',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
 ];

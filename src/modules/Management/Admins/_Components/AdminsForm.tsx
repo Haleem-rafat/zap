@@ -15,6 +15,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { Button, MinaSelect, TostMessage } from '@UI/index';
+import { formatText } from '@app/utils/format-text';
 import { PermissionCategory, formFields, permissions } from '../_data/AdminData';
 import AdminFormSkeleton from './AdminFormSkeleton';
 
@@ -280,12 +281,12 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
                       className={`capitalize ${
                         isSelectAll ? 'text-red-500' : 'text-green-600'
                       } cursor-pointer`}>
-                      {isSelectAll ? 'deselect all' : 'Select All'}
+                      {isSelectAll ? 'Deselect all' : 'Select All'}
                     </TableHead>
 
                     {permissions[0].actions.map((action) => (
                       <TableHead className="capitalize" key={action}>
-                        {action}
+                        {formatText(action)}
                       </TableHead>
                     ))}
                   </TableRow>
@@ -293,7 +294,7 @@ export default function AdminsForm({ setOpenAdminsSheet, adminMutate }: IAdminsF
                 <TableBody>
                   {permissions.map((permission) => (
                     <TableRow key={permission.name}>
-                      <TableCell className="capitalize">{permission.name}</TableCell>
+                      <TableCell>{formatText(permission.name)}</TableCell>
                       {renderPermissionFields(permission)}
                     </TableRow>
                   ))}

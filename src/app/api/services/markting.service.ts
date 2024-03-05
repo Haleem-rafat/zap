@@ -5,7 +5,7 @@ import api from '..';
 import { ICustomResponse } from '../api-types';
 
 class marktingService {
-  public async marktingCategory(): Promise<ICustomResponse<any[]>> {
+  public async marktingCategoryList(): Promise<ICustomResponse<any[]>> {
     const { data } = await api.get(EAPI.MARKTING_CATEGORY);
     return data;
   }
@@ -18,10 +18,36 @@ class marktingService {
     return data;
   }
 
-  public async uploadMarkting(file: File): Promise<any> {
+  public async uploadCategoryMarkting(file: File): Promise<any> {
     const { name: filename, type: fileType } = file;
     const fileExt = file.name.split('.').pop();
     const { data } = await api.get(EAPI.MARKTING_CATEGORY_PRE_SIGNED_URL, {
+      params: { filename: 'image.' + fileExt },
+    });
+    const preSignedURL = data?.payload?.data?.preSignedUrl;
+    const cloudURL = data?.payload?.data?.cloudFrontUrl;
+    const putPreSignedUrl = await axios.put(preSignedURL, file, {
+      headers: { 'Content-Type': fileType },
+    });
+    return cloudURL;
+  }
+  public async marktingSubCategoryList(): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.get(EAPI.MARKTING_SUB_CATEGORY);
+    return data;
+  }
+  public async addMarktingSubCategory(body) {
+    const { data } = await api.post(EAPI.MARKTING_SUB_CATEGORY, body);
+    return data;
+  }
+  public async editMarktingSubCategory(subCategoryId, body): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.patch(`${EAPI.MARKTING_SUB_CATEGORY}/${subCategoryId}`, body);
+    return data;
+  }
+
+  public async uploadCategorySubMarkting(file: File): Promise<any> {
+    const { name: filename, type: fileType } = file;
+    const fileExt = file.name.split('.').pop();
+    const { data } = await api.get(EAPI.MARKTING_SUB_CATEGORY_PRE_SIGNED_URL, {
       params: { filename: 'image.' + fileExt },
     });
     const preSignedURL = data?.payload?.data?.preSignedUrl;
@@ -36,6 +62,12 @@ class marktingService {
   public addMarktingCategorySchema = Yup.object().shape({
     pictureUrl: Yup.string().required('Picture can not be empty'),
     name: Yup.string().trim().required('Markting category name can not be empty'),
+  });
+
+  public addMarktingSubCategorySchema = Yup.object().shape({
+    marketingServiceCategoryId: Yup.string().required('Picture can not be empty'),
+    pictureUrl: Yup.string().required('Picture can not be empty'),
+    name: Yup.string().trim().required('Markting sub category name can not be empty'),
   });
 }
 

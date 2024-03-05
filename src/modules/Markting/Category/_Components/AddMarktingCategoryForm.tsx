@@ -109,7 +109,7 @@ export default function AddMarktingCategoryForm({
             name="pictureUrl"
             render={({ field }) => (
               <MainImageUpload
-                api={marktingService.uploadMarkting}
+                api={marktingService.uploadCategoryMarkting}
                 field={field as any}
                 allowedFileTypes="JPG"
                 hint="JPG, PNG, SVG..."

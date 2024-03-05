@@ -37,7 +37,7 @@ export default function MarktingCategoryList() {
     isLoading: marktingCategoryloading,
     mutate: marktingCategoryMutate,
   } = useSWR(['get-all-marktingCategory'], () =>
-    marktingService.marktingCategory().then((data) => data?.payload)
+    marktingService.marktingCategoryList().then((data) => data?.payload)
   );
 
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { EAPI } from '@constants/endpoints';
+import * as Yup from 'yup';
 import axios from 'axios';
 import api from '..';
 import { ICustomResponse } from '../api-types';
@@ -30,6 +31,12 @@ class marktingService {
     });
     return cloudURL;
   }
+
+  /* API SCHEMAS */
+  public addMarktingCategorySchema = Yup.object().shape({
+    pictureUrl: Yup.string().required('Picture can not be empty'),
+    name: Yup.string().trim().required('Markting category name can not be empty'),
+  });
 }
 
 export default Object.freeze(new marktingService());

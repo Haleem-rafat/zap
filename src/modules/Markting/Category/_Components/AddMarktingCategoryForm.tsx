@@ -54,7 +54,7 @@ export default function AddMarktingCategoryForm({
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
-  const form = useForm({ resolver: yupResolver(eventService.addEventCategorySchema) });
+  const form = useForm({ resolver: yupResolver(marktingService.addMarktingCategorySchema) });
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);
@@ -109,7 +109,7 @@ export default function AddMarktingCategoryForm({
             name="pictureUrl"
             render={({ field }) => (
               <MainImageUpload
-                api={marktingService.marktingCategory}
+                api={marktingService.uploadMarkting}
                 field={field as any}
                 allowedFileTypes="JPG"
                 hint="JPG, PNG, SVG..."

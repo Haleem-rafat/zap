@@ -31,8 +31,8 @@ class marktingService {
     });
     return cloudURL;
   }
-  public async marktingSubCategoryList(): Promise<ICustomResponse<any[]>> {
-    const { data } = await api.get(EAPI.MARKTING_SUB_CATEGORY);
+  public async marktingSubCategoryList(params): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.get(EAPI.MARKTING_SUB_CATEGORY, { params });
     return data;
   }
   public async addMarktingSubCategory(body) {
@@ -65,9 +65,11 @@ class marktingService {
   });
 
   public addMarktingSubCategorySchema = Yup.object().shape({
-    marketingServiceCategoryId: Yup.string().required('Picture can not be empty'),
     pictureUrl: Yup.string().required('Picture can not be empty'),
-    name: Yup.string().trim().required('Markting sub category name can not be empty'),
+    name: Yup.string().required('Markting sub category name can not be empty'),
+    marketingServiceCategoryId: Yup.object()
+      .nullable()
+      .required('Marketing service category can not be empty'),
   });
 }
 

@@ -17,6 +17,7 @@ import { useSearchParams } from 'react-router-dom';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import eventService from '@services/event.service';
 import marktingService from '@services/markting.service';
+import { IOption } from '@UI/MainSelect/MinaSelect';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
 import { Input } from '@/shadecn/components/ui/input';
 import {
@@ -29,20 +30,17 @@ import {
 } from '@/shadecn/components/ui/form';
 
 interface ICategoryFormProps {
-  isModal?: boolean;
   oldData?: {
     name: string;
     pictureUrl: string;
+    marketingServiceCategoryId: IOption;
   };
-  setOpenCategorySheet?: Dispatch<SetStateAction<boolean>>;
   setOpenSubCategorySheet?: Dispatch<SetStateAction<boolean>>;
   subcategoryMutate: KeyedMutator<IResponsePayload<any>>;
 }
 
 export default function AddMarktingSubCategoryForm({
-  isModal = false,
   oldData,
-  setOpenCategorySheet,
   setOpenSubCategorySheet,
   subcategoryMutate,
 }: ICategoryFormProps): JSX.Element {
@@ -59,25 +57,38 @@ export default function AddMarktingSubCategoryForm({
     isLoading: marktingCategoryloading,
     mutate: marktingCategoryMutate,
   } = useSWR(['get-all-marktingCategory'], () =>
-    marktingService.marktingCategoryList().then((data) => data?.payload)
+    marktingService.marktingCategoryList().then((data) => data?.payload?.data)
   );
 
-  const marktingCategoryOptions = marktingCategoryList?.map((e) => ({
-    label: <div></div>,
-    value: e?._id,
-  }));
+  const marktingCategoryOptions =
+    marktingCategoryList &&
+    marktingCategoryList?.map((e) => ({
+      label: (
+        <div className="flex items-center gap-2">
+          <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
+          <p>{e?.name}</p>
+        </div>
+      ),
+      value: e?._id,
+    }));
 
   const form = useForm({ resolver: yupResolver(marktingService.addMarktingSubCategorySchema) });
 
+  console.log(form.watch('marketingServiceCategoryId'));
+
   const handelOnSubmit = (values) => {
+    const body = {
+      pictureUrl: values?.pictureUrl,
+      name: values?.name,
+      marketingServiceCategoryId: values?.marketingServiceCategoryId?.value,
+    };
     setIsLoading(true);
     const api = subCategoryId
-      ? marktingService.editMarktingSubCategory(subCategoryId, values)
-      : marktingService.addMarktingSubCategory(values);
+      ? marktingService.editMarktingSubCategory(subCategoryId, body)
+      : marktingService.addMarktingSubCategory(body);
     api
       .then(() => {
-        isModal && setOpenSubCategorySheet(false);
-        !isModal && setOpenCategorySheet(false);
+        setOpenSubCategorySheet(false);
         setSearchParams({});
         subcategoryMutate();
       })
@@ -94,8 +105,12 @@ export default function AddMarktingSubCategoryForm({
 
   useEffect(() => {
     if (subCategoryId) {
-      form.setValue('name', oldData?.name);
       form.setValue('pictureUrl', oldData?.pictureUrl);
+      form.setValue('name', oldData?.name);
+      form.setValue('marketingServiceCategoryId', {
+        label: oldData?.marketingServiceCategoryId?.label,
+        value: oldData?.marketingServiceCategoryId?.value,
+      });
     }
   }, [subCategoryId]);
 
@@ -114,20 +129,9 @@ export default function AddMarktingSubCategoryForm({
   //   );
 
   return (
-    <div className={isModal ? 'my-5' : 'relative h-[calc(100vh-100px)] pt-5'}>
+    <div className="my-5">
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
-          <FormField
-            control={form.control}
-            name="marketingServiceCategoryId"
-            render={({ field }) => (
-              <MinaSelect
-                field={field as any}
-                placeholder="Select marketing service category"
-                options={marktingCategoryOptions}
-              />
-            )}
-          />
           <FormField
             control={form.control}
             name="pictureUrl"
@@ -137,7 +141,7 @@ export default function AddMarktingSubCategoryForm({
                 field={field as any}
                 allowedFileTypes="JPG"
                 hint="JPG, PNG, SVG..."
-                title={'Markting category picture'}
+                title={'Markting dub category picture'}
                 textButton={'+ Add photo'}
               />
             )}
@@ -148,16 +152,30 @@ export default function AddMarktingSubCategoryForm({
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Markting category name</FormLabel>
+                <FormLabel>Markting sub category name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter markting category name" {...field} />
+                  <Input placeholder="Enter markting sub category name" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
+          <FormField
+            control={form.control}
+            name="marketingServiceCategoryId"
+            render={({ field }) => (
+              <MinaSelect
+                field={field as any}
+                label="Select marketing service category"
+                placeholder="Select marketing service category"
+                isLoading={marktingCategoryloading}
+                options={marktingCategoryOptions}
+                withFormMessage
+              />
+            )}
+          />
 
-          <div className={isModal ? 'mt-5' : 'absolute bottom-0 w-full'}>
+          <div className="mt-5">
             <Button type="submit" className="h-[48px]" loading={isloading}>
               {subCategoryId ? 'Update' : '+ Add'}
             </Button>

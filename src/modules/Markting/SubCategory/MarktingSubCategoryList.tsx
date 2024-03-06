@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
-import i18n from '@app/locales/i18n';
-import { useSearchParams } from 'react-router-dom';
-import useSWR from 'swr';
-import { ReactSVG } from 'react-svg';
-import emtyState from '@assets/icons/emty-state.svg';
+import { IOption } from '@UI/MainSelect/MinaSelect';
 import { Button, MainAvatar } from '@UI/index';
-import { EventCategory } from '@servicesTypes/event.types';
+import i18n from '@app/locales/i18n';
+import emtyState from '@assets/icons/emty-state.svg';
 import marktingService from '@services/markting.service';
-import PopOverMenuSubCategory from './_Components/PopOverMenuSubCategory';
+import { EventCategory } from '@servicesTypes/event.types';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ReactSVG } from 'react-svg';
+import useSWR from 'swr';
 import AddMarktingSubCategoryForm from './_Components/AddMarktingSubCategoryForm';
+import PopOverMenuSubCategory from './_Components/PopOverMenuSubCategory';
 import {
   Table,
   TableBody,
@@ -19,6 +20,13 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shadecn/components/ui/select';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 
 export default function MarktingSubCategoryList() {
@@ -26,22 +34,38 @@ export default function MarktingSubCategoryList() {
   const [searchParams, setSearchParams] = useSearchParams();
   const subCategoryId = searchParams.get('subCategoryId');
   const [openSubCategorySheet, setOpenSubCategorySheet] = useState(false);
+  const [categoryId, setCategoryId] = useState('');
 
   const [oldData, setOldData] = useState<{
     name: string;
     pictureUrl: string;
+    marketingServiceCategoryId: IOption;
   }>();
+
+  const {
+    data: marktingCategoryList,
+    isLoading: marktingCategoryloading,
+    mutate: marktingCategoryMutate,
+  } = useSWR(['get-all-marktingCategory-options'], () =>
+    marktingService.marktingCategoryList().then((data) => data?.payload?.data)
+  );
 
   const {
     data: marktingSubCategoryList,
     isLoading: marktingSubCategoryloading,
     mutate: marktingSubCategoryMutate,
-  } = useSWR(['get-all-marktingSubCategory'], () =>
-    marktingService.marktingSubCategoryList().then((data) => data?.payload)
+  } = useSWR(
+    ['get-all-marktingSubCategory', categoryId],
+    () =>
+      categoryId &&
+      marktingService
+        .marktingSubCategoryList({ marketingServiceCategoryId: categoryId })
+        .then((data) => data?.payload)
   );
 
   useEffect(() => {
     !openSubCategorySheet && setSearchParams({});
+    marktingCategoryMutate();
   }, [openSubCategorySheet]);
 
   return (
@@ -52,6 +76,30 @@ export default function MarktingSubCategoryList() {
         <div>
           <Button onClick={() => setOpenSubCategorySheet(true)}>+ Add new sub Category</Button>
         </div>
+      </div>
+      <div>
+        <p className="pb-2 font-bold text-primary">Select category </p>
+        <Select
+          onValueChange={(e) => setCategoryId(e)}
+          defaultValue={marktingCategoryList && marktingCategoryList[0]?._id}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select category" />
+          </SelectTrigger>
+          <SelectContent className="py-1">
+            {marktingCategoryList &&
+              marktingCategoryList?.map((e) => (
+                <SelectItem key={e?._id} value={e?._id}>
+                  <div className="flex items-center gap-2 py-1">
+                    <img className="h-10 w-10 rounded-full object-cover py-1" src={e?.pictureUrl} />
+                    <p>{e?.name}</p>
+                  </div>
+                </SelectItem>
+              ))}
+          </SelectContent>
+        </Select>
+        <p className="pt-0.5 text-xs text-gray-500">
+          You must be select category to view sub category list
+        </p>
       </div>
 
       {marktingSubCategoryList?.data?.length === 0 ? (
@@ -70,7 +118,7 @@ export default function MarktingSubCategoryList() {
             id="scrollableDiv"
             className=" rounded-xl bg-white p-4 shadow"
             style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
-            {marktingSubCategoryloading ? (
+            {marktingSubCategoryloading || marktingCategoryloading ? (
               <CategoryListSkeleton />
             ) : (
               <Table>

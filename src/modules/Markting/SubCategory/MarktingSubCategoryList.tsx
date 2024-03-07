@@ -130,23 +130,39 @@ export default function MarktingSubCategoryList() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {(marktingSubCategoryList?.data as EventCategory[])?.map((Category) => (
-                    <TableRow key={Category?._id}>
+                  {(marktingSubCategoryList?.data as EventCategory[])?.map((subCategory) => (
+                    <TableRow key={subCategory?._id}>
                       <TableCell>
-                        <a href={Category?.pictureUrl} target="_blank" rel="noreferrer">
-                          <MainAvatar name={Category?.name} src={Category?.pictureUrl} size="lg" />
+                        <a href={subCategory?.pictureUrl} target="_blank" rel="noreferrer">
+                          <MainAvatar
+                            name={subCategory?.name}
+                            src={subCategory?.pictureUrl}
+                            size="lg"
+                          />
                         </a>
                       </TableCell>
-                      <TableCell>{Category?.name}</TableCell>
+                      <TableCell>{subCategory?.name}</TableCell>
                       <TableCell>
                         <PopOverMenuSubCategory
-                          categoryOldData={{
-                            name: Category?.name,
-                            pictureUrl: Category?.pictureUrl,
+                          subcategoryOldData={{
+                            name: subCategory?.name,
+                            pictureUrl: subCategory?.pictureUrl,
+                            marketingServiceCategoryId: {
+                              label: (
+                                <div className="flex items-center gap-2">
+                                  <img
+                                    className="h-10 w-10 rounded-full object-cover"
+                                    src={subCategory?.pictureUrl}
+                                  />
+                                  <p>{subCategory?.name}</p>
+                                </div>
+                              ),
+                              value: subCategory?._id,
+                            },
                           }}
                           setOldData={setOldData}
-                          subCategoryId={Category?._id}
-                          setOpenCategorySheet={setOpenSubCategorySheet}
+                          subCategoryId={subCategory?._id}
+                          setOpenSubCategorySheet={setOpenSubCategorySheet}
                         />
                       </TableCell>
                     </TableRow>

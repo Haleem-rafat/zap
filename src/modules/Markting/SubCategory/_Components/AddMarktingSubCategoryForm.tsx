@@ -74,8 +74,6 @@ export default function AddMarktingSubCategoryForm({
 
   const form = useForm({ resolver: yupResolver(marktingService.addMarktingSubCategorySchema) });
 
-  console.log(form.watch('marketingServiceCategoryId'));
-
   const handelOnSubmit = (values) => {
     const body = {
       pictureUrl: values?.pictureUrl,

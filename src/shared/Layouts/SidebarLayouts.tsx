@@ -173,7 +173,11 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
       ],
     },
   ];
-  const [dropdownState, setDropdownState] = useState({ Supplies: true, Event: true });
+  const [dropdownState, setDropdownState] = useState({
+    Supplies: true,
+    Event: true,
+    Markting: true,
+  });
 
   const toggleDropdown = (label) => {
     setDropdownState((prevState) => ({

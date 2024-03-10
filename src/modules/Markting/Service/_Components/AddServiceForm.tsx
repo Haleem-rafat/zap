@@ -103,8 +103,8 @@ export default function AddServiceForm({
     const body = {
       title: values?.title,
       description: values?.description,
-      price: values?.price,
-      currency: values?.currency?.lable,
+      price: +values?.price,
+      currency: values?.currency?.label,
       marketingServiceCategoryId: values?.marketingServiceCategoryId?.value,
       marketingServiceSubCategoryId: values?.marketingServiceSubCategoryId?.value,
       itemsOffered: values?.itemsOffered,
@@ -113,7 +113,7 @@ export default function AddServiceForm({
     setIsLoading(true);
     const api = serviceId
       ? marktingService.editMarktingService(serviceId, body)
-      : marktingService.addMarktingCategory(body);
+      : marktingService.addMarktingService(body);
     api
       .then(() => {
         setOpenServiceSheet(false);

@@ -3,10 +3,13 @@ import { useState } from 'react';
 import useSWR from 'swr';
 import { useSearchParams } from 'react-router-dom';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
-import { Button } from '@UI/index';
+import { Button, MainAvatar } from '@UI/index';
 import { ReactSVG } from 'react-svg';
 import emtyState from '@assets/icons/emty-state.svg';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import { IMarktingService } from '@servicesTypes/markting.types';
+import { truncateString } from '@app/utils/truncateString';
+import { displaySectors } from '@app/utils/display-sectors';
 import AddServiceForm from './_Components/AddServiceForm';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
@@ -68,12 +71,9 @@ export default function ServiceList() {
       ) : (
         <div>
           <p className="my-4 text-sm font-medium text-placeholder">
-            Total {marktingServiceDataList?.data?.length} <span className="">Categories</span>
+            Total {marktingServiceDataList?.data?.length} <span className="">Service</span>
           </p>
-          <div
-            id="scrollableDiv"
-            className=" rounded-xl bg-white p-4 shadow"
-            style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
+          <div>
             {marktingServiceloading ? (
               <CategoryListSkeleton />
             ) : (
@@ -91,24 +91,38 @@ export default function ServiceList() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Image</TableHead>
-                        <TableHead>Name</TableHead>
+                        <TableHead>Title</TableHead>
+                        <TableHead>description</TableHead>
+                        <TableHead>price</TableHead>
+                        <TableHead>Category</TableHead>
+                        <TableHead>Sub category</TableHead>
+                        <TableHead>Items offered</TableHead>
                         <TableHead>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {(dataList as any[])?.map((Category) => (
-                        <TableRow key={Category?._id}>
+                      {(dataList as IMarktingService[])?.map((service) => (
+                        <TableRow key={service?._id}>
                           <TableCell>
-                            {/* <a href={Category?.pictureUrl} target="_blank" rel="noreferrer">
-                              <MainAvatar
-                                name={Category?.name}
-                                src={Category?.pictureUrl}
-                                size="lg"
-                              />
-                            </a> */}
+                            <a
+                              href={service?.images && service?.images[0]}
+                              target="_blank"
+                              rel="noreferrer">
+                              <MainAvatar src={service?.images && service?.images[0]} size="lg" />
+                            </a>
                           </TableCell>
-                          <TableCell>{Category?.name}</TableCell>
-                          <TableCell>{/* jkhgjhjk */}</TableCell>
+                          <TableCell>{service?.title}</TableCell>
+                          <TableCell>{truncateString(service?.description, 20)}</TableCell>
+                          <TableCell>{`${service?.price} ${service?.currency}`}</TableCell>
+                          <TableCell>{service?.marketingServiceCategory?.name}</TableCell>
+                          <TableCell>{service?.marketingServiceSubCategory?.name}</TableCell>
+                          <TableCell>
+                            {displaySectors(
+                              service?.itemsOffered?.map((e) => e),
+                              2
+                            )}
+                          </TableCell>
+                          <TableCell></TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

@@ -71,6 +71,8 @@ export enum EAPI {
   MARKTING_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketing-service-categories/pre-signed-url/categories',
   MARKTING_SUB_CATEGORY = '/marketingservices/admin/marketing-service-categories/subcategories',
   MARKTING_SUB_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketing-service-categories/pre-signed-url/subcategories',
+  MARKTING_SERVICE = '/marketingservices/admin/marketing-services',
+  MARKTING_SERVICE_PRE_SIGNED_URL = '/marketingservices/admin/marketing-services/pre-signed-url',
 
   // brand
   BRAND = '/products/admin/brand',

@@ -68,6 +68,8 @@ export default function MarktingSubCategoryList() {
     marktingCategoryMutate();
   }, [openSubCategorySheet]);
 
+  // console.log(marktingSubCategoryList);
+
   return (
     <div className="relative">
       {marktingSubCategoryloading && <ThreeDotsLoader />}

@@ -130,8 +130,8 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
           canAccess: true,
         },
         {
-          label: 'Markting list',
-          link: ROUTES.MARKETING_MARKETING_LIST,
+          label: 'Services',
+          link: ROUTES.MARKETING_SERVICE,
           icon: <MdOutlineAddBusiness size={20} />,
           canAccess: true,
         },

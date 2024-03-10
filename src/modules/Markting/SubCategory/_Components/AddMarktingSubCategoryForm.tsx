@@ -52,29 +52,24 @@ export default function AddMarktingSubCategoryForm({
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
-  const {
-    data: marktingCategoryList,
-    isLoading: marktingCategoryloading,
-    mutate: marktingCategoryMutate,
-  } = useSWR(['get-all-marktingCategory'], () =>
-    marktingService.marktingCategoryList().then((data) => data?.payload?.data)
+  const { data: marktingCategoryList, isLoading: marktingCategoryloading } = useSWR(
+    ['get-all-marktingCategory'],
+    () => marktingService.marktingCategoryList().then((data) => data?.payload?.data)
   );
 
-  const marktingCategoryOptions =
-    marktingCategoryList &&
-    marktingCategoryList?.map((e) => ({
-      label: (
-        <div className="flex items-center gap-2">
-          <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
-          <p>{e?.name}</p>
-        </div>
-      ),
-      value: e?._id,
-    }));
+  const marktingCategoryOptions = marktingCategoryList
+    ? marktingCategoryList?.map((e) => ({
+        label: (
+          <div className="flex items-center gap-2">
+            <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
+            <p>{e?.name}</p>
+          </div>
+        ),
+        value: e?._id,
+      }))
+    : null;
 
   const form = useForm({ resolver: yupResolver(marktingService.addMarktingSubCategorySchema) });
-
-  console.log(form.watch('marketingServiceCategoryId'));
 
   const handelOnSubmit = (values) => {
     const body = {
@@ -114,20 +109,6 @@ export default function AddMarktingSubCategoryForm({
     }
   }, [subCategoryId]);
 
-  // if ()
-  //   return (
-  //     <div className="relative">
-  //       <ThreeDotsLoader />
-  //       <div className="flex flex-col gap-4">
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //       </div>
-  //     </div>
-  //   );
-
   return (
     <div className="my-5">
       <Form {...form}>
@@ -161,6 +142,7 @@ export default function AddMarktingSubCategoryForm({
             )}
           />
           <FormField
+            key="marketingServiceCategoryId"
             control={form.control}
             name="marketingServiceCategoryId"
             render={({ field }) => (

@@ -56,14 +56,13 @@ const MinaSelect: React.FC<IMinaSelectProps> = ({
     field?.onChange(value || null);
   }, [value]);
 
-  console.log(field);
-
   return (
     <FormItem className={cn({ 'pointer-events-none px-2 opacity-50': disabled })}>
       <FormLabel>{label}</FormLabel>
       <FormControl
         className={classNames('rounded-3xl ring-1 ring-placeholder', 'focus-within:outline-none ')}>
         <Select
+          menuPlacement="auto"
           {...field}
           styles={selectStyles}
           defaultValue={value}

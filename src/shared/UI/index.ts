@@ -11,6 +11,7 @@ export { default as ProductCard } from './ProductCard/ProductCard';
 export { default as MinaSelect } from './MainSelect/MinaSelect';
 export { default as MainDatePicker } from './MainDatePicker/MainDatePicker';
 export { default as PinCode } from './PinCode/PinCode';
+export { default as MultiTextFields } from './MultiTextFields/MultiTextFields';
 
 // upload
 export { default as MainImageUpload } from './ImagesUpload/MainImageUpload';

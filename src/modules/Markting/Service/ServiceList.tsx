@@ -1,0 +1,137 @@
+import marktingService from '@services/markting.service';
+import { useState } from 'react';
+import useSWR from 'swr';
+import { useSearchParams } from 'react-router-dom';
+import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import { Button } from '@UI/index';
+import { ReactSVG } from 'react-svg';
+import emtyState from '@assets/icons/emty-state.svg';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import AddServiceForm from './_Components/AddServiceForm';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shadecn/components/ui/table';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+
+export default function ServiceList() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get('search');
+
+  const serviceId = searchParams.get('serviceId');
+
+  const [openServiceSheet, setOpenServiceSheet] = useState<boolean>(false);
+  const [indexPage, setIndexPage] = useState<number>(1);
+
+  const fetchMarktingServiceList = () => {
+    return marktingService
+      .MarktingServiceList({ page: indexPage, limit: 20, search })
+      .then(({ payload }) => payload);
+  };
+
+  const {
+    data: marktingServiceDataList,
+    isLoading: marktingServiceloading,
+    mutate: marktingServiceMutate,
+  } = useSWR(['markting-service-list', indexPage, search], fetchMarktingServiceList);
+
+  const { hasMore, handleLoadMore, dataList } = useInfiniteScroll(
+    marktingServiceDataList,
+    marktingServiceMutate,
+    setIndexPage,
+    marktingServiceloading
+  );
+
+  return (
+    <div className="relative">
+      {marktingServiceloading && <ThreeDotsLoader />}
+      <div className="my-10 flex items-center justify-between">
+        <h1 className="text-2xl">Service</h1>
+        <div>
+          <Button onClick={() => setOpenServiceSheet(true)}>+ Add Service</Button>
+        </div>
+      </div>
+
+      {marktingServiceDataList?.data?.length === 0 ? (
+        <div className="my-10 flex items-center justify-center">
+          <div className="text-center">
+            <ReactSVG src={emtyState} />
+            <p className="pt-5">No results found</p>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <p className="my-4 text-sm font-medium text-placeholder">
+            Total {marktingServiceDataList?.data?.length} <span className="">Categories</span>
+          </p>
+          <div
+            id="scrollableDiv"
+            className=" rounded-xl bg-white p-4 shadow"
+            style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
+            {marktingServiceloading ? (
+              <CategoryListSkeleton />
+            ) : (
+              <div
+                className=" rounded-xl bg-white p-4 shadow "
+                id="scrollableDiv"
+                style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
+                <InfiniteScroll
+                  dataLength={dataList.length || 0}
+                  next={handleLoadMore}
+                  hasMore={hasMore}
+                  loader={<CategoryListSkeleton />}
+                  scrollableTarget="scrollableDiv">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Image</TableHead>
+                        <TableHead>Name</TableHead>
+                        <TableHead>Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {(dataList as any[])?.map((Category) => (
+                        <TableRow key={Category?._id}>
+                          <TableCell>
+                            {/* <a href={Category?.pictureUrl} target="_blank" rel="noreferrer">
+                              <MainAvatar
+                                name={Category?.name}
+                                src={Category?.pictureUrl}
+                                size="lg"
+                              />
+                            </a> */}
+                          </TableCell>
+                          <TableCell>{Category?.name}</TableCell>
+                          <TableCell>{/* jkhgjhjk */}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </InfiniteScroll>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <Sheet open={openServiceSheet} onOpenChange={() => setOpenServiceSheet(false)}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>{serviceId ? 'Edit service' : 'Add new service'}</SheetTitle>
+            <AddServiceForm
+              // oldData={oldData}
+              marktingServiceMutate={marktingServiceMutate}
+              setOpenServiceSheet={setOpenServiceSheet}
+            />
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}

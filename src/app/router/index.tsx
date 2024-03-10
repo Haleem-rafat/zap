@@ -16,8 +16,6 @@ import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
 import NoAcsess from '@/shared/Layouts/NoAcsess';
 import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
 
-import ErrorComponent from '@/shared/Layouts/ErrorComponent';
-
 import EventCategoryList from '@/modules/Events/Category/EventCategoryList';
 import Dashboard from '@/modules/Supplies/Dashboard/Dashboard';
 import UsersDetails from '@/modules/Supplies/Users/_Views/UsersDetails';
@@ -39,6 +37,7 @@ import Users from '@/modules/Supplies/Users/Users';
 import EventDetails from '@/modules/Events/EventlList/_View/EventDetails';
 import MarktingCategoryList from '@/modules/Markting/Category/MarktingCategoryList';
 import MarktingSubCategoryList from '@/modules/Markting/SubCategory/MarktingSubCategoryList';
+import ServiceList from '@/modules/Markting/Service/ServiceList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -144,8 +143,8 @@ export const router = createBrowserRouter([
         element: <MarktingSubCategoryList />,
       },
       {
-        path: ROUTES.MARKETING_MARKETING_LIST,
-        element: <ErrorComponent error="soon" />,
+        path: ROUTES.MARKETING_SERVICE,
+        element: <ServiceList />,
       },
 
       {

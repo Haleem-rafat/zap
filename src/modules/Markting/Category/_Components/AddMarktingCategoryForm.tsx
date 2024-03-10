@@ -86,20 +86,6 @@ export default function AddMarktingCategoryForm({
     }
   }, [categoryId]);
 
-  // if ()
-  //   return (
-  //     <div className="relative">
-  //       <ThreeDotsLoader />
-  //       <div className="flex flex-col gap-4">
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //         <Skeleton className="h-5 w-full " />
-  //       </div>
-  //     </div>
-  //   );
-
   return (
     <div className={isModal ? 'my-5' : 'relative h-[calc(100vh-100px)] pt-5'}>
       <Form {...form}>

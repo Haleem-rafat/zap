@@ -34,7 +34,7 @@ export enum ROUTES {
   // Marketing
   MARKETING_CATEGORY = '/marketing/category-list',
   MARKETING_SUB_CATEGORY = '/marketing/sub-category-list',
-  MARKETING_MARKETING_LIST = '/marketing/marketing-list',
+  MARKETING_SERVICE = '/marketing/service',
 
   ROLES = '/roles',
   ADMINS = '/admins',

@@ -1,34 +1,35 @@
 import * as Popover from '@radix-ui/react-popover';
+import { IOptions } from '@servicesTypes/event.types';
+import classNames from 'classnames';
 import { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BiDotsVerticalRounded } from 'react-icons/bi';
 import { HiOutlinePencil } from 'react-icons/hi2';
-import { generatePath, useNavigate, useSearchParams } from 'react-router-dom';
-import classNames from 'classnames';
-import { MdOutlineRemoveRedEye } from 'react-icons/md';
-import { ROUTES } from '@constants/routes';
+import { useSearchParams } from 'react-router-dom';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface PopOverMenuCategoryProps {
-  categoryOldData: {
+  subcategoryOldData: {
     name: string;
     pictureUrl: string;
+    marketingServiceCategoryId: IOptions;
   };
   setOldData: Dispatch<
     SetStateAction<{
       name: string;
       pictureUrl: string;
+      marketingServiceCategoryId: IOptions;
     }>
   >;
   subCategoryId: string;
-  setOpenCategorySheet: Dispatch<SetStateAction<boolean>>;
+  setOpenSubCategorySheet: Dispatch<SetStateAction<boolean>>;
 }
 
 export default function PopOverMenuSubCategory({
-  categoryOldData,
+  subcategoryOldData,
   setOldData,
   subCategoryId,
-  setOpenCategorySheet,
+  setOpenSubCategorySheet,
 }: PopOverMenuCategoryProps): JSX.Element {
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
@@ -52,9 +53,9 @@ export default function PopOverMenuSubCategory({
           <button
             type="button"
             onClick={() => {
-              setOpenCategorySheet(true);
+              setOpenSubCategorySheet(true);
               setSearchParams({ subCategoryId });
-              setOldData(categoryOldData);
+              setOldData(subcategoryOldData);
             }}
             className={classNames(
               'flex items-center gap-x-2 rounded-2xl p-2 text-sm font-semibold hover:bg-slate-100 ',

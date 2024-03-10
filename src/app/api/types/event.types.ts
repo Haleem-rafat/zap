@@ -79,7 +79,7 @@ export interface Medum {
   url: string;
 }
 export interface IOptions {
-  label: string;
+  label: string | JSX.Element;
   value: string;
 }
 

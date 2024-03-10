@@ -11,6 +11,7 @@ import { IMarktingService } from '@servicesTypes/markting.types';
 import { truncateString } from '@app/utils/truncateString';
 import { displaySectors } from '@app/utils/display-sectors';
 import AddServiceForm from './_Components/AddServiceForm';
+import PopOverMenuService from './_Components/PopOverMenuService';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 import {
@@ -122,7 +123,12 @@ export default function ServiceList() {
                               2
                             )}
                           </TableCell>
-                          <TableCell></TableCell>
+                          <TableCell>
+                            <PopOverMenuService
+                              serviceId={service?._id}
+                              setOpenServiceSheet={setOpenServiceSheet}
+                            />
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

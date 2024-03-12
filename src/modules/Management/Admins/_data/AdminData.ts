@@ -80,19 +80,19 @@ export const permissions: PermissionCategory[] = [
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
   {
-    name: 'cities',
-    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
-  },
-  {
-    name: 'countries',
-    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
-  },
-  {
     name: 'marketingService',
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
   {
     name: 'marketingServiceCategories',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
+    name: 'cities',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
+    name: 'countries',
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
   {

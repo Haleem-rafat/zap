@@ -5,39 +5,40 @@ import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from './protected-route';
 import App from '@/App';
 
-import SignIn from '@/modules/Auth/SignIn';
-import Verification from '@/modules/Auth/Verification';
 import ForgotPassword from '@/modules/Auth/ForgotPassword';
 import ResetYourPassword from '@/modules/Auth/ResetYourPassword';
+import SignIn from '@/modules/Auth/SignIn';
+import Verification from '@/modules/Auth/Verification';
 
 import MobileFaild from '@/shared/Layouts/MobilePaymnetScreens/MobileFaild';
 import MobileSuscess from '@/shared/Layouts/MobilePaymnetScreens/MobileSuscess';
 
-import NoAcsess from '@/shared/Layouts/NoAcsess';
 import ErrorBoundary from '@/shared/Layouts/ErrorBoundary';
+import NoAcsess from '@/shared/Layouts/NoAcsess';
 
 import EventCategoryList from '@/modules/Events/Category/EventCategoryList';
-import Dashboard from '@/modules/Supplies/Dashboard/Dashboard';
-import UsersDetails from '@/modules/Supplies/Users/_Views/UsersDetails';
-import ClinicsList from '@/modules/Supplies/Clinics/ClinicsList';
 import EvevntList from '@/modules/Events/EventlList/EvevntList';
-import OfferDetails from '@/modules/Supplies/Offers/_View/OfferDetails';
-import OffersList from '@/modules/Supplies/Offers/OffersList';
-import ProductDetailsBundle from '@/modules/Supplies/Products/_Components/_View/ProductDetailsBundle';
-import Products from '@/modules/Supplies/Products/ProductsList';
 import Category from '@/modules/Supplies/Category/Category';
-import OrderDetails from '@/modules/Supplies/Orders/_View/OrderDetails';
-import OrdersList from '@/modules/Supplies/Orders/OrdersList';
+import ClinicsList from '@/modules/Supplies/Clinics/ClinicsList';
 import ClinicsDetails from '@/modules/Supplies/Clinics/_View/ClinicsDetails';
+import Dashboard from '@/modules/Supplies/Dashboard/Dashboard';
+import OffersList from '@/modules/Supplies/Offers/OffersList';
+import OfferDetails from '@/modules/Supplies/Offers/_View/OfferDetails';
+import OrdersList from '@/modules/Supplies/Orders/OrdersList';
+import OrderDetails from '@/modules/Supplies/Orders/_View/OrderDetails';
+import Products from '@/modules/Supplies/Products/ProductsList';
+import ProductDetailsBundle from '@/modules/Supplies/Products/_Components/_View/ProductDetailsBundle';
+import UsersDetails from '@/modules/Supplies/Users/_Views/UsersDetails';
 
+import EventDetails from '@/modules/Events/EventlList/_View/EventDetails';
 import Admins from '@/modules/Management/Admins/Admins';
 import Roles from '@/modules/Management/Roles/Roles';
 import Setting from '@/modules/Management/Setting/Setting';
-import Users from '@/modules/Supplies/Users/Users';
-import EventDetails from '@/modules/Events/EventlList/_View/EventDetails';
 import MarktingCategoryList from '@/modules/Markting/Category/MarktingCategoryList';
-import MarktingSubCategoryList from '@/modules/Markting/SubCategory/MarktingSubCategoryList';
+import RequestList from '@/modules/Markting/Request/RequestList';
 import ServiceList from '@/modules/Markting/Service/ServiceList';
+import MarktingSubCategoryList from '@/modules/Markting/SubCategory/MarktingSubCategoryList';
+import Users from '@/modules/Supplies/Users/Users';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -145,6 +146,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.MARKETING_SERVICE,
         element: <ServiceList />,
+      },
+      {
+        path: ROUTES.MARKETING_REUEST,
+        element: <RequestList />,
       },
 
       {

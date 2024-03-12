@@ -98,6 +98,32 @@ class marktingService {
     return cloudURL;
   }
 
+  // Request
+  public async MarktingRequestList(params): Promise<ICustomResponse<any[]>> {
+    const { data } = await api.get(EAPI.MARKTING_REQUESTS, { params });
+    return data;
+  }
+  public async MarktingRequestById(
+    marketingServiceRequestId: string
+  ): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(
+      `${EAPI.MARKTING_REQUESTS_DETAILS}/${marketingServiceRequestId}}`
+    );
+    return data;
+  }
+  public async MarktingRequesAccept(marketingServiceRequestId: string) {
+    const { data } = await api.patch(
+      `${EAPI.MARKTING_REQUESTS_ACCEPT}/${marketingServiceRequestId}}`
+    );
+    return data;
+  }
+  public async MarktingRequestReject(marketingServiceRequestId: string) {
+    const { data } = await api.patch(
+      `${EAPI.MARKTING_REQUESTS_REJECT}/${marketingServiceRequestId}}`
+    );
+    return data;
+  }
+
   /* API SCHEMAS */
   public addMarktingCategorySchema = Yup.object().shape({
     pictureUrl: Yup.string().required('Picture can not be empty'),

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { BsBoxSeam, BsCalendar4Event } from 'react-icons/bs';
 import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
+import { VscGitPullRequestCreate } from 'react-icons/vsc';
 import { LiaUsersCogSolid } from 'react-icons/lia';
 import { LuUserCheck2 } from 'react-icons/lu';
 import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
@@ -135,11 +136,14 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
           icon: <MdOutlineAddBusiness size={20} />,
           canAccess: true,
         },
+        {
+          label: 'Request',
+          link: ROUTES.MARKETING_REUEST,
+          icon: <VscGitPullRequestCreate size={20} />,
+          canAccess: true,
+        },
       ],
     },
-  ];
-
-  const navItemsManagment = [
     {
       label: 'Management',
       nsetedtabs: [
@@ -173,6 +177,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
       ],
     },
   ];
+
   const [dropdownState, setDropdownState] = useState({
     Supplies: true,
     Event: true,
@@ -257,52 +262,6 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                   </div>
                 ))}
               </div>
-              {navItemsManagment.map((nav) => (
-                <div key={nav.label}>
-                  <div
-                    className={classNames(
-                      'flex cursor-pointer justify-between pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant'
-                    )}
-                    onClick={(): void => {
-                      toggleDropdown(nav.label);
-                    }}>
-                    <p className="px-2">{nav.label}</p>
-                    <RiArrowDropDownLine
-                      className={classNames('my-1 translate-x-0 rotate-0 delay-100 duration-100', {
-                        'rotate-180': dropdownState[nav.label],
-                      })}
-                    />
-                  </div>
-                  <div>
-                    <motion.div
-                      className="nested-dropdown overflow-hidden"
-                      initial={{ opacity: 1, height: 0 }}
-                      animate={{
-                        height: dropdownState[nav.label] ? 'auto' : '0',
-                      }}>
-                      {nav?.nsetedtabs?.map((item) => (
-                        <NavLink
-                          to={item.link}
-                          key={item.label}
-                          onClick={closeSidebar}
-                          className={({ isActive }): string =>
-                            classNames(
-                              'flex w-[206px] gap-4 overflow-hidden rounded-lg px-6 py-4 text-primary',
-                              {
-                                'bg-primary-Variant/20 font-semibold text-primary-Variant ':
-                                  isActive,
-                              },
-                              { hidden: !item.canAccess }
-                            )
-                          }>
-                          {item.icon}
-                          {item.label}
-                        </NavLink>
-                      ))}
-                    </motion.div>
-                  </div>
-                </div>
-              ))}
             </div>
           </motion.aside>
         </>
@@ -363,51 +322,6 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
                 </div>
               ))}
             </div>
-            {navItemsManagment.map((nav) => (
-              <div key={nav.label}>
-                <div
-                  className={classNames(
-                    'flex cursor-pointer pb-4 pt-6 text-start text-lg font-semibold text-primary-Variant'
-                  )}
-                  onClick={(): void => {
-                    toggleDropdown(nav.label);
-                  }}>
-                  <p className="px-2">{nav.label}</p>
-                  <RiArrowDropDownLine
-                    className={classNames('my-1 translate-x-0 rotate-0 delay-100 duration-100', {
-                      'rotate-180': dropdownState[nav.label],
-                    })}
-                  />
-                </div>
-                <div>
-                  <motion.div
-                    className="nested-dropdown overflow-hidden"
-                    initial={{ opacity: 1, height: 0 }}
-                    animate={{
-                      height: dropdownState[nav.label] ? 'auto' : '0',
-                    }}>
-                    {nav?.nsetedtabs?.map((item) => (
-                      <NavLink
-                        to={item.link}
-                        key={item.label}
-                        onClick={closeSidebar}
-                        className={({ isActive }): string =>
-                          classNames(
-                            'flex w-[206px] gap-4 overflow-hidden rounded-lg px-6 py-4 text-primary',
-                            {
-                              'bg-primary-Variant/20 font-semibold text-primary-Variant ': isActive,
-                            },
-                            { hidden: !item.canAccess }
-                          )
-                        }>
-                        {item.icon}
-                        {item.label}
-                      </NavLink>
-                    ))}
-                  </motion.div>
-                </div>
-              </div>
-            ))}
           </div>
         </aside>
       )}

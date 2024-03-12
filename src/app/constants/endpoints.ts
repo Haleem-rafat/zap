@@ -50,21 +50,29 @@ export enum EAPI {
   PRODUCT_BUNDLE = '/products/admin/product/bundle',
   PRODUCT_DETAILS = '/products/admin/product/details',
   PRODUCT_ARCHIVE = '/products/admin/product/archive',
+
   PRODUCT_UN_ARCHIVE = '/products/admin/product/unarchive',
+
   PRODUCT_PRE_SIGNED_URL = '/products/admin/product/pre-signed-url',
   PRODUCT_PAYMENT_METHOD = '/products/admin/payment-methods',
   PRODUCT_SHIPPING = '/products/admin/shipping',
+
   PRODUCT_CURRENIES = '/products/admin/payment-methods/supported-currencies',
+  //----------------------------------------------------------------------------------------------------------//
 
   // offer
   OFFERS = '/products/admin/offers',
+  //----------------------------------------------------------------------------------------------------------//
 
   // events
   EVENT = '/events/admin/events',
   EVENT_MEDIA_PRE_SIGNED_URL = '/events/admin/events/pre-signed-url',
-  EVENT_CATEGORY_PRE_SIGNED_URL = '/events/admin/event-categories/pre-signed-url',
+
   EVENT_CATEGORY = '/events/admin/event-categories',
+  EVENT_CATEGORY_PRE_SIGNED_URL = '/events/admin/event-categories/pre-signed-url',
+
   EVENT_SUB_CATEGORY = '/events/admin/event-categories/subcategories',
+  //----------------------------------------------------------------------------------------------------------//
 
   // markting
   MARKTING_CATEGORY = '/marketingservices/admin/marketingservice-categories',
@@ -76,13 +84,21 @@ export enum EAPI {
   MARKTING_SERVICE = '/marketingservices/admin/marketingservices',
   MARKTING_SERVICE_PRE_SIGNED_URL = '/marketingservices/admin/marketingservices/pre-signed-url',
 
+  MARKTING_REQUESTS = '/marketingservices/admin/marketingservice-requests',
+  MARKTING_REQUESTS_DETAILS = '/marketingservices/admin/marketingservice-requests/details',
+  MARKTING_REQUESTS_ACCEPT = '/marketingservices/admin/marketingservice-requests/accept',
+  MARKTING_REQUESTS_REJECT = '/marketingservices/admin/marketingservice-requests/reject',
+  //----------------------------------------------------------------------------------------------------------//
+
   // brand
   BRAND = '/products/admin/brand',
   APPLICATION_SITE = '/products/admin/application-Site',
   DEGREE_OF_PENTRATION = '/products/admin/degree-of-penetration',
   INGREDIENT = '/products/admin/ingredient',
+  //----------------------------------------------------------------------------------------------------------//
 
   // areas
   CONTRIES = '/areas/admin/countries',
   CITIES = '/areas/admin/cities',
+  //----------------------------------------------------------------------------------------------------------//
 }

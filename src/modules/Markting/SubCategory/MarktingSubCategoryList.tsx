@@ -76,7 +76,7 @@ export default function MarktingSubCategoryList() {
 
   useEffect(() => {
     setCategoryId(marktingCategoryList && marktingCategoryList[0]?._id);
-  }, []);
+  }, [marktingCategoryList]);
 
   return (
     <div className="relative">
@@ -89,7 +89,9 @@ export default function MarktingSubCategoryList() {
       </div>
       <div>
         <p className="pb-2 font-bold text-primary">Select category </p>
-        <Select onValueChange={(e) => setCategoryId(e)}>
+        <Select
+          defaultValue={marktingCategoryList && marktingCategoryList[0]?.name}
+          onValueChange={(e) => setCategoryId(e)}>
           <SelectTrigger>
             <SelectValue placeholder="Select category" />
           </SelectTrigger>

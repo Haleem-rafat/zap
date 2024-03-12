@@ -122,19 +122,28 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
           label: 'Category',
           link: ROUTES.MARKETING_CATEGORY,
           icon: <TbCategory size={20} />,
-          canAccess: true,
+          canAccess: usePermission({
+            role: EPermissionRole.MARKTING_SERVICE_CATEGORY,
+            action: EPermissionAction.READ,
+          }),
         },
         {
           label: 'Sub category',
           link: ROUTES.MARKETING_SUB_CATEGORY,
           icon: <TbLayersSubtract size={20} />,
-          canAccess: true,
+          canAccess: usePermission({
+            role: EPermissionRole.MARKTING_SERVICE_CATEGORY,
+            action: EPermissionAction.READ,
+          }),
         },
         {
           label: 'Services',
           link: ROUTES.MARKETING_SERVICE,
           icon: <MdOutlineAddBusiness size={20} />,
-          canAccess: true,
+          canAccess: usePermission({
+            role: EPermissionRole.MARKTING_SERVICE,
+            action: EPermissionAction.READ,
+          }),
         },
         {
           label: 'Request',

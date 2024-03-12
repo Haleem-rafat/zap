@@ -43,7 +43,7 @@ export default function MainAttachmentUpload({
       setFilePreviews(field?.value);
       setCloudURLs(field?.value);
     }
-  }, []);
+  }, [field?.value?.length >= 0]);
 
   useEffect(() => {
     field.onChange(cloudURLs);

@@ -87,7 +87,7 @@ export default function MainVideoUpload({
       setFilePreview(field?.value || '');
       setCloudURL(field?.value || '');
     }
-  }, []);
+  }, [field?.value?.length >= 0]);
 
   useEffect(() => {
     field.onChange(cloudURL || '');

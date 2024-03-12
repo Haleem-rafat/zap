@@ -8,16 +8,11 @@ import { Button, MainImageUpload, TostMessage } from '@UI/index';
 import { ICustomError, IResponsePayload } from '@app/api/api-types';
 
 import { AxiosError } from 'axios';
-import useSWR, { KeyedMutator } from 'swr';
+import { KeyedMutator } from 'swr';
 
 import { yupResolver } from '@hookform/resolvers/yup';
-import categoryService from '@services/category.service';
-import { ICategoryList } from '@servicesTypes/category.types';
-import { useSearchParams } from 'react-router-dom';
-import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
-import eventService from '@services/event.service';
 import marktingService from '@services/markting.service';
-import { Skeleton } from '@/shadecn/components/ui/skeleton';
+import { useSearchParams } from 'react-router-dom';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,

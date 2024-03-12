@@ -1,5 +1,5 @@
 import marktingService from '@services/markting.service';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import useSWR from 'swr';
 import { useSearchParams } from 'react-router-dom';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
@@ -51,6 +51,10 @@ export default function ServiceList() {
     setIndexPage,
     marktingServiceloading
   );
+
+  useEffect(() => {
+    !openServiceSheet && setSearchParams({});
+  }, [openServiceSheet]);
 
   return (
     <div className="relative">
@@ -145,7 +149,6 @@ export default function ServiceList() {
           <SheetHeader>
             <SheetTitle>{serviceId ? 'Edit service' : 'Add new service'}</SheetTitle>
             <AddServiceForm
-              // oldData={oldData}
               marktingServiceMutate={marktingServiceMutate}
               setOpenServiceSheet={setOpenServiceSheet}
             />

@@ -1,6 +1,7 @@
 import { EAPI } from '@constants/endpoints';
-import * as Yup from 'yup';
+import { IMarktingService } from '@servicesTypes/markting.types';
 import axios from 'axios';
+import * as Yup from 'yup';
 import api from '..';
 import { ICustomResponse } from '../api-types';
 
@@ -60,8 +61,12 @@ class marktingService {
   }
 
   // service
-  public async MarktingServiceList(params): Promise<ICustomResponse<any[]>> {
+  public async MarktingServiceList(params): Promise<ICustomResponse<IMarktingService[]>> {
     const { data } = await api.get(EAPI.MARKTING_SERVICE, { params });
+    return data;
+  }
+  public async MarktingServiceById(serviceId): Promise<ICustomResponse<IMarktingService>> {
+    const { data } = await api.get(`${EAPI.MARKTING_SERVICE}/${serviceId}`);
     return data;
   }
   public async addMarktingService(body) {
@@ -99,6 +104,31 @@ class marktingService {
     marketingServiceCategoryId: Yup.object()
       .nullable()
       .required('Marketing service category can not be empty'),
+  });
+
+  public addMarktingServiceSchema = Yup.object().shape({
+    title: Yup.string().required('Title can not be empty'),
+    description: Yup.string().required('Description can not be empty'),
+    price: Yup.number().required('Price can not be empty'),
+    currency: Yup.object().required('Currency can not be empty'),
+    marketingServiceCategoryId: Yup.object()
+      .shape({
+        label: Yup.mixed(),
+        value: Yup.string(),
+      })
+      .nullable()
+      .required('Marketing service category can not be empty'),
+    marketingServiceSubCategoryId: Yup.object()
+      .shape({
+        label: Yup.mixed(),
+        value: Yup.string(),
+      })
+      .nullable()
+      .required('Marketing service sub category can not be empty'),
+    itemsOffered: Yup.array()
+      .min(1, 'Items offered can not be empty')
+      .required('Items offered can not be empty'),
+    images: Yup.array().min(1, 'Images can not be empty').required('Images can not be empty'),
   });
 }
 

@@ -1,5 +1,5 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
@@ -10,6 +10,7 @@ import { Button, MainImagesListUpload, MinaSelect, MultiTextFields, TostMessage 
 import marktingService from '@services/markting.service';
 import productService from '@services/product.service';
 import useSWR, { KeyedMutator } from 'swr';
+import { IMarktingService } from '@servicesTypes/markting.types';
 import {
   Form,
   FormControl,
@@ -20,6 +21,7 @@ import {
 } from '@/shadecn/components/ui/form';
 import { Input } from '@/shadecn/components/ui/input';
 import { Textarea } from '@/shadecn/components/ui/textarea';
+import AdminFormSkeleton from '@/modules/Management/Admins/_Components/AdminFormSkeleton';
 
 interface IAddServiceFormProps {
   marktingServiceMutate: KeyedMutator<IResponsePayload<any[]>>;
@@ -38,44 +40,21 @@ export default function AddServiceForm({
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
-  const form = useForm();
+  const form = useForm({ resolver: yupResolver(marktingService.addMarktingServiceSchema) });
 
   const marketingServiceCategoryId = form.watch('marketingServiceCategoryId')?.value;
 
-  console.log(marketingServiceCategoryId);
-
-  const {
-    data: currenieOptions,
-    isLoading: currenieloading,
-    mutate: currenieMutate,
-  } = useSWR(['get-all-currenie'], () =>
+  const { data: currenieOptions, isLoading: currenieloading } = useSWR(['get-all-currenie'], () =>
     productService.getAllCurrencies().then((data) => data?.payload.data)
   );
 
-  const currencyOptions = currenieOptions?.map((currency) => ({
-    label: currency?.currency,
-    value: currency?._id,
-  }));
-
   const { data: marktingCategoryList, isLoading: marktingCategoryloading } = useSWR(
-    ['get-all-marktingCategory'],
+    ['get-all-markting-Category'],
     () => marktingService.marktingCategoryList().then((data) => data?.payload?.data)
   );
 
-  const marktingCategoryOptions =
-    marktingCategoryList &&
-    marktingCategoryList?.map((e) => ({
-      label: (
-        <div className="flex items-center gap-2">
-          <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
-          <p>{e?.name}</p>
-        </div>
-      ),
-      value: e?._id,
-    }));
-
   const { data: marktingSubCategoryList, isLoading: marktingSubCategoryloading } = useSWR(
-    ['get-all-marktingSubCategory', marketingServiceCategoryId],
+    ['get-all-markting-Sub-Category', marketingServiceCategoryId],
     () =>
       marketingServiceCategoryId &&
       marktingService
@@ -84,22 +63,45 @@ export default function AddServiceForm({
         })
         .then((data) => data?.payload?.data)
   );
+  const { data: marktingServiceByIdData, isLoading: marktingServiceByIdDataloading } = useSWR(
+    ['get-markting-service-by-id', serviceId],
+    () =>
+      serviceId &&
+      marktingService
+        .MarktingServiceById(serviceId)
+        .then((data) => data?.payload?.data?.data as IMarktingService)
+  );
 
-  const marktingSubCategoryOptions =
-    marktingSubCategoryList &&
-    marktingSubCategoryList?.map((e) => ({
-      label: (
-        <div className="flex items-center gap-2">
-          <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
-          <p>{e?.name}</p>
-        </div>
-      ),
-      value: e?._id,
-    }));
+  const currencyOptions = currenieOptions?.map((currency) => ({
+    label: currency?.currency,
+    value: currency?._id,
+  }));
+
+  const marktingCategoryOptions = marktingCategoryList
+    ? marktingCategoryList?.map((e) => ({
+        label: (
+          <div className="flex items-center gap-2">
+            <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
+            <p>{e?.name}</p>
+          </div>
+        ),
+        value: e?._id,
+      }))
+    : undefined;
+
+  const marktingSubCategoryOptions = marktingSubCategoryList
+    ? marktingSubCategoryList?.map((e) => ({
+        label: (
+          <div className="flex items-center gap-2">
+            <img className="h-10 w-10 rounded-full object-cover" src={e?.pictureUrl} />
+            <p>{e?.name}</p>
+          </div>
+        ),
+        value: e?._id,
+      }))
+    : undefined;
 
   const handelOnSubmit = (values) => {
-    console.log(values);
-
     const body = {
       title: values?.title,
       description: values?.description,
@@ -130,6 +132,47 @@ export default function AddServiceForm({
         setIsLoading(false);
       });
   };
+
+  useEffect(() => {
+    form.setValue('title', marktingServiceByIdData?.title);
+    form.setValue('description', marktingServiceByIdData?.description);
+    form.setValue('price', marktingServiceByIdData?.price);
+    form.setValue('currency', { value: null, label: marktingServiceByIdData?.currency });
+    form.setValue('marketingServiceCategoryId', {
+      value: marktingServiceByIdData?.marketingServiceCategory?._id,
+      label: (
+        <div className="flex items-center gap-2">
+          <img
+            className="h-10 w-10 rounded-full object-cover"
+            src={marktingServiceByIdData?.marketingServiceCategory?.pictureUrl}
+          />
+          <p>{marktingServiceByIdData?.marketingServiceCategory?.name}</p>
+        </div>
+      ),
+    });
+    form.setValue('marketingServiceSubCategoryId', {
+      value: marktingServiceByIdData?.marketingServiceSubCategory?._id,
+      label: (
+        <div className="flex items-center gap-2">
+          <img
+            className="h-10 w-10 rounded-full object-cover"
+            src={marktingServiceByIdData?.marketingServiceSubCategory?.pictureUrl}
+          />
+          <p>{marktingServiceByIdData?.marketingServiceSubCategory?.name}</p>
+        </div>
+      ),
+    });
+    form.setValue(
+      'itemsOffered',
+      marktingServiceByIdData?.itemsOffered?.map((e) => e)
+    );
+    form.setValue(
+      'images',
+      marktingServiceByIdData?.images?.map((e) => e)
+    );
+  }, [marktingServiceByIdData, serviceId]);
+
+  if (marktingServiceByIdDataloading) return <AdminFormSkeleton />;
 
   return (
     <div className="h-[calc(100vh-50px)] overflow-y-scroll px-1 pb-28 pt-5">

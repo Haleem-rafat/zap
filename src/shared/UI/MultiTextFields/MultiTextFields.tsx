@@ -35,7 +35,7 @@ const MultiTextFields = ({ field, placeholder }: IMultiTextFieldsProps) => {
     if (field?.value) {
       setListItems(field?.value);
     }
-  }, []);
+  }, [field?.value?.length >= 0]);
 
   useEffect(() => {
     field?.onChange(listItems);

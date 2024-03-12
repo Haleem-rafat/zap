@@ -71,6 +71,7 @@ export default function AddServiceForm({
         .MarktingServiceById(serviceId)
         .then((data) => data?.payload?.data?.data as IMarktingService)
   );
+  //TODO: call adhame to remove it
 
   const currencyOptions = currenieOptions?.map((currency) => ({
     label: currency?.currency,
@@ -137,31 +138,46 @@ export default function AddServiceForm({
     form.setValue('title', marktingServiceByIdData?.title);
     form.setValue('description', marktingServiceByIdData?.description);
     form.setValue('price', marktingServiceByIdData?.price);
-    form.setValue('currency', { value: null, label: marktingServiceByIdData?.currency });
-    form.setValue('marketingServiceCategoryId', {
-      value: marktingServiceByIdData?.marketingServiceCategory?._id,
-      label: (
-        <div className="flex items-center gap-2">
-          <img
-            className="h-10 w-10 rounded-full object-cover"
-            src={marktingServiceByIdData?.marketingServiceCategory?.pictureUrl}
-          />
-          <p>{marktingServiceByIdData?.marketingServiceCategory?.name}</p>
-        </div>
-      ),
-    });
-    form.setValue('marketingServiceSubCategoryId', {
-      value: marktingServiceByIdData?.marketingServiceSubCategory?._id,
-      label: (
-        <div className="flex items-center gap-2">
-          <img
-            className="h-10 w-10 rounded-full object-cover"
-            src={marktingServiceByIdData?.marketingServiceSubCategory?.pictureUrl}
-          />
-          <p>{marktingServiceByIdData?.marketingServiceSubCategory?.name}</p>
-        </div>
-      ),
-    });
+    form.setValue(
+      'currency',
+      marktingServiceByIdData?.currency
+        ? { value: null, label: marktingServiceByIdData?.currency }
+        : undefined
+    );
+    form.setValue(
+      'marketingServiceCategoryId',
+      marktingServiceByIdData?.marketingServiceCategory
+        ? {
+            value: marktingServiceByIdData?.marketingServiceCategory?._id,
+            label: (
+              <div className="flex items-center gap-2">
+                <img
+                  className="h-10 w-10 rounded-full object-cover"
+                  src={marktingServiceByIdData?.marketingServiceCategory?.pictureUrl}
+                />
+                <p>{marktingServiceByIdData?.marketingServiceCategory?.name}</p>
+              </div>
+            ),
+          }
+        : null
+    );
+    form.setValue(
+      'marketingServiceSubCategoryId',
+      marktingServiceByIdData?.marketingServiceSubCategory
+        ? {
+            value: marktingServiceByIdData?.marketingServiceSubCategory?._id,
+            label: (
+              <div className="flex items-center gap-2">
+                <img
+                  className="h-10 w-10 rounded-full object-cover"
+                  src={marktingServiceByIdData?.marketingServiceSubCategory?.pictureUrl}
+                />
+                <p>{marktingServiceByIdData?.marketingServiceSubCategory?.name}</p>
+              </div>
+            ),
+          }
+        : null
+    );
     form.setValue(
       'itemsOffered',
       marktingServiceByIdData?.itemsOffered?.map((e) => e)

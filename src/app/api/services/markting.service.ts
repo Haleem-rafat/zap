@@ -1,5 +1,9 @@
 import { EAPI } from '@constants/endpoints';
-import { IMarktingService } from '@servicesTypes/markting.types';
+import {
+  IMarktingService,
+  MarketingServiceCategory,
+  MarketingServiceSubCategory,
+} from '@servicesTypes/markting.types';
 import axios from 'axios';
 import * as Yup from 'yup';
 import api from '..';
@@ -7,7 +11,7 @@ import { ICustomResponse } from '../api-types';
 
 class marktingService {
   // category
-  public async marktingCategoryList(): Promise<ICustomResponse<any[]>> {
+  public async marktingCategoryList(): Promise<ICustomResponse<MarketingServiceCategory[]>> {
     const { data } = await api.get(EAPI.MARKTING_CATEGORY);
     return data;
   }
@@ -15,11 +19,11 @@ class marktingService {
     const { data } = await api.post(EAPI.MARKTING_CATEGORY, body);
     return data;
   }
-  public async editMarktingCategory(categoryId, body): Promise<ICustomResponse<any[]>> {
+  public async editMarktingCategory(categoryId, body) {
     const { data } = await api.patch(`${EAPI.MARKTING_CATEGORY}/${categoryId}`, body);
     return data;
   }
-  public async uploadCategoryMarkting(file: File): Promise<any> {
+  public async uploadCategoryMarkting(file: File) {
     const { name: filename, type: fileType } = file;
     const fileExt = file.name.split('.').pop();
     const { data } = await api.get(EAPI.MARKTING_CATEGORY_PRE_SIGNED_URL, {
@@ -34,7 +38,9 @@ class marktingService {
   }
 
   // sub category
-  public async marktingSubCategoryList(params): Promise<ICustomResponse<any[]>> {
+  public async marktingSubCategoryList(
+    params
+  ): Promise<ICustomResponse<MarketingServiceSubCategory[]>> {
     const { data } = await api.get(EAPI.MARKTING_SUB_CATEGORY, { params });
     return data;
   }
@@ -42,11 +48,11 @@ class marktingService {
     const { data } = await api.post(EAPI.MARKTING_SUB_CATEGORY, body);
     return data;
   }
-  public async editMarktingSubCategory(subCategoryId, body): Promise<ICustomResponse<any[]>> {
+  public async editMarktingSubCategory(subCategoryId, body) {
     const { data } = await api.patch(`${EAPI.MARKTING_SUB_CATEGORY}/${subCategoryId}`, body);
     return data;
   }
-  public async uploadCategorySubMarkting(file: File): Promise<any> {
+  public async uploadCategorySubMarkting(file: File) {
     const { name: filename, type: fileType } = file;
     const fileExt = file.name.split('.').pop();
     const { data } = await api.get(EAPI.MARKTING_SUB_CATEGORY_PRE_SIGNED_URL, {
@@ -78,7 +84,7 @@ class marktingService {
     return data;
   }
 
-  public async uploadMarktingService(file: File): Promise<any> {
+  public async uploadMarktingService(file: File) {
     const { name: filename, type: fileType } = file;
     const fileExt = file.name.split('.').pop();
     const { data } = await api.get(EAPI.MARKTING_SERVICE_PRE_SIGNED_URL, {

@@ -9,6 +9,10 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ReactSVG } from 'react-svg';
 import useSWR from 'swr';
+import {
+  MarketingServiceCategory,
+  MarketingServiceSubCategory,
+} from '@servicesTypes/markting.types';
 import AddMarktingSubCategoryForm from './_Components/AddMarktingSubCategoryForm';
 import PopOverMenuSubCategory from './_Components/PopOverMenuSubCategory';
 import {
@@ -47,7 +51,9 @@ export default function MarktingSubCategoryList() {
     isLoading: marktingCategoryloading,
     mutate: marktingCategoryMutate,
   } = useSWR(['get-all-marktingCategory-options'], () =>
-    marktingService.marktingCategoryList().then((data) => data?.payload?.data)
+    marktingService
+      .marktingCategoryList()
+      .then((data) => data?.payload?.data as MarketingServiceCategory[])
   );
 
   const {
@@ -55,12 +61,12 @@ export default function MarktingSubCategoryList() {
     isLoading: marktingSubCategoryloading,
     mutate: marktingSubCategoryMutate,
   } = useSWR(
-    ['get-all-marktingSubCategory', categoryId],
+    ['get-all-markting-Sub-Category', categoryId],
     () =>
       categoryId &&
       marktingService
         .marktingSubCategoryList({ marketingServiceCategoryId: categoryId })
-        .then((data) => data?.payload)
+        .then((data) => data?.payload?.data as MarketingServiceSubCategory[])
   );
 
   useEffect(() => {
@@ -68,7 +74,9 @@ export default function MarktingSubCategoryList() {
     marktingCategoryMutate();
   }, [openSubCategorySheet]);
 
-  // console.log(marktingSubCategoryList);
+  useEffect(() => {
+    setCategoryId(marktingCategoryList && marktingCategoryList[0]?._id);
+  }, []);
 
   return (
     <div className="relative">
@@ -81,9 +89,7 @@ export default function MarktingSubCategoryList() {
       </div>
       <div>
         <p className="pb-2 font-bold text-primary">Select category </p>
-        <Select
-          onValueChange={(e) => setCategoryId(e)}
-          defaultValue={marktingCategoryList && marktingCategoryList[0]?._id}>
+        <Select onValueChange={(e) => setCategoryId(e)}>
           <SelectTrigger>
             <SelectValue placeholder="Select category" />
           </SelectTrigger>
@@ -104,7 +110,7 @@ export default function MarktingSubCategoryList() {
         </p>
       </div>
 
-      {marktingSubCategoryList?.data?.length === 0 ? (
+      {marktingSubCategoryList?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
             <ReactSVG src={emtyState} />
@@ -114,7 +120,7 @@ export default function MarktingSubCategoryList() {
       ) : (
         <div>
           <p className="my-4 text-sm font-medium text-placeholder">
-            Total {marktingSubCategoryList?.data?.length} <span className="">Categories</span>
+            Total {marktingSubCategoryList?.length} <span className="">Categories</span>
           </p>
           <div
             id="scrollableDiv"
@@ -132,43 +138,37 @@ export default function MarktingSubCategoryList() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {(marktingSubCategoryList?.data as EventCategory[])?.map((subCategory) => (
-                    <TableRow key={subCategory?._id}>
-                      <TableCell>
-                        <a href={subCategory?.pictureUrl} target="_blank" rel="noreferrer">
-                          <MainAvatar
-                            name={subCategory?.name}
-                            src={subCategory?.pictureUrl}
-                            size="lg"
+                  {(marktingSubCategoryList as MarketingServiceSubCategory[])?.map(
+                    (subCategory) => (
+                      <TableRow key={subCategory?._id}>
+                        <TableCell>
+                          <a href={subCategory?.pictureUrl} target="_blank" rel="noreferrer">
+                            <MainAvatar
+                              name={subCategory?.name}
+                              src={subCategory?.pictureUrl}
+                              size="lg"
+                            />
+                          </a>
+                        </TableCell>
+                        <TableCell>{subCategory?.name}</TableCell>
+                        <TableCell>
+                          <PopOverMenuSubCategory
+                            subcategoryOldData={{
+                              name: subCategory?.name,
+                              pictureUrl: subCategory?.pictureUrl,
+                              marketingServiceCategoryId: {
+                                label: subCategory?.marketingServiceCategory?.name,
+                                value: subCategory?.marketingServiceCategory?._id,
+                              },
+                            }}
+                            setOldData={setOldData}
+                            subCategoryId={subCategory?._id}
+                            setOpenSubCategorySheet={setOpenSubCategorySheet}
                           />
-                        </a>
-                      </TableCell>
-                      <TableCell>{subCategory?.name}</TableCell>
-                      <TableCell>
-                        <PopOverMenuSubCategory
-                          subcategoryOldData={{
-                            name: subCategory?.name,
-                            pictureUrl: subCategory?.pictureUrl,
-                            marketingServiceCategoryId: {
-                              label: (
-                                <div className="flex items-center gap-2">
-                                  <img
-                                    className="h-10 w-10 rounded-full object-cover"
-                                    src={subCategory?.pictureUrl}
-                                  />
-                                  <p>{subCategory?.name}</p>
-                                </div>
-                              ),
-                              value: subCategory?._id,
-                            },
-                          }}
-                          setOldData={setOldData}
-                          subCategoryId={subCategory?._id}
-                          setOpenSubCategorySheet={setOpenSubCategorySheet}
-                        />
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                        </TableCell>
+                      </TableRow>
+                    )
+                  )}
                 </TableBody>
               </Table>
             )}

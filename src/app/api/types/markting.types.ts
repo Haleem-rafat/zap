@@ -21,4 +21,8 @@ export interface MarketingServiceSubCategory {
   _id: string;
   name: string;
   pictureUrl: string;
+  marketingServiceCategory?: {
+    _id: string;
+    name: string;
+  };
 }

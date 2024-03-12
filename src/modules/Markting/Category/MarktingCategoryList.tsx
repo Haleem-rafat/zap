@@ -8,6 +8,7 @@ import emtyState from '@assets/icons/emty-state.svg';
 import { Button, MainAvatar } from '@UI/index';
 import { EventCategory } from '@servicesTypes/event.types';
 import marktingService from '@services/markting.service';
+import { MarketingServiceCategory } from '@servicesTypes/markting.types';
 import PopOverMenuCategory from './_Components/PopOverMenuCategory';
 import AddMarktingCategoryForm from './_Components/AddMarktingCategoryForm';
 import {
@@ -36,8 +37,10 @@ export default function MarktingCategoryList() {
     data: marktingCategoryList,
     isLoading: marktingCategoryloading,
     mutate: marktingCategoryMutate,
-  } = useSWR(['get-all-marktingCategory'], () =>
-    marktingService.marktingCategoryList().then((data) => data?.payload)
+  } = useSWR(['get-all-markting-Category'], () =>
+    marktingService
+      .marktingCategoryList()
+      .then((data) => data?.payload?.data as MarketingServiceCategory[])
   );
 
   useEffect(() => {
@@ -54,7 +57,7 @@ export default function MarktingCategoryList() {
         </div>
       </div>
 
-      {marktingCategoryList?.data?.length === 0 ? (
+      {marktingCategoryList?.length === 0 ? (
         <div className="my-10 flex items-center justify-center">
           <div className="text-center">
             <ReactSVG src={emtyState} />
@@ -64,7 +67,7 @@ export default function MarktingCategoryList() {
       ) : (
         <div>
           <p className="my-4 text-sm font-medium text-placeholder">
-            Total {marktingCategoryList?.data?.length} <span className="">Categories</span>
+            Total {marktingCategoryList?.length} <span className="">Categories</span>
           </p>
           <div
             id="scrollableDiv"
@@ -82,7 +85,7 @@ export default function MarktingCategoryList() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {(marktingCategoryList?.data as EventCategory[])?.map((Category) => (
+                  {(marktingCategoryList as EventCategory[])?.map((Category) => (
                     <TableRow key={Category?._id}>
                       <TableCell>
                         <a href={Category?.pictureUrl} target="_blank" rel="noreferrer">

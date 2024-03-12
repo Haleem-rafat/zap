@@ -10,18 +10,20 @@ export enum EPermissionAction {
 export enum EPermissionRole {
   ADMINS = 'admins',
   ADMIN_ROLES = 'adminRoles',
-  APP_VERSIONS = 'appVersions',
-  CATEGORIES = 'categories',
-  CITIES = 'cities',
-  CLINICS = 'clinics',
-  COUNTRIES = 'countries',
-  ORDERS = 'orders',
-  OFFERS = 'Offers',
-  PRODUCTS = 'products',
   USERS = 'users',
+  CLINICS = 'clinics',
+  PRODUCTS = 'products',
+  CATEGORIES = 'categories',
+  OFFERS = 'Offers',
+  ORDERS = 'orders',
   EVENTS = 'events',
   GUESTS = 'guests',
   PAYMENTMETHODS = 'paymentMethods',
+  MARKTING_SERVICE_CATEGORY = 'marketingServiceCategories',
+  MARKTING_SERVICE = 'marketingService',
+  CITIES = 'cities',
+  COUNTRIES = 'countries',
+  APP_VERSIONS = 'appVersions',
 }
 
 export const usePermission = ({

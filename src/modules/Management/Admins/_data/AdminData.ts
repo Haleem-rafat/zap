@@ -48,10 +48,6 @@ export const permissions: PermissionCategory[] = [
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
   {
-    name: 'appVersions',
-    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
-  },
-  {
     name: 'users',
     actions: ['read', 'update', 'delete', 'selectRow'],
   },
@@ -97,6 +93,10 @@ export const permissions: PermissionCategory[] = [
   },
   {
     name: 'marketingServiceCategories',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
+    name: 'appVersions',
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
 ];

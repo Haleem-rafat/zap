@@ -67,12 +67,12 @@ export enum EAPI {
   EVENT_SUB_CATEGORY = '/events/admin/event-categories/subcategories',
 
   // markting
-  MARKTING_CATEGORY = '/marketingservices/admin/marketing-service-categories',
-  MARKTING_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketing-service-categories/pre-signed-url/categories',
-  MARKTING_SUB_CATEGORY = '/marketingservices/admin/marketing-service-categories/subcategories',
-  MARKTING_SUB_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketing-service-categories/pre-signed-url/subcategories',
-  MARKTING_SERVICE = '/marketingservices/admin/marketing-services',
-  MARKTING_SERVICE_PRE_SIGNED_URL = '/marketingservices/admin/marketing-services/pre-signed-url',
+  MARKTING_CATEGORY = '/marketingservices/admin/marketingservices-categories',
+  MARKTING_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketingservices-categories/pre-signed-url/categories',
+  MARKTING_SUB_CATEGORY = '/marketingservices/admin/marketingservices-categories/subcategories',
+  MARKTING_SUB_CATEGORY_PRE_SIGNED_URL = '/marketingservices/admin/marketingservices-categories/pre-signed-url/subcategories',
+  MARKTING_SERVICE = '/marketingservices/admin/marketingservices',
+  MARKTING_SERVICE_PRE_SIGNED_URL = '/marketingservices/admin/marketingservices/pre-signed-url',
 
   // brand
   BRAND = '/products/admin/brand',

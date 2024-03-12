@@ -69,9 +69,8 @@ export default function AddServiceForm({
       serviceId &&
       marktingService
         .MarktingServiceById(serviceId)
-        .then((data) => data?.payload?.data?.data as IMarktingService)
+        .then((data) => data?.payload?.data as IMarktingService)
   );
-  //TODO: call adhame to remove it
 
   const currencyOptions = currenieOptions?.map((currency) => ({
     label: currency?.currency,

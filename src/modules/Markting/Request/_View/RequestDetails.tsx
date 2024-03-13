@@ -21,13 +21,19 @@ import {
   SelectItem,
   SelectTrigger,
 } from '@/shadecn/components/ui/select';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function RequestDetails() {
   const lang = i18n.language as 'en' | 'ar';
-
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
   const { requestId } = useParams();
   const navigate = useNavigate();
+
+  const canCUpdate = usePermission({
+    role: EPermissionRole.MARKTING_SERVICE,
+    action: EPermissionAction.UPDATE,
+  });
+
   const {
     data: MarktingRequestByIdData,
     isLoading: MarktingRequestByIdloading,
@@ -90,6 +96,7 @@ export default function RequestDetails() {
           <h1 className="text-2xl">Request details</h1>
         </div>
         <Select
+          disabled={!canCUpdate}
           value={MarktingRequestByIdData?.status}
           onValueChange={(e) => {
             handelRequestsStatus(e, MarktingRequestByIdData?._id);

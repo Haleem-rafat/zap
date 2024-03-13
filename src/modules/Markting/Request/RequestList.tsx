@@ -36,12 +36,18 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function RequestList() {
   const lang = i18n.language as 'en' | 'ar';
   const navigate = useNavigate();
   const [indexPage, setIndexPage] = useState<number>(1);
   const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
+
+  const canCUpdate = usePermission({
+    role: EPermissionRole.MARKTING_SERVICE,
+    action: EPermissionAction.UPDATE,
+  });
 
   const fetchMarktingServiceList = () => {
     return marktingService
@@ -140,6 +146,7 @@ export default function RequestList() {
                           </TableCell>
                           <TableCell>
                             <Select
+                              disabled={!canCUpdate}
                               value={request?.status}
                               onValueChange={(e) => {
                                 handelRequestsStatus(e, request?._id);

@@ -3,23 +3,16 @@ import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { BsBoxSeam, BsCalendar4Event, BsCalendarEvent } from 'react-icons/bs';
+import { BiCategoryAlt } from 'react-icons/bi';
+import { BsCalendarEvent } from 'react-icons/bs';
 import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
-import { VscGitPullRequestCreate } from 'react-icons/vsc';
 import { LiaUsersCogSolid } from 'react-icons/lia';
 import { LuUserCheck2 } from 'react-icons/lu';
-import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
-import {
-  TbBoxSeam,
-  TbCategory,
-  TbClipboardList,
-  TbDiscount2,
-  TbLayersSubtract,
-  TbUsers,
-} from 'react-icons/tb';
-import { NavLink } from 'react-router-dom';
 import { MdOutlineAddBusiness } from 'react-icons/md';
-import { BiCategoryAlt } from 'react-icons/bi';
+import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
+import { TbBoxSeam, TbClipboardList, TbDiscount2, TbLayersSubtract, TbUsers } from 'react-icons/tb';
+import { VscGitPullRequestCreate } from 'react-icons/vsc';
+import { NavLink } from 'react-router-dom';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface ISidebarLayoutsProps {

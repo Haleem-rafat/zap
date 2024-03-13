@@ -11,6 +11,7 @@ import Eventcard from './_Components/EventCard';
 import EventCardSkeleton from './_Components/EventCardSkeleton';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function EvevntList() {
   const [openEventSheet, setOpenEventSheet] = useState(false);
@@ -42,6 +43,11 @@ export default function EvevntList() {
     eventloading
   );
 
+  const canCreat = usePermission({
+    role: EPermissionRole.EVENTS,
+    action: EPermissionAction.CREATE,
+  });
+
   useEffect(() => {
     !openEventSheet && setSearchParams({});
   }, [openEventSheet]);
@@ -52,7 +58,9 @@ export default function EvevntList() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Event List</h1>
         <div>
-          <Button onClick={() => setOpenEventSheet(true)}>+ Add new event</Button>
+          <Button disable={!canCreat} onClick={() => setOpenEventSheet(true)}>
+            + Add new event
+          </Button>
         </div>
       </div>
 

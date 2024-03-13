@@ -23,6 +23,7 @@ import {
   TableRow,
 } from '@/shadecn/components/ui/table';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function ServiceList() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -52,6 +53,11 @@ export default function ServiceList() {
     marktingServiceloading
   );
 
+  const canCreat = usePermission({
+    role: EPermissionRole.MARKTING_SERVICE,
+    action: EPermissionAction.CREATE,
+  });
+
   useEffect(() => {
     !openServiceSheet && setSearchParams({});
   }, [openServiceSheet]);
@@ -62,7 +68,9 @@ export default function ServiceList() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Service</h1>
         <div>
-          <Button onClick={() => setOpenServiceSheet(true)}>+ Add Service</Button>
+          <Button disable={!canCreat} onClick={() => setOpenServiceSheet(true)}>
+            + Add Service
+          </Button>
         </div>
       </div>
 

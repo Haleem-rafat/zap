@@ -49,6 +49,7 @@ export default function PopOverMenuCategory({
           </button>
         </Popover.Trigger>
         <Popover.Content className="z-[99] flex w-fit flex-col gap-y-2 rounded-2xl bg-white p-2 shadow">
+          {!canUpdate && <p className="p-2 text-sm font-semibold">No Permission acess</p>}
           <button
             type="button"
             onClick={() => {

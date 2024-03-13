@@ -11,6 +11,7 @@ import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import { useTranslation } from 'react-i18next';
 import { IOfferData } from '@servicesTypes/offer.types';
+import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
 import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 import { Tabs, TabsList, TabsTrigger } from '@/shadecn/components/ui/tabs';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
@@ -68,10 +69,8 @@ export default function SelctProducts({
       name: offerData.name,
       discount: +offerData?.discount,
       discountType: offerData?.discountType?.value,
-      startDate: new Date(new Date(offerData?.startDate).toLocaleString().split('T')[0]).getTime(),
-      expiryDate: new Date(
-        new Date(offerData?.expiryDate).toLocaleString().split('T')[0]
-      ).getTime(),
+      startDate: formateUtsDateToTimeStamp(offerData?.startDate).toString(),
+      expiryDate: formateUtsDateToTimeStamp(offerData?.expiryDate).toString(),
       products: productId?.map((e) => e),
     };
     offersService

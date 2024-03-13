@@ -36,7 +36,7 @@ export default function PopOverMenuCategory({
   const [, setSearchParams] = useSearchParams();
 
   const canUpdate = usePermission({
-    role: EPermissionRole.EVENTS,
+    role: EPermissionRole.MARKTING_SERVICE_CATEGORY,
     action: EPermissionAction.UPDATE,
   });
 
@@ -49,6 +49,7 @@ export default function PopOverMenuCategory({
           </button>
         </Popover.Trigger>
         <Popover.Content className="z-[99] flex w-fit flex-col gap-y-2 rounded-2xl bg-white p-2 shadow">
+          {!canUpdate && <p>No permission acess </p>}
           <button
             type="button"
             onClick={() => {

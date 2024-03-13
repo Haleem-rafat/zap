@@ -110,10 +110,6 @@ export default function OrdersList() {
     setIndexPage(1);
   }, [search, dateFrom, dateTo]);
 
-  // useEffect(() => {
-  //   orderMutate();
-  // }, [search, dateFrom, dateTo]);
-
   return (
     <div className="relative">
       {orderloading && <ThreeDotsLoader />}

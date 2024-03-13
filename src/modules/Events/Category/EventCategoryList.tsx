@@ -20,6 +20,7 @@ import {
 } from '@/shadecn/components/ui/table';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function EventCategoryList() {
   const lang = i18n.language as 'en' | 'ar';
@@ -31,6 +32,11 @@ export default function EventCategoryList() {
     name: string;
     pictureUrl: string;
   }>();
+
+  const canCreat = usePermission({
+    role: EPermissionRole.EVENTS,
+    action: EPermissionAction.CREATE,
+  });
 
   const {
     data: eventCategoryList,
@@ -50,7 +56,9 @@ export default function EventCategoryList() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Categories</h1>
         <div>
-          <Button onClick={() => setOpenCategorySheet(true)}>+ Add new Category</Button>
+          <Button disable={!canCreat} onClick={() => setOpenCategorySheet(true)}>
+            + Add new Category
+          </Button>
         </div>
       </div>
 

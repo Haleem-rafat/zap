@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from '@/shadecn/components/ui/select';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
+import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 export default function MarktingSubCategoryList() {
   const lang = i18n.language as 'en' | 'ar';
@@ -69,6 +70,11 @@ export default function MarktingSubCategoryList() {
         .then((data) => data?.payload?.data as MarketingServiceSubCategory[])
   );
 
+  const canCreat = usePermission({
+    role: EPermissionRole.MARKTING_SERVICE_CATEGORY,
+    action: EPermissionAction.CREATE,
+  });
+
   useEffect(() => {
     !openSubCategorySheet && setSearchParams({});
     marktingCategoryMutate();
@@ -84,7 +90,9 @@ export default function MarktingSubCategoryList() {
       <div className="my-10 flex items-center justify-between">
         <h1 className="text-2xl">Sub categories</h1>
         <div>
-          <Button onClick={() => setOpenSubCategorySheet(true)}>+ Add new sub Category</Button>
+          <Button disable={!canCreat} onClick={() => setOpenSubCategorySheet(true)}>
+            + Add new sub Category
+          </Button>
         </div>
       </div>
       <div>

@@ -140,11 +140,11 @@ export default function MainAttachmentUpload({
               <div
                 key={index}
                 className="my-1 flex  items-center justify-between gap-y-1 rounded-lg bg-gray-100 px-4 py-1">
-                <p>
+                <a href={preview} target="_blank" rel="noreferrer" className="hover:underline">
                   {preview?.name
                     ? preview?.name
                     : truncateString(preview, 30) || `Attachments ${index + 1}`}
-                </p>
+                </a>
                 <button type="button" onClick={() => deleteFilePreview(index)}>
                   <BsFillTrash3Fill size={20} className="text-red-500" />
                 </button>

@@ -101,7 +101,7 @@ export default function RequestList() {
       ) : (
         <div>
           <p className="my-4 text-sm font-medium text-placeholder">
-            Total {marktingRequestDataList?.data?.length} <span className="">Service</span>
+            Total {marktingRequestDataList?.data?.length} <span className="">Requests</span>
           </p>
           <div>
             {marktingRequestloading ? (

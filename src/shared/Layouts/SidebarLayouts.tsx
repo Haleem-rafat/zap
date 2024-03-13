@@ -3,13 +3,14 @@ import { ROUTES } from '@constants/routes';
 import classNames from 'classnames';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { BsBoxSeam, BsCalendar4Event } from 'react-icons/bs';
+import { BsBoxSeam, BsCalendar4Event, BsCalendarEvent } from 'react-icons/bs';
 import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
 import { VscGitPullRequestCreate } from 'react-icons/vsc';
 import { LiaUsersCogSolid } from 'react-icons/lia';
 import { LuUserCheck2 } from 'react-icons/lu';
 import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
 import {
+  TbBoxSeam,
   TbCategory,
   TbClipboardList,
   TbDiscount2,
@@ -18,6 +19,7 @@ import {
 } from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 import { MdOutlineAddBusiness } from 'react-icons/md';
+import { BiCategoryAlt } from 'react-icons/bi';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 
 interface ISidebarLayoutsProps {
@@ -66,7 +68,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         {
           label: 'Category',
           link: ROUTES.SUPPLIES_CATEGORY,
-          icon: <TbCategory size={20} />,
+          icon: <BiCategoryAlt size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.CATEGORIES,
             action: EPermissionAction.READ,
@@ -75,7 +77,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         {
           label: 'Products',
           link: ROUTES.SUPPLIES_PRODUCT,
-          icon: <BsBoxSeam size={20} />,
+          icon: <TbBoxSeam size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.PRODUCTS,
             action: EPermissionAction.READ,
@@ -98,7 +100,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         {
           label: 'Category',
           link: ROUTES.EVENT_CATEGORY,
-          icon: <TbCategory size={20} />,
+          icon: <BiCategoryAlt size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.EVENTS,
             action: EPermissionAction.READ,
@@ -107,7 +109,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         {
           label: 'Event list',
           link: ROUTES.EVENT_EVENT_LIST,
-          icon: <BsCalendar4Event size={20} />,
+          icon: <BsCalendarEvent size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.EVENTS,
             action: EPermissionAction.READ,
@@ -121,7 +123,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         {
           label: 'Category',
           link: ROUTES.MARKETING_CATEGORY,
-          icon: <TbCategory size={20} />,
+          icon: <BiCategoryAlt size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.MARKTING_SERVICE_CATEGORY,
             action: EPermissionAction.READ,

@@ -1,14 +1,33 @@
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
-import { Button, MainAvatar } from '@UI/index';
+import { Button, MainAvatar, TostMessage } from '@UI/index';
 import { displaySectors } from '@app/utils/display-sectors';
 import { truncateString } from '@app/utils/truncateString';
 import emtyState from '@assets/icons/emty-state.svg';
 import marktingService from '@services/markting.service';
-import { IMarktingService } from '@servicesTypes/markting.types';
+import { IMarketingRequest, IMarktingService } from '@servicesTypes/markting.types';
 import { useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { ReactSVG } from 'react-svg';
 import useSWR from 'swr';
+import { FaEye } from 'react-icons/fa';
+import classNames from 'classnames';
+import { ImSpinner3 } from 'react-icons/im';
+import { toast } from 'react-toastify';
+import { AxiosError } from 'axios';
+import { ICustomError } from '@app/api/api-types';
+import i18n from '@app/locales/i18n';
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@constants/routes';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shadecn/components/ui/select';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
+import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 import {
   Table,
   TableBody,
@@ -17,11 +36,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
-import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
-import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function RequestList() {
+  const lang = i18n.language as 'en' | 'ar';
+  const navigate = useNavigate();
   const [indexPage, setIndexPage] = useState<number>(1);
+  const [isloadingValue, setIsloadingValue] = useState<boolean>(false);
 
   const fetchMarktingServiceList = () => {
     return marktingService
@@ -41,6 +61,29 @@ export default function RequestList() {
     setIndexPage,
     marktingRequestloading
   );
+
+  const stateValue = ['accepted', 'rejected', 'pending'];
+
+  const handelRequestsStatus = (status, id) => {
+    setIsloadingValue(true);
+    const api =
+      status === 'accepted'
+        ? marktingService.MarktingRequesAccept(id)
+        : marktingService.MarktingRequestReject(id);
+    api
+      .then(() => {
+        marktingRequestMutate();
+        toast.success('This request has been updated status');
+      })
+      .catch((error: AxiosError<ICustomError>) => {
+        if (error.response?.data) {
+          const errorList = [error.response?.data?.localizedMessage[lang]];
+          toast.error(<TostMessage errorList={errorList} />);
+        } else toast.error(<TostMessage errorList={['Something went wrong']} />);
+      })
+      .finally(() => setIsloadingValue(false));
+  };
+  handelRequestsStatus;
 
   return (
     <div className="relative">
@@ -78,37 +121,76 @@ export default function RequestList() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Image</TableHead>
-                        <TableHead>Title</TableHead>
-                        <TableHead>description</TableHead>
-                        <TableHead>price</TableHead>
-                        <TableHead>Category</TableHead>
-                        <TableHead>Sub category</TableHead>
-                        <TableHead>Items offered</TableHead>
-                        <TableHead>Actions</TableHead>
+                        <TableHead>Brief</TableHead>
+                        <TableHead>Marketing service title</TableHead>
+                        <TableHead>Marketing service price</TableHead>
+                        <TableHead>Created by</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>View details</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {(dataList as IMarktingService[])?.map((service) => (
-                        <TableRow key={service?._id}>
+                      {(dataList as IMarketingRequest[])?.map((request) => (
+                        <TableRow key={request?._id}>
+                          <TableCell>{request?.brief}</TableCell>
+                          <TableCell>{request?.marketingService?.title}</TableCell>
+                          <TableCell>{request?.marketingService?.price}</TableCell>
                           <TableCell>
-                            <a
-                              href={service?.images && service?.images[0]}
-                              target="_blank"
-                              rel="noreferrer">
-                              <MainAvatar src={service?.images && service?.images[0]} size="lg" />
-                            </a>
+                            <p>{request?.user?.name}</p>
+                            <p>{request?.user?.email}</p>
                           </TableCell>
-                          <TableCell>{service?.title}</TableCell>
-                          <TableCell>{truncateString(service?.description, 20)}</TableCell>
-                          <TableCell>{`${service?.price} ${service?.currency}`}</TableCell>
-                          <TableCell>{service?.marketingServiceCategory?.name}</TableCell>
-                          <TableCell>{service?.marketingServiceSubCategory?.name}</TableCell>
                           <TableCell>
-                            {displaySectors(
-                              service?.itemsOffered?.map((e) => e),
-                              2
-                            )}
+                            <Select
+                              value={request?.status}
+                              onValueChange={(e) => {
+                                handelRequestsStatus(e, request?._id);
+                              }}>
+                              <SelectTrigger
+                                className={classNames('w-[150px] capitalize', {
+                                  '!text-success': request?.status === 'accepted',
+                                  '!text-error': request?.status === 'rejected',
+                                  '!text-black': request?.status === 'pending',
+                                })}>
+                                <SelectValue placeholder="Select state" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectGroup>
+                                  {stateValue?.map((e) => (
+                                    <SelectItem
+                                      key={e}
+                                      value={e}
+                                      disabled={e === 'pending'}
+                                      className={classNames('w-[150px] capitalize', {
+                                        '!text-success': e === 'accepted',
+                                        '!text-error': e === 'rejected',
+                                        '!text-black': e === 'pending',
+                                      })}>
+                                      {isloadingValue ? (
+                                        <div className="flex items-center gap-2 text-primary-Variant">
+                                          <ImSpinner3 size={15} className="animate-spin" />
+                                          <p>loading...</p>
+                                        </div>
+                                      ) : (
+                                        e
+                                      )}
+                                    </SelectItem>
+                                  ))}
+                                </SelectGroup>
+                              </SelectContent>
+                            </Select>
+                          </TableCell>
+                          <TableCell>
+                            <TableCell
+                              className=" cursor-pointer"
+                              onClick={() =>
+                                navigate(
+                                  generatePath(ROUTES.MARKETING_REQUEST_DETAILS, {
+                                    requestId: request?._id,
+                                  })
+                                )
+                              }>
+                              <FaEye size={20} />
+                            </TableCell>
                           </TableCell>
                         </TableRow>
                       ))}

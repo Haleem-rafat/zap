@@ -26,3 +26,30 @@ export interface MarketingServiceSubCategory {
     name: string;
   };
 }
+
+export interface IMarketingRequest {
+  _id: string;
+  marketingService: MarketingService;
+  user: User;
+  brief: string;
+  status: string;
+  deletedAt: any;
+  suspendedAt: any;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
+export interface MarketingService {
+  id: string;
+  title: string;
+  price: number;
+}
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  phoneNumber: string;
+  username: string;
+}

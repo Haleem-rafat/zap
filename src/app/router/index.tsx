@@ -39,6 +39,7 @@ import RequestList from '@/modules/Markting/Request/RequestList';
 import ServiceList from '@/modules/Markting/Service/ServiceList';
 import MarktingSubCategoryList from '@/modules/Markting/SubCategory/MarktingSubCategoryList';
 import Users from '@/modules/Supplies/Users/Users';
+import RequestDetails from '@/modules/Markting/Request/_View/RequestDetails';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -148,8 +149,12 @@ export const router = createBrowserRouter([
         element: <ServiceList />,
       },
       {
-        path: ROUTES.MARKETING_REUEST,
+        path: ROUTES.MARKETING_REQUEST,
         element: <RequestList />,
+      },
+      {
+        path: ROUTES.MARKETING_REQUEST_DETAILS,
+        element: <RequestDetails />,
       },
 
       {

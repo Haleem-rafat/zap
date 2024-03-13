@@ -1,5 +1,6 @@
 import { EAPI } from '@constants/endpoints';
 import {
+  IMarketingRequest,
   IMarktingService,
   MarketingServiceCategory,
   MarketingServiceSubCategory,
@@ -99,13 +100,13 @@ class marktingService {
   }
 
   // Request
-  public async MarktingRequestList(params): Promise<ICustomResponse<any[]>> {
+  public async MarktingRequestList(params): Promise<ICustomResponse<IMarketingRequest[]>> {
     const { data } = await api.get(EAPI.MARKTING_REQUESTS, { params });
     return data;
   }
   public async MarktingRequestById(
     marketingServiceRequestId: string
-  ): Promise<ICustomResponse<any>> {
+  ): Promise<ICustomResponse<IMarketingRequest>> {
     const { data } = await api.get(
       `${EAPI.MARKTING_REQUESTS_DETAILS}/${marketingServiceRequestId}}`
     );
@@ -113,13 +114,13 @@ class marktingService {
   }
   public async MarktingRequesAccept(marketingServiceRequestId: string) {
     const { data } = await api.patch(
-      `${EAPI.MARKTING_REQUESTS_ACCEPT}/${marketingServiceRequestId}}`
+      `${EAPI.MARKTING_REQUESTS_ACCEPT}/${marketingServiceRequestId}`
     );
     return data;
   }
   public async MarktingRequestReject(marketingServiceRequestId: string) {
     const { data } = await api.patch(
-      `${EAPI.MARKTING_REQUESTS_REJECT}/${marketingServiceRequestId}}`
+      `${EAPI.MARKTING_REQUESTS_REJECT}/${marketingServiceRequestId}`
     );
     return data;
   }

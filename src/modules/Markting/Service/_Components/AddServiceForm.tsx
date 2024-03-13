@@ -138,59 +138,57 @@ export default function AddServiceForm({
   };
 
   useEffect(() => {
-    if (marktingServiceByIdData) {
-      form.setValue('title', marktingServiceByIdData?.title);
-      form.setValue('description', marktingServiceByIdData?.description);
-      form.setValue('price', marktingServiceByIdData?.price);
-      form.setValue(
-        'currency',
-        marktingServiceByIdData?.currency
-          ? { value: null, label: marktingServiceByIdData?.currency }
-          : undefined
-      );
-      form.setValue(
-        'marketingServiceCategoryId',
-        marktingServiceByIdData?.marketingServiceCategory
-          ? {
-              value: marktingServiceByIdData?.marketingServiceCategory?._id,
-              label: (
-                <div className="flex items-center gap-2">
-                  <img
-                    className="h-10 w-10 rounded-full object-cover"
-                    src={marktingServiceByIdData?.marketingServiceCategory?.pictureUrl}
-                  />
-                  <p>{marktingServiceByIdData?.marketingServiceCategory?.name}</p>
-                </div>
-              ),
-            }
-          : null
-      );
-      form.setValue(
-        'marketingServiceSubCategoryId',
-        marktingServiceByIdData?.marketingServiceSubCategory
-          ? {
-              value: marktingServiceByIdData?.marketingServiceSubCategory?._id,
-              label: (
-                <div className="flex items-center gap-2">
-                  <img
-                    className="h-10 w-10 rounded-full object-cover"
-                    src={marktingServiceByIdData?.marketingServiceSubCategory?.pictureUrl}
-                  />
-                  <p>{marktingServiceByIdData?.marketingServiceSubCategory?.name}</p>
-                </div>
-              ),
-            }
-          : null
-      );
-      form.setValue(
-        'itemsOffered',
-        marktingServiceByIdData?.itemsOffered?.map((e) => e)
-      );
-      form.setValue(
-        'images',
-        marktingServiceByIdData?.images?.map((e) => e)
-      );
-    }
+    form.setValue('title', marktingServiceByIdData?.title);
+    form.setValue('description', marktingServiceByIdData?.description);
+    form.setValue('price', marktingServiceByIdData?.price);
+    form.setValue(
+      'currency',
+      marktingServiceByIdData?.currency
+        ? { value: null, label: marktingServiceByIdData?.currency }
+        : undefined
+    );
+    form.setValue(
+      'marketingServiceCategoryId',
+      marktingServiceByIdData?.marketingServiceCategory
+        ? {
+            value: marktingServiceByIdData?.marketingServiceCategory?._id,
+            label: (
+              <div className="flex items-center gap-2">
+                <img
+                  className="h-10 w-10 rounded-full object-cover"
+                  src={marktingServiceByIdData?.marketingServiceCategory?.pictureUrl}
+                />
+                <p>{marktingServiceByIdData?.marketingServiceCategory?.name}</p>
+              </div>
+            ),
+          }
+        : null
+    );
+    form.setValue(
+      'marketingServiceSubCategoryId',
+      marktingServiceByIdData?.marketingServiceSubCategory
+        ? {
+            value: marktingServiceByIdData?.marketingServiceSubCategory?._id,
+            label: (
+              <div className="flex items-center gap-2">
+                <img
+                  className="h-10 w-10 rounded-full object-cover"
+                  src={marktingServiceByIdData?.marketingServiceSubCategory?.pictureUrl}
+                />
+                <p>{marktingServiceByIdData?.marketingServiceSubCategory?.name}</p>
+              </div>
+            ),
+          }
+        : null
+    );
+    form.setValue(
+      'itemsOffered',
+      marktingServiceByIdData?.itemsOffered?.map((e) => e)
+    );
+    form.setValue(
+      'images',
+      marktingServiceByIdData?.images?.map((e) => e)
+    );
   }, [marktingServiceByIdData, serviceId]);
 
   useEffect(() => {

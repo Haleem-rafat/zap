@@ -8,6 +8,7 @@ import { BiCloudUpload } from 'react-icons/bi';
 import { BsFillTrash3Fill } from 'react-icons/bs';
 import TostMessage from '@UI/Toast/TostMessage';
 import { toast } from 'react-toastify';
+import { truncateString } from '@app/utils/truncateString';
 import { cn } from '@/shadecn/lib/utils';
 import { Progress } from '@/shadecn/components/ui/progress';
 import { FormItem, FormLabel, FormMessage } from '@/shadecn/components/ui/form';
@@ -139,7 +140,11 @@ export default function MainAttachmentUpload({
               <div
                 key={index}
                 className="my-1 flex  items-center justify-between gap-y-1 rounded-lg bg-gray-100 px-4 py-1">
-                <p>{preview?.name || `Attachments ${index + 1}`}</p>
+                <p>
+                  {preview?.name
+                    ? preview?.name
+                    : truncateString(preview, 30) || `Attachments ${index + 1}`}
+                </p>
                 <button type="button" onClick={() => deleteFilePreview(index)}>
                   <BsFillTrash3Fill size={20} className="text-red-500" />
                 </button>

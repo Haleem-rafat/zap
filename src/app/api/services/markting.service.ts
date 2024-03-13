@@ -108,7 +108,7 @@ class marktingService {
     marketingServiceRequestId: string
   ): Promise<ICustomResponse<IMarketingRequest>> {
     const { data } = await api.get(
-      `${EAPI.MARKTING_REQUESTS_DETAILS}/${marketingServiceRequestId}}`
+      `${EAPI.MARKTING_REQUESTS_DETAILS}/${marketingServiceRequestId}`
     );
     return data;
   }

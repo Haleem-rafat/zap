@@ -133,12 +133,12 @@ export default function OrderDetails() {
       </div>
 
       <div className=" mt-4 h-fit w-full rounded-xl bg-white px-6 shadow-md">
-        <h1 className="text-textGray1 pt-6 text-lg font-bold">Order info</h1>
+        <h1 className="  pt-6 text-lg font-bold">Order info</h1>
 
         {/* row one */}
         <div className="flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Sub total:</p>
-          <p dir="ltr" className="text-textGray1 pt-2 font-normal">
+          <p dir="ltr" className="  pt-2 font-normal">
             {`${orderData?.amountSubTotal} ${orderData?.currency}`}
           </p>
         </div>
@@ -146,7 +146,7 @@ export default function OrderDetails() {
         {/* row two */}
         <div className=" flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Discount:</p>
-          <p className="text-textGray1 py-3 pb-4  font-normal">
+          <p className="  py-3 pb-4  font-normal">
             {`${orderData?.paymentMethod?.discount} %`}
           </p>
         </div>
@@ -154,7 +154,7 @@ export default function OrderDetails() {
         {/* row three */}
         <div className=" flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Shipping fees:</p>
-          <p className="text-textGray1 py-3 pb-4  font-normal">
+          <p className="  py-3 pb-4  font-normal">
             {`${orderData?.shippingFees} ${orderData?.currency}`}
           </p>
         </div>
@@ -162,13 +162,13 @@ export default function OrderDetails() {
         {/* row foure */}
         <div className="flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Total:</p>
-          <p dir="ltr" className="text-textGray1 pt-2  font-normal   ">
+          <p dir="ltr" className="  pt-2  font-normal   ">
             {`${orderData?.amountTotal} ${orderData?.currency}`}
           </p>
         </div>
 
         <div>
-          <h1 className="text-textGray1 pt-6 text-lg font-bold">Products List</h1>
+          <h1 className="  pt-6 text-lg font-bold">Products List</h1>
           <div>
             <Table>
               <TableHeader>
@@ -208,12 +208,12 @@ export default function OrderDetails() {
 
       <div className="mt-5 flex flex-col gap-10 lg:flex-row">
         <div className=" h-fit  w-full rounded-xl bg-white px-6 shadow-md">
-          <h1 className="text-textGray1 pt-6 text-lg font-bold">User info</h1>
+          <h1 className="  pt-6 text-lg font-bold">User info</h1>
 
           {/* row one */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">Name:</p>
-            <p dir="ltr" className="text-textGray1 pt-2  font-normal ">
+            <p dir="ltr" className="  pt-2  font-normal ">
               {orderData?.user.name}
             </p>
           </div>
@@ -221,7 +221,7 @@ export default function OrderDetails() {
           {/* row two */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">Email:</p>
-            <p dir="ltr" className="text-textGray1 pt-2 font-normal ">
+            <p dir="ltr" className="  pt-2 font-normal ">
               {orderData?.user.email}
             </p>
           </div>
@@ -229,12 +229,12 @@ export default function OrderDetails() {
           {/* row three */}
           <div className=" flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">Phone number:</p>
-            <p className="text-textGray1 py-3 pb-4 font-normal">{orderData?.user.phoneNumber}</p>
+            <p className="  py-3 pb-4 font-normal">{orderData?.user.phoneNumber}</p>
           </div>
 
           <div className=" flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">Created date:</p>
-            <p className="text-textGray1 py-3 pb-4 font-normal">
+            <p className="  py-3 pb-4 font-normal">
               {moment(orderData?.createdAt).format('DD-MM-YYYY')}
             </p>
           </div>
@@ -242,19 +242,19 @@ export default function OrderDetails() {
           {/* row foure */}
           <div className=" flex justify-between">
             <p className="py-3 text-lg font-medium text-Grey-500">Payment Method:</p>
-            <p className="text-textGray1 py-3 pb-4 text-lg font-normal">
+            <p className="  py-3 pb-4 text-lg font-normal">
               {orderData?.paymentMethod.name.en}
             </p>
           </div>
         </div>
 
         <div className=" h-fit  w-full rounded-xl bg-white px-6 shadow-md">
-          <h1 className="text-textGray1 pt-6 text-lg font-bold">Address</h1>
+          <h1 className="  pt-6 text-lg font-bold">Address</h1>
 
           {/* row one */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">label:</p>
-            <p dir="ltr" className="text-textGray1 pt-2 font-normal ">
+            <p dir="ltr" className="  pt-2 font-normal ">
               {orderData?.address.label}
             </p>
           </div>
@@ -262,7 +262,7 @@ export default function OrderDetails() {
           {/* row two */}
           <div className="flex justify-between border-b-[1px]">
             <p className="py-3 font-medium text-Grey-500">Building number:</p>
-            <p dir="ltr" className="text-textGray1 pt-2 font-normal ">
+            <p dir="ltr" className="  pt-2 font-normal ">
               {orderData?.address.buildingNumber}
             </p>
           </div>
@@ -270,7 +270,7 @@ export default function OrderDetails() {
           {/* row three */}
           <div>
             <p className="py-2  font-medium text-Grey-500">Street:</p>
-            <p className="text-textGray1  pb-4  font-normal">{orderData?.address.street}</p>
+            <p className="   pb-4  font-normal">{orderData?.address.street}</p>
           </div>
         </div>
       </div>

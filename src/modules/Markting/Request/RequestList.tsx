@@ -83,7 +83,6 @@ export default function RequestList() {
       })
       .finally(() => setIsloadingValue(false));
   };
-  handelRequestsStatus;
 
   return (
     <div className="relative">
@@ -134,7 +133,7 @@ export default function RequestList() {
                         <TableRow key={request?._id}>
                           <TableCell>{request?.brief}</TableCell>
                           <TableCell>{request?.marketingService?.title}</TableCell>
-                          <TableCell>{request?.marketingService?.price}</TableCell>
+                          <TableCell>{request?.marketingService?.price} AED</TableCell>
                           <TableCell>
                             <p>{request?.user?.name}</p>
                             <p>{request?.user?.email}</p>

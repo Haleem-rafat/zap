@@ -193,10 +193,10 @@ export default function ClinicsDetails() {
       <div className="flex flex-col gap-10 lg:flex-row">
         <div className="w-full">
           <div className="mb-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
-            <h1 className="text-textGray1 pt-6 text-lg font-bold">User info</h1>
+            <h1 className="  pt-6 text-lg font-bold">User info</h1>
             {/* row one */}
             <div className="flex items-center gap-2 border-b-[1px]">
-              <p className="text-textGray1 py-2 text-lg font-normal">
+              <p className="  py-2 text-lg font-normal">
                 <a
                   href={clinicByIdData?.profilePictureUrl}
                   target="_blank"
@@ -216,30 +216,30 @@ export default function ClinicsDetails() {
             {/* row one */}
             <div className="flex justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
-              <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+              <p dir="ltr" className="  pt-2 text-lg font-normal ">
                 {clinicByIdData?.name}
               </p>
             </div>
             <div className="flex justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Number of doctors:</p>
-              <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+              <p dir="ltr" className="  pt-2 text-lg font-normal ">
                 {clinicByIdData?.totalClinicDoctors}
               </p>
             </div>
           </div>
 
           <div className="mb-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
-            <h1 className="text-textGray1 pt-6 text-lg font-bold">Clinic owner</h1>
+            <h1 className="  pt-6 text-lg font-bold">Clinic owner</h1>
             {/* row one */}
             <div className="flex justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Name:</p>
-              <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+              <p dir="ltr" className="  pt-2 text-lg font-normal ">
                 {clinicByIdData?.clinicOwner?.name}
               </p>
             </div>
             <div className="flex justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Type:</p>
-              <p dir="ltr" className="text-textGray1 pt-2 text-lg font-normal ">
+              <p dir="ltr" className="  pt-2 text-lg font-normal ">
                 <Badge variant="secondary">
                   {formatEnumsText(clinicByIdData?.clinicOwner?.userType)}
                 </Badge>
@@ -250,11 +250,11 @@ export default function ClinicsDetails() {
 
         <div className=" w-full">
           <div className=" h-fit  w-full rounded-xl bg-white px-6 shadow-md">
-            <h1 className="text-textGray1 pt-6 text-lg font-bold">Address</h1>
+            <h1 className="  pt-6 text-lg font-bold">Address</h1>
             {/* row one */}
             <div className=" gap-2 border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">street:</p>
-              <p className="text-textGray1 text-ellipsis  text-lg font-normal ">
+              <p className="  text-ellipsis  text-lg font-normal ">
                 {clinicByIdData?.address?.street}
               </p>
             </div>
@@ -267,7 +267,7 @@ export default function ClinicsDetails() {
           </div>
 
           <div className=" mt-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
-            <h1 className="text-textGray1 pt-6 text-lg font-bold">TRN documents</h1>
+            <h1 className="  pt-6 text-lg font-bold">TRN documents</h1>
             {clinicByIdData?.trnDocuments?.map((e, index) => (
               <div key={index} className="flex justify-between border-b-[1px]">
                 <li className="text-primary-Variant underline">

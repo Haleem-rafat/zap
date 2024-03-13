@@ -105,7 +105,7 @@ export default function EventDetails() {
         <h1 className="pt-6 text-lg font-bold">Event info</h1>
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Title:</p>
-          <p className="text-textGray1 pt-2 text-lg font-normal ">{eventdetailsdData?.title}</p>
+          <p className="  pt-2 text-lg font-normal ">{eventdetailsdData?.title}</p>
         </div>
         <div className="flex  justify-between gap-5 border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Description:</p>
@@ -113,11 +113,11 @@ export default function EventDetails() {
         </div>
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Capacity:</p>
-          <p className="text-textGray1 pt-2 text-lg font-normal ">{eventdetailsdData?.capacity}</p>
+          <p className="  pt-2 text-lg font-normal ">{eventdetailsdData?.capacity}</p>
         </div>
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Presenter name:</p>
-          <p className="text-textGray1 pt-2 text-lg font-normal ">
+          <p className="  pt-2 text-lg font-normal ">
             {eventdetailsdData?.presenterName}
           </p>
         </div>

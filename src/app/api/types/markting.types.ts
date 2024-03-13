@@ -29,7 +29,7 @@ export interface MarketingServiceSubCategory {
 
 export interface IMarketingRequest {
   _id: string;
-  marketingService: MarketingService;
+  marketingService: IMarktingService;
   user: User;
   brief: string;
   status: string;

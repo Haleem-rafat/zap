@@ -142,7 +142,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
         },
         {
           label: 'Request',
-          link: ROUTES.MARKETING_REUEST,
+          link: ROUTES.MARKETING_REQUEST,
           icon: <VscGitPullRequestCreate size={20} />,
           canAccess: true,
         },

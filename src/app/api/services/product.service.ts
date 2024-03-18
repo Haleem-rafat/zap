@@ -80,11 +80,11 @@ class ProductService {
   }
 
   // other options
-  public async brandList(): Promise<ICustomResponse<Ibrand>> {
+  public async brandList(): Promise<ICustomResponse<Ibrand[]>> {
     const { data } = await api.get(EAPI.BRAND);
     return data;
   }
-  public async applicationSiteList(): Promise<ICustomResponse<IApplicationSite>> {
+  public async applicationSiteList(): Promise<ICustomResponse<IApplicationSite[]>> {
     const { data } = await api.get(EAPI.APPLICATION_SITE);
     return data;
   }
@@ -92,15 +92,15 @@ class ProductService {
     const { data } = await api.get(EAPI.INGREDIENT);
     return data;
   }
-  public async degreeOfPentrationList(): Promise<ICustomResponse<IDegreeOfPenetration>> {
+  public async degreeOfPentrationList(): Promise<ICustomResponse<IDegreeOfPenetration[]>> {
     const { data } = await api.get(EAPI.DEGREE_OF_PENTRATION);
     return data;
   }
-  public async protocolsList(): Promise<ICustomResponse<IProtocol>> {
+  public async protocolsList(): Promise<ICustomResponse<IProtocol[]>> {
     const { data } = await api.get(EAPI.PROTOCOLS);
     return data;
   }
-  public async manufacturersList(): Promise<ICustomResponse<IManufacturer>> {
+  public async manufacturersList(): Promise<ICustomResponse<IManufacturer[]>> {
     const { data } = await api.get(EAPI.MANUFACTURERS);
     return data;
   }

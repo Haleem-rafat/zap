@@ -35,7 +35,7 @@ async function main() {
         <HelmetProvider>
           <SWRConfig
             value={{
-              revalidateIfStale: false,
+              revalidateIfStale: true,
               revalidateOnMount: true,
               revalidateOnFocus: false,
               revalidateOnReconnect: true,

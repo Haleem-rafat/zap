@@ -79,20 +79,9 @@ export default function MainAttachmentUpload({
       const cloudURLArray = await Promise.all(cloudURLPromises);
       setCloudURLs((prevCloudURLs) => [...prevCloudURLs, ...cloudURLArray]);
 
-      const filePreviewPromises = acceptedFiles.map(
-        async (file) =>
-          new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = async (e) => {
-              const name = file.name;
-              const preview = e.target.result as string;
-              resolve({ name, preview });
-            };
-            reader.readAsDataURL(file);
-          })
-      );
-      const filePreviewArray = await Promise.all(filePreviewPromises);
-      setFilePreviews((prevFilePreviews) => [...prevFilePreviews, ...filePreviewArray]);
+      const newAddFiles = acceptedFiles.map((file) => file);
+
+      setFilePreviews((prevFilePreviews) => [...prevFilePreviews, ...newAddFiles]);
     } catch (error) {
       const errorList = [error.response?.data?.localizedMessage[lang]] || ["Something went wrong'"];
       toast.error(<TostMessage toastTitle="Attention!" errorList={errorList} />);
@@ -121,6 +110,8 @@ export default function MainAttachmentUpload({
       setProgress(0);
     }
   }, [isLoading]);
+
+  console.log(filePreviews);
 
   return (
     <FormItem className={cn({ 'pointer-events-none opacity-50': disabled })}>

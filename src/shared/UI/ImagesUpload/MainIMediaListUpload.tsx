@@ -76,19 +76,6 @@ export default function MainIMediaListUpload({
         return cloudURL;
       });
       const cloudURLArray = await Promise.all(cloudURLPromises);
-      const filePreviewPromises = acceptedFiles.map(
-        async (file) =>
-          new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = async (e) => {
-              const name = file.name;
-              const preview = e.target.result as string;
-              resolve({ name, preview });
-            };
-            reader.readAsDataURL(file);
-          })
-      );
-      const filePreviewArray = await Promise.all(filePreviewPromises);
       const mediaList = acceptedFiles.map((file, index) => ({
         type: file.type.startsWith('image') ? 'IMAGE' : 'VIDEO',
         url: cloudURLArray[index],

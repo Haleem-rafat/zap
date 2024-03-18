@@ -3,10 +3,17 @@ import * as Yup from 'yup';
 import axios from 'axios';
 
 import {
+  IApplicationSite,
   ICategoryRevenue,
+  IDegreeOfPenetration,
+  IIngredient,
+  IManufacturer,
   IProductListBundle,
   IProductListItems,
   IProductPaymentMethods,
+  IProtocol,
+  IRecommendedType,
+  Ibrand,
 } from '@servicesTypes/product.type';
 import api from '..';
 import { ICustomResponse } from '../api-types';
@@ -73,31 +80,31 @@ class ProductService {
   }
 
   // other options
-  public async brandList(): Promise<ICustomResponse<any>> {
+  public async brandList(): Promise<ICustomResponse<Ibrand>> {
     const { data } = await api.get(EAPI.BRAND);
     return data;
   }
-  public async applicationSiteList(): Promise<ICustomResponse<any>> {
+  public async applicationSiteList(): Promise<ICustomResponse<IApplicationSite>> {
     const { data } = await api.get(EAPI.APPLICATION_SITE);
     return data;
   }
-  public async ingredientList(): Promise<ICustomResponse<any>> {
+  public async ingredientList(): Promise<ICustomResponse<IIngredient[]>> {
     const { data } = await api.get(EAPI.INGREDIENT);
     return data;
   }
-  public async degreeOfPentrationList(): Promise<ICustomResponse<any>> {
+  public async degreeOfPentrationList(): Promise<ICustomResponse<IDegreeOfPenetration>> {
     const { data } = await api.get(EAPI.DEGREE_OF_PENTRATION);
     return data;
   }
-  public async protocolsList(): Promise<ICustomResponse<any>> {
+  public async protocolsList(): Promise<ICustomResponse<IProtocol>> {
     const { data } = await api.get(EAPI.PROTOCOLS);
     return data;
   }
-  public async manufacturersList(): Promise<ICustomResponse<any>> {
+  public async manufacturersList(): Promise<ICustomResponse<IManufacturer>> {
     const { data } = await api.get(EAPI.MANUFACTURERS);
     return data;
   }
-  public async recommendationTypesList(): Promise<ICustomResponse<any>> {
+  public async recommendationTypesList(): Promise<ICustomResponse<IRecommendedType[]>> {
     const { data } = await api.get(EAPI.RECOMMENDATIONTYPES);
     return data;
   }
@@ -154,7 +161,7 @@ class ProductService {
     descriptionAr: Yup.string().trim().required('Arabic description can not be empty'),
     price: Yup.number().required('Price can not be empty'),
     currency: Yup.object().required('Currency can not be empty'),
-    images: Yup.array().required('Images can not be empty'),
+    images: Yup.array().min(1, 'Images can not be empty').required('Images can not be empty'),
     video: Yup.string().notRequired(),
     hyperLink: Yup.string().trim().notRequired(),
   });
@@ -167,6 +174,9 @@ class ProductService {
     applicationSite: Yup.object().required('Application Site can not be empty'),
     degreeOfPenetration: Yup.object().required('Category Site can not be empty'),
     ingredients: Yup.array().required('Ingredients Site can not be empty'),
+    protocol: Yup.object().required('Protocol Site can not be empty'),
+    manufacturer: Yup.object().required('Manufacturer Site can not be empty'),
+    recommendedTypes: Yup.array().required('Recommended types Site can not be empty'),
   });
 
   public AddProductBundelSchemas = Yup.object().shape({
@@ -177,7 +187,7 @@ class ProductService {
     quantityInStock: Yup.number().required('Quantity in stock can not be empty'),
     price: Yup.number().required('Price can not be empty'),
     currency: Yup.object().required('Currency can not be empty'),
-    images: Yup.array().required('Images can not be empty'),
+    images: Yup.array().min(1, 'Images can not be empty').required('Images can not be empty'),
     video: Yup.string().notRequired(),
   });
 

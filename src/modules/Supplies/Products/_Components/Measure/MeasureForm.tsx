@@ -201,6 +201,7 @@ export default function MeasureForm({
       key: 'recommendedTypes',
       label: 'Select recommended types',
       type: 'select',
+      isMulti: true,
       endPoint: EAPI.RECOMMENDATIONTYPES,
       mutate: recommendationTypesListMutate,
       options: recommendationTypesDataListOptions,
@@ -225,6 +226,21 @@ export default function MeasureForm({
       degreeOfPenetration: productsData?.degreeOfPenetration || undefined,
       ingredients:
         productsData?.ingredients?.map((e) => ({ label: e?.label, value: e?.value })) || undefined,
+      protocol: productsData?.protocol?.label
+        ? {
+            label: productsData?.protocol?.label,
+            value: productsData?.protocol?.value,
+          }
+        : undefined,
+      manufacturer: productsData?.manufacturer?.label
+        ? {
+            label: productsData?.manufacturer?.label,
+            value: productsData?.manufacturer?.value,
+          }
+        : undefined,
+      recommendedTypes:
+        productsData?.recommendedTypes?.map((e) => ({ label: e?.label, value: e?.value })) ||
+        undefined,
     },
   });
 

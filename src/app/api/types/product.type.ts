@@ -22,6 +22,9 @@ export interface IProductListItems {
   video?: string;
   hyperLink?: string;
   isArchived: boolean;
+  protocol: IProtocol;
+  manufacturer: IManufacturer;
+  recommendedTypes: IRecommendedType[];
 }
 
 export interface IApplicationSite {
@@ -42,6 +45,20 @@ export interface Ibrand {
   _id: string;
   name: ILocalizedText;
 }
+export interface IProtocol {
+  _id: string;
+  name: string;
+}
+
+export interface IManufacturer {
+  _id: string;
+  name: string;
+}
+
+export interface IRecommendedType {
+  _id: string;
+  name: string;
+}
 
 export interface IProductStoredData {
   titleEn?: string;
@@ -61,6 +78,9 @@ export interface IProductStoredData {
   brand?: IOption;
   degreeOfPenetration?: IOption;
   ingredients?: IOption[];
+  protocol?: IOption;
+  manufacturer?: IOption;
+  recommendedTypes?: IOption[];
 
   categoryId?: string;
 }

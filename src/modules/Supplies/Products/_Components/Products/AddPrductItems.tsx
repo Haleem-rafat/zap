@@ -82,6 +82,18 @@ export default function AddPrductItems({
           label: e?.name?.en,
           value: e?._id,
         })),
+        manufacturer: {
+          label: productIdByIdData?.manufacturer?.name,
+          value: productIdByIdData?.manufacturer?._id,
+        },
+        protocol: {
+          label: productIdByIdData?.protocol?.name,
+          value: productIdByIdData?.protocol?._id,
+        },
+        recommendedTypes: productIdByIdData?.ingredients?.map((e) => ({
+          label: e?.name?.en,
+          value: e?._id,
+        })),
         categoryId: productIdByIdData?.category?._id,
         hyperLink: productIdByIdData?.hyperLink,
       });

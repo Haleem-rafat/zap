@@ -94,6 +94,9 @@ export default function CategoryProduct({
       weight: productsData?.weight,
       weightUnit: productsData?.weightUnit,
       currency: productsData?.currency?.label,
+      recommendedTypes: productsData?.recommendedTypes?.map((e) => e?.value),
+      protocol: productsData?.protocol?.value,
+      manufacturer: productsData?.manufacturer?.value,
     };
 
     const api = productId

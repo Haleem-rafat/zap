@@ -142,7 +142,7 @@ export default function MainAttachmentUpload({
                 className="my-1 flex  items-center justify-between gap-y-1 rounded-lg bg-gray-100 px-4 py-1">
                 <a href={preview} target="_blank" rel="noreferrer" className="hover:underline">
                   {preview?.name
-                    ? preview?.name
+                    ? truncateString(preview?.name, 30)
                     : truncateString(preview, 30) || `Attachments ${index + 1}`}
                 </a>
                 <button type="button" onClick={() => deleteFilePreview(index)}>

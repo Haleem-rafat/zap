@@ -55,8 +55,9 @@ export default function ProductForm({
       titleAr: productsData?.titleAr || '',
       descriptionEn: productsData?.descriptionEn || '',
       descriptionAr: productsData?.descriptionAr || '',
-      currency:
-        { label: productsData?.currency?.label, value: productsData?.currency?.value } || null,
+      currency: productsData?.currency?.label
+        ? { label: productsData?.currency?.label, value: productsData?.currency?.value }
+        : undefined,
       price: productsData?.price || undefined,
       images: productsData?.images?.map((e) => e) || undefined,
       video: productsData?.video || undefined,

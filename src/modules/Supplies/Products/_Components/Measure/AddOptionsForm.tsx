@@ -5,11 +5,21 @@ import { AxiosError } from 'axios';
 import { ICustomError } from '@app/api/api-types';
 import { toast } from 'react-toastify';
 import i18n from '@app/locales/i18n';
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { KeyedMutator } from 'swr';
 import { Input } from '@/shadecn/components/ui/input';
 import { Form, FormField, FormItem, FormLabel, FormMessage } from '@/shadecn/components/ui/form';
 
-const AddOptionsForm = ({ modelKeyName, setOpenAddModel }): JSX.Element => {
+interface IAddOptionsFormprops {
+  modelKeyName: {
+    label: string;
+    endPoint: string;
+    mutate: KeyedMutator<any>;
+  };
+  setOpenAddModel: Dispatch<SetStateAction<boolean>>;
+}
+
+const AddOptionsForm = ({ modelKeyName, setOpenAddModel }: IAddOptionsFormprops): JSX.Element => {
   const [isLoading, setIsloading] = useState(false);
   const lang = i18n.language as 'en' | 'ar';
 
@@ -29,11 +39,25 @@ const AddOptionsForm = ({ modelKeyName, setOpenAddModel }): JSX.Element => {
       placeholder: 'Enter Arabic Name',
     },
   ];
+  const formField = [
+    {
+      key: 'name',
+      label: 'English Name',
+      type: 'text',
+      placeholder: 'Enter English Name',
+    },
+  ];
 
   const handleOnSubmit = (values) => {
+    const body =
+      modelKeyName.label === 'Select protocol' ||
+      modelKeyName.label === 'Select manufacturer' ||
+      modelKeyName.label === 'Select recommended types'
+        ? { name: values?.name }
+        : { name: values };
     setIsloading(true);
     productService
-      .addProductSelections(modelKeyName.endPoint, values)
+      .addProductSelections(modelKeyName.endPoint, body)
       .then(() => {
         modelKeyName.mutate();
         setOpenAddModel(false);
@@ -48,13 +72,21 @@ const AddOptionsForm = ({ modelKeyName, setOpenAddModel }): JSX.Element => {
         setIsloading(false);
       });
   };
+
+  const formFieldSelect =
+    modelKeyName.label === 'Select protocol' ||
+    modelKeyName.label === 'Select manufacturer' ||
+    modelKeyName.label === 'Select recommended types'
+      ? formField
+      : formFields;
+
   return (
     <Form {...form}>
       <h2 className="w-full pb-4 text-center text-xl font-semibold">
         Add {modelKeyName.label.split('Select')}
       </h2>
       <form onSubmit={form.handleSubmit(handleOnSubmit)} className="flex flex-col gap-4">
-        {formFields.map(({ key, label, type, placeholder }: any) => (
+        {formFieldSelect.map(({ key, label, type, placeholder }: any) => (
           <FormField
             key={key}
             control={form.control}

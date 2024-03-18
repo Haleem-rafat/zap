@@ -40,7 +40,7 @@ export default function MeasureForm({
   const [openAddModelKey, setOpenAddModelKey] = useState({
     label: '',
     endPoint: '',
-    mutate: '',
+    mutate: null,
   });
 
   const {
@@ -69,6 +69,28 @@ export default function MeasureForm({
   } = useSWR(['application-site-list'], () =>
     productService.applicationSiteList().then((data) => data?.payload.data)
   );
+  const {
+    data: protocolsDataList,
+    isLoading: protocolsListIsloading,
+    mutate: protocolsListMutate,
+  } = useSWR(['protocols-list'], () =>
+    productService.protocolsList().then((data) => data?.payload.data)
+  );
+
+  const {
+    data: manufacturersDataList,
+    isLoading: manufacturersListIsloading,
+    mutate: manufacturersListMutate,
+  } = useSWR(['manufacturers-list'], () =>
+    productService.manufacturersList().then((data) => data?.payload.data)
+  );
+  const {
+    data: recommendationTypesDataList,
+    isLoading: recommendationTypesListIsloading,
+    mutate: recommendationTypesListMutate,
+  } = useSWR(['recommendation-Type-list'], () =>
+    productService.recommendationTypesList().then((data) => data?.payload.data)
+  );
 
   const brandOptions =
     brandDataList &&
@@ -95,6 +117,27 @@ export default function MeasureForm({
     applicationSiteDataList &&
     applicationSiteDataList?.map((app) => ({
       label: app?.name?.[lang],
+      value: app?._id,
+    }));
+
+  const protocolsDataListOptions =
+    protocolsDataList &&
+    protocolsDataList?.map((app) => ({
+      label: app?.name,
+      value: app?._id,
+    }));
+
+  const manufacturersDataListOptions =
+    manufacturersDataList &&
+    manufacturersDataList?.map((app) => ({
+      label: app?.name,
+      value: app?._id,
+    }));
+
+  const recommendationTypesDataListOptions =
+    recommendationTypesDataList &&
+    recommendationTypesDataList?.map((app) => ({
+      label: app?.name,
       value: app?._id,
     }));
 
@@ -135,6 +178,33 @@ export default function MeasureForm({
       mutate: applicationSiteListMutate,
       options: applicationSiteOptions,
       isLoading: applicationSiteListIsloading,
+    },
+    {
+      key: 'protocol',
+      label: 'Select protocol',
+      type: 'select',
+      endPoint: EAPI.PROTOCOLS,
+      mutate: protocolsListMutate,
+      options: protocolsDataListOptions,
+      isLoading: protocolsListIsloading,
+    },
+    {
+      key: 'manufacturer',
+      label: 'Select manufacturer',
+      type: 'select',
+      endPoint: EAPI.MANUFACTURERS,
+      mutate: manufacturersListMutate,
+      options: manufacturersDataListOptions,
+      isLoading: manufacturersListIsloading,
+    },
+    {
+      key: 'recommendedTypes',
+      label: 'Select recommended types',
+      type: 'select',
+      endPoint: EAPI.RECOMMENDATIONTYPES,
+      mutate: recommendationTypesListMutate,
+      options: recommendationTypesDataListOptions,
+      isLoading: recommendationTypesListIsloading,
     },
     ...productService.measureFormFields,
   ];

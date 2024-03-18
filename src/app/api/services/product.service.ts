@@ -89,8 +89,21 @@ class ProductService {
     const { data } = await api.get(EAPI.DEGREE_OF_PENTRATION);
     return data;
   }
-  public async addProductSelections(selectionName, values): Promise<ICustomResponse<any>> {
-    const { data } = await api.post(selectionName, { name: values });
+  public async protocolsList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.PROTOCOLS);
+    return data;
+  }
+  public async manufacturersList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.MANUFACTURERS);
+    return data;
+  }
+  public async recommendationTypesList(): Promise<ICustomResponse<any>> {
+    const { data } = await api.get(EAPI.RECOMMENDATIONTYPES);
+    return data;
+  }
+
+  public async addProductSelections(selectionName, values) {
+    const { data } = await api.post(selectionName, values);
     return data;
   }
 

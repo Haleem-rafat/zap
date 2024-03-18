@@ -58,6 +58,15 @@ export enum EAPI {
   PRODUCT_SHIPPING = '/products/admin/shipping',
 
   PRODUCT_CURRENIES = '/products/admin/payment-methods/supported-currencies',
+
+  // other options in add product
+  BRAND = '/products/admin/brand',
+  APPLICATION_SITE = '/products/admin/application-Site',
+  DEGREE_OF_PENTRATION = '/products/admin/degree-of-penetration',
+  INGREDIENT = '/products/admin/ingredient',
+  PROTOCOLS = '/products/admin/protocols',
+  MANUFACTURERS = '/products/admin/manufacturers',
+  RECOMMENDATIONTYPES = '/products/admin/recommendationTypes',
   //----------------------------------------------------------------------------------------------------------//
 
   // offer
@@ -88,13 +97,6 @@ export enum EAPI {
   MARKTING_REQUESTS_DETAILS = '/marketingservices/admin/marketingservice-requests/details',
   MARKTING_REQUESTS_ACCEPT = '/marketingservices/admin/marketingservice-requests/accept',
   MARKTING_REQUESTS_REJECT = '/marketingservices/admin/marketingservice-requests/reject',
-  //----------------------------------------------------------------------------------------------------------//
-
-  // brand
-  BRAND = '/products/admin/brand',
-  APPLICATION_SITE = '/products/admin/application-Site',
-  DEGREE_OF_PENTRATION = '/products/admin/degree-of-penetration',
-  INGREDIENT = '/products/admin/ingredient',
   //----------------------------------------------------------------------------------------------------------//
 
   // areas

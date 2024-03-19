@@ -199,17 +199,17 @@ export default function EventDetailsForm({
   useEffect(() => {
     if (eventId && eventPricingType?.value === 'free') {
       // Reset price and currency when eventPricingType changes during editing and not 'free'
-      form.setValue('price', undefined);
-      form.setValue('currency', undefined);
+      form.setValue('price', null);
+      form.setValue('currency', null);
     }
   }, [eventPricingType, eventId]);
 
   useEffect(() => {
     if (eventId && eventType?.value === 'virtual') {
       // Reset street, country, city when eventType changes during editing and eventType is 'offline'
-      form.setValue('street', undefined);
-      form.setValue('country', undefined);
-      form.setValue('city', undefined);
+      form.setValue('street', null);
+      form.setValue('country', null);
+      form.setValue('city', null);
     }
   }, [eventType, eventId]);
 

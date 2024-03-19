@@ -80,17 +80,17 @@ export default function EventDetailsForm({
             },
       onlineMeetLink: eventData?.onlineMeetLink || undefined,
       city:
-        eventData?.currency === undefined
+        eventData?.placeLocation?.city?.label === undefined
           ? undefined
           : {
-              label: eventData?.placeLocation?.city?.label,
+              label: eventData?.placeLocation?.city?.label?.toString(), // Ensure it's a string
               value: eventData?.placeLocation?.city?.value,
             },
       country:
-        eventData?.currency === undefined
+        eventData?.placeLocation?.country?.label === undefined
           ? undefined
           : {
-              label: eventData?.placeLocation?.country?.label,
+              label: eventData?.placeLocation?.country?.label?.toString(), // Ensure it's a string
               value: eventData?.placeLocation?.country?.value,
             },
       street: eventData?.placeLocation?.street || undefined,
@@ -162,10 +162,12 @@ export default function EventDetailsForm({
       form.setValue('price', eventData?.price);
       form.setValue(
         'currency',
-        {
-          label: eventData?.currency?.label,
-          value: eventData?.currency?.label,
-        } || undefined
+        eventData?.currency
+          ? {
+              label: eventData?.currency?.label,
+              value: eventData?.currency?.label,
+            }
+          : undefined
       );
       form.setValue('eventType', {
         label: eventData?.eventType?.value || undefined,
@@ -173,16 +175,50 @@ export default function EventDetailsForm({
       });
       form.setValue('onlineMeetLink', eventData?.onlineMeetLink);
       form.setValue('street', eventData?.placeLocation?.street);
-      form.setValue('country', {
-        label: eventData?.placeLocation?.country?.label || undefined,
-        value: eventData?.placeLocation?.country?.value || undefined,
-      });
-      form.setValue('city', {
-        label: eventData?.placeLocation?.city?.label || undefined,
-        value: eventData?.placeLocation?.city?.value || undefined,
-      });
+      form.setValue(
+        'country',
+        eventData?.placeLocation?.country?.label
+          ? {
+              label: eventData?.placeLocation?.country?.label?.toString() || undefined,
+              value: eventData?.placeLocation?.country?.value || undefined,
+            }
+          : undefined
+      );
+      form.setValue(
+        'city',
+        eventData?.placeLocation?.city?.label
+          ? {
+              label: eventData?.placeLocation?.city?.label?.toString() || undefined,
+              value: eventData?.placeLocation?.city?.value || undefined,
+            }
+          : undefined
+      );
     }
   }, []);
+
+  useEffect(() => {
+    if (eventId && eventPricingType?.value === 'free') {
+      // Reset price and currency when eventPricingType changes during editing and not 'free'
+      form.setValue('price', undefined);
+      form.setValue('currency', undefined);
+    }
+  }, [eventPricingType, eventId]);
+
+  useEffect(() => {
+    if (eventId && eventType?.value === 'virtual') {
+      // Reset street, country, city when eventType changes during editing and eventType is 'offline'
+      form.setValue('street', undefined);
+      form.setValue('country', undefined);
+      form.setValue('city', undefined);
+    }
+  }, [eventType, eventId]);
+
+  useEffect(() => {
+    if (eventId && eventType?.value === 'offline') {
+      // Reset onlineMeetLink when eventType changes during editing and eventType is 'virtual'
+      form.setValue('onlineMeetLink', undefined);
+    }
+  }, [eventType, eventId]);
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);

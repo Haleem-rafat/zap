@@ -111,8 +111,6 @@ export default function MainAttachmentUpload({
     }
   }, [isLoading]);
 
-  console.log(filePreviews);
-
   return (
     <FormItem className={cn({ 'pointer-events-none opacity-50': disabled })}>
       <FormLabel>{title}</FormLabel>

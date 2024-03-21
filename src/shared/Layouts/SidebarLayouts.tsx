@@ -7,7 +7,7 @@ import { BiCategoryAlt } from 'react-icons/bi';
 import { BsCalendarEvent } from 'react-icons/bs';
 import { IoAnalyticsSharp, IoSettingsOutline } from 'react-icons/io5';
 import { LiaUsersCogSolid } from 'react-icons/lia';
-import { LuUserCheck2 } from 'react-icons/lu';
+import { LuClipboardList, LuUserCheck2 } from 'react-icons/lu';
 import { MdOutlineAddBusiness } from 'react-icons/md';
 import { RiArrowDropDownLine, RiHospitalLine } from 'react-icons/ri';
 import { TbBoxSeam, TbClipboardList, TbDiscount2, TbLayersSubtract, TbUsers } from 'react-icons/tb';
@@ -166,6 +166,15 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
           icon: <LiaUsersCogSolid size={20} />,
           canAccess: usePermission({
             role: EPermissionRole.ADMINS,
+            action: EPermissionAction.READ,
+          }),
+        },
+        {
+          label: 'Plans',
+          link: ROUTES.PLANS,
+          icon: <LuClipboardList size={20} />,
+          canAccess: usePermission({
+            role: EPermissionRole.PLANS,
             action: EPermissionAction.READ,
           }),
         },

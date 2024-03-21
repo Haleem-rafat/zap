@@ -96,6 +96,10 @@ export const permissions: PermissionCategory[] = [
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },
   {
+    name: 'plans',
+    actions: ['create', 'read', 'update', 'delete', 'selectRow'],
+  },
+  {
     name: 'appVersions',
     actions: ['create', 'read', 'update', 'delete', 'selectRow'],
   },

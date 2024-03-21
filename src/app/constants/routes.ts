@@ -41,6 +41,7 @@ export enum ROUTES {
   ROLES = '/roles',
   ADMINS = '/admins',
   SETTING = '/setting',
+  PLANS = '/plans',
   //--------------------------------------//
 
   // mobile paymnet screen

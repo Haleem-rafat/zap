@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 export enum EAPI {
   // auth
   REFRESH_TOKEN = '/admins/admin/auth/private-auth/refresh-token',
@@ -5,6 +6,7 @@ export enum EAPI {
   FORGET_PASSWORD = '/admins/admin/auth/public/forget-password',
   VERIFY_FORGET_PASSWORD_EMAIl = '/admins/admin/auth/public/verify-forget-password-email',
   RESET_PASSWORD = '/admins/admin/auth/private-auth/reset-password',
+  //----------------------------------------------------------------------------------------------------------//
 
   // admin
   ADMIN = '/admins/admin/admin',
@@ -12,10 +14,16 @@ export enum EAPI {
   DELETE_ADMIN = 'admins/admin/admin',
   SUSPEND_ADMIN = 'admins/admin/admin/suspend',
   UNSUSPEND_ADMIN = 'admins/admin/admin/unsuspend',
+  //----------------------------------------------------------------------------------------------------------//
 
   // roles
   ROLES = '/admins/admin/roles',
   DELETE_ROLE = '/admins/admin/roles',
+  //----------------------------------------------------------------------------------------------------------//
+
+  // plans
+  PLANS = '/subscriptions/admin/plans',
+  //----------------------------------------------------------------------------------------------------------//
 
   // dashboard analytics
   PRODUCT_ANALYTICS_GROWTH = '/products/admin/analytics/product-growth',
@@ -27,22 +35,27 @@ export enum EAPI {
   PRODUCT_STOCK = '/products/admin/analytics/product-stock',
   TOP_ORDER_PRODUCT = '/orders/admin/analytics/top-order-products',
   CATEGORY_REVENUE = '/products/admin/analytics/category-revenue',
+  //----------------------------------------------------------------------------------------------------------//
 
   // users
   USERS = '/users/admin/users',
   USERS_DOCTOR = '/users/admin/doctors',
+  //----------------------------------------------------------------------------------------------------------//
 
   // Clinics
   CLINICS = '/clinics/admin/clinics',
+  //----------------------------------------------------------------------------------------------------------//
 
   // orders
   ORDER = '/orders/admin/orders',
+  //----------------------------------------------------------------------------------------------------------//
 
   // category
   CATEGORY = '/products/admin/category',
   ARCHIVE_CATEGORY = '/products/admin/category/archive',
   UN_ARCHIVE_CATEGORY = '/products/admin/category/unarchive',
   CATEGORY_PRE_SIGNED_URL = '/products/admin/category/pre-signed-url',
+  //----------------------------------------------------------------------------------------------------------//
 
   // product
   PRODUCT = '/products/admin/product',

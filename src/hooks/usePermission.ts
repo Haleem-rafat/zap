@@ -24,6 +24,7 @@ export enum EPermissionRole {
   CITIES = 'cities',
   COUNTRIES = 'countries',
   APP_VERSIONS = 'appVersions',
+  PLANS = 'plans',
 }
 
 export const usePermission = ({

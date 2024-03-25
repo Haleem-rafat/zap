@@ -21,6 +21,7 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shadecn/components/ui/sheet';
 import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import { Badge } from '@/shadecn/components/ui/badge';
 
 export default function EventCategoryList() {
   const lang = i18n.language as 'en' | 'ar';
@@ -31,6 +32,7 @@ export default function EventCategoryList() {
   const [oldData, setOldData] = useState<{
     name: string;
     pictureUrl: string;
+    isForSubscribedUsers: boolean;
   }>();
 
   const canCreat = usePermission({
@@ -86,6 +88,7 @@ export default function EventCategoryList() {
                   <TableRow>
                     <TableHead>Image</TableHead>
                     <TableHead>Name</TableHead>
+                    <TableHead>Subscribed users</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -99,10 +102,18 @@ export default function EventCategoryList() {
                       </TableCell>
                       <TableCell>{Category?.name}</TableCell>
                       <TableCell>
+                        {Category?.isForSubscribedUsers ? (
+                          <Badge variant="secondary">Subscribed</Badge>
+                        ) : (
+                          <Badge variant="outline">Not subscribed</Badge>
+                        )}
+                      </TableCell>
+                      <TableCell>
                         <PopOverMenuCategory
                           categoryOldData={{
                             name: Category?.name,
                             pictureUrl: Category?.pictureUrl,
+                            isForSubscribedUsers: Category?.isForSubscribedUsers,
                           }}
                           setOldData={setOldData}
                           categoryId={Category?._id}

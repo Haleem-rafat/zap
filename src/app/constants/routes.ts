@@ -38,10 +38,10 @@ export enum ROUTES {
   MARKETING_REQUEST = '/marketing/request',
   MARKETING_REQUEST_DETAILS = '/marketing/request/:requestId',
 
+  // Management
   ROLES = '/roles',
   ADMINS = '/admins',
   SETTING = '/setting',
-  PLANS = '/plans',
   //--------------------------------------//
 
   // mobile paymnet screen

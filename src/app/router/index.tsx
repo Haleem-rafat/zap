@@ -40,7 +40,7 @@ import ServiceList from '@/modules/Markting/Service/ServiceList';
 import MarktingSubCategoryList from '@/modules/Markting/SubCategory/MarktingSubCategoryList';
 import Users from '@/modules/Supplies/Users/Users';
 import RequestDetails from '@/modules/Markting/Request/_View/RequestDetails';
-import PlansList from '@/modules/Management/Plans/PlansList';
+import PlansList from '@/modules/Management/Setting/_Components/PlansList';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -165,10 +165,6 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.ADMINS,
         element: <Admins />,
-      },
-      {
-        path: ROUTES.PLANS,
-        element: <PlansList />,
       },
       {
         path: ROUTES.SETTING,

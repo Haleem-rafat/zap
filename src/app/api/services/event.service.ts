@@ -164,6 +164,7 @@ class eventService {
   public addEventCategorySchema = Yup.object().shape({
     name: Yup.string().trim().required('Event category name can not be empty'),
     pictureUrl: Yup.string().required('Picture can not be empty'),
+    isForSubscribedUsers: Yup.boolean().required('Subscribed User is required'),
   });
   // form filds
   public eventDetailsFormFields = [

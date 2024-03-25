@@ -170,15 +170,6 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
           }),
         },
         {
-          label: 'Plans',
-          link: ROUTES.PLANS,
-          icon: <LuClipboardList size={20} />,
-          canAccess: usePermission({
-            role: EPermissionRole.PLANS,
-            action: EPermissionAction.READ,
-          }),
-        },
-        {
           label: 'Setting',
           link: ROUTES.SETTING,
           icon: <IoSettingsOutline size={20} />,

@@ -13,11 +13,13 @@ interface PopOverMenuCategoryProps {
   categoryOldData: {
     name: string;
     pictureUrl: string;
+    isForSubscribedUsers: boolean;
   };
   setOldData: Dispatch<
     SetStateAction<{
       name: string;
       pictureUrl: string;
+      isForSubscribedUsers: boolean;
     }>
   >;
   categoryId: string;

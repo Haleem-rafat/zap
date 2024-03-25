@@ -119,4 +119,5 @@ export interface EventCategory {
   _id: string;
   name: string;
   pictureUrl: string;
+  isForSubscribedUsers: boolean;
 }

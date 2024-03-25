@@ -21,17 +21,20 @@ import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from '@/shadecn/components/ui/form';
+import { Switch } from '@/shadecn/components/ui/switch';
 
 interface ICategoryFormProps {
   isModal?: boolean;
   oldData?: {
     name: string;
     pictureUrl: string;
+    isForSubscribedUsers: boolean;
   };
   setOpenCategorySheet?: Dispatch<SetStateAction<boolean>>;
   setOpenAddGategoryEvent?: Dispatch<SetStateAction<boolean>>;
@@ -96,6 +99,7 @@ export default function AddEventCategoryForm({
     if (categoryId) {
       form.setValue('name', oldData?.name);
       form.setValue('pictureUrl', oldData?.pictureUrl);
+      form.setValue('isForSubscribedUsers', oldData?.isForSubscribedUsers);
     }
   }, [categoryIdByIdData, categoryId]);
 
@@ -140,6 +144,24 @@ export default function AddEventCategoryForm({
                 <FormLabel>Event category name</FormLabel>
                 <FormControl>
                   <Input placeholder="Enter event category name" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="isForSubscribedUsers"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-center justify-between rounded-3xl border border-placeholder p-4">
+                <div className="space-y-0.5">
+                  <FormLabel className="text-base">For subscribed user</FormLabel>
+                  <FormDescription>
+                    Use this for subscribed user to relate this category{' '}
+                  </FormDescription>
+                </div>
+                <FormControl>
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

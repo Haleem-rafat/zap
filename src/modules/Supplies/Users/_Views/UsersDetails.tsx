@@ -260,38 +260,40 @@ export default function UsersDetails() {
         </div>
 
         <div className="w-full">
-          <div className="mb-5">
-            <div className="h-fit rounded-xl bg-white px-6 shadow-md">
-              <h1 className=" pt-6 text-lg font-bold">History subscriptions</h1>
-              {/* row one */}
-              <div className="flex border-b-[1px]">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Amount</TableHead>
-                      <TableHead>Duration</TableHead>
-                      <TableHead>Expiry date</TableHead>
-                      <TableHead>Status</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {userByIdData?.subscriptions?.map((e, index) => (
-                      <TableRow key={e?._id}>
-                        <TableCell>{`${e?.plan?.amount} ${e?.plan?.currency} `}</TableCell>
-                        <TableCell>{`${e?.plan?.duration} ${e?.plan?.durationUnit} `}</TableCell>
-                        <TableCell>{moment(e?.expiryDate).format('L')}</TableCell>
-                        <TableCell>
-                          <Badge className="capitalize" variant="outline">
-                            {e?.status}
-                          </Badge>
-                        </TableCell>
+          {userByIdData?.subscriptions?.length !== 0 && (
+            <div className="mb-5">
+              <div className="h-fit rounded-xl bg-white px-6 shadow-md">
+                <h1 className=" pt-6 text-lg font-bold">History subscriptions</h1>
+                {/* row one */}
+                <div className="flex border-b-[1px]">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Amount</TableHead>
+                        <TableHead>Duration</TableHead>
+                        <TableHead>Expiry date</TableHead>
+                        <TableHead>Status</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                    </TableHeader>
+                    <TableBody>
+                      {userByIdData?.subscriptions?.map((e, index) => (
+                        <TableRow key={e?._id}>
+                          <TableCell>{`${e?.plan?.amount} ${e?.plan?.currency} `}</TableCell>
+                          <TableCell>{`${e?.plan?.duration} ${e?.plan?.durationUnit} `}</TableCell>
+                          <TableCell>{moment(e?.expiryDate).format('L')}</TableCell>
+                          <TableCell>
+                            <Badge className="capitalize" variant="outline">
+                              {e?.status}
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {userByIdData?.userType !== 'clinicOwner' &&
             userByIdData?.doctorType !== 'linkedToClinic' && (

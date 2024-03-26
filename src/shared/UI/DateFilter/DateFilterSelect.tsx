@@ -73,13 +73,13 @@ export default function DateFilterSelect() {
   };
 
   useEffect(() => {
-    handleDateRangeChange(EDateRanges.LAST_7_DAYS);
+    handleDateRangeChange(EDateRanges.LIFETIME);
   }, []);
 
   return (
     <>
       <Select
-        defaultValue={EDateRanges.LAST_7_DAYS}
+        defaultValue={EDateRanges.LIFETIME}
         onValueChange={(e) => {
           handleDateRangeChange(e);
         }}>

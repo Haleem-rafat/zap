@@ -14,6 +14,7 @@ import { IoArrowBackCircleOutline } from 'react-icons/io5';
 import { ROUTES } from '@constants/routes';
 import { formatEnumsText } from '@app/utils/format-enums-text';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
+import moment from 'moment';
 import {
   Select,
   SelectContent,
@@ -25,6 +26,14 @@ import {
 import { Textarea } from '@/shadecn/components/ui/textarea';
 import { Skeleton } from '@/shadecn/components/ui/skeleton';
 import { Badge } from '@/shadecn/components/ui/badge';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shadecn/components/ui/table';
 const stateValue = [
   {
     value: 'approved',
@@ -251,6 +260,39 @@ export default function UsersDetails() {
         </div>
 
         <div className="w-full">
+          <div className="mb-5">
+            <div className="h-fit rounded-xl bg-white px-6 shadow-md">
+              <h1 className=" pt-6 text-lg font-bold">History subscriptions</h1>
+              {/* row one */}
+              <div className="flex border-b-[1px]">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Amount</TableHead>
+                      <TableHead>Duration</TableHead>
+                      <TableHead>Expiry date</TableHead>
+                      <TableHead>Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {userByIdData?.subscriptions?.map((e, index) => (
+                      <TableRow key={e?._id}>
+                        <TableCell>{`${e?.plan?.amount} ${e?.plan?.currency} `}</TableCell>
+                        <TableCell>{`${e?.plan?.duration} ${e?.plan?.durationUnit} `}</TableCell>
+                        <TableCell>{moment(e?.expiryDate).format('L')}</TableCell>
+                        <TableCell>
+                          <Badge className="capitalize" variant="outline">
+                            {e?.status}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+          </div>
+
           {userByIdData?.userType !== 'clinicOwner' &&
             userByIdData?.doctorType !== 'linkedToClinic' && (
               <div className="h-fit rounded-xl bg-white px-6 shadow-md">

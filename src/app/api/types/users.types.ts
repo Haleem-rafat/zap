@@ -37,6 +37,7 @@ export interface IUeserDoctor {
   dynamicLink: string;
   paymentMethod: paymentMethod;
   ownedClinics?: IOwnedClinic[];
+  subscriptions?: ISubscriptions[];
 }
 
 export interface IAssignedClinic {
@@ -74,4 +75,21 @@ export interface paymentMethod {
   discount: number;
   name: ILocalizedText;
   _id: string;
+}
+
+export interface ISubscriptions {
+  _id: string;
+  plan: Plan;
+  startDate: string;
+  expiryDate: string;
+  status: string;
+  cancellationReason?: string;
+}
+
+export interface Plan {
+  _id: string;
+  amount: number;
+  currency: string;
+  duration: number;
+  durationUnit: string;
 }

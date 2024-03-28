@@ -58,6 +58,7 @@ export interface EventCategory {
 }
 
 export interface IEventCategoryForm {
+  startTime: string;
   startDate: string;
   endDate: string;
   eventCategories: IOptions[];

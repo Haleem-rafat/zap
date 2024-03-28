@@ -4,8 +4,9 @@ import eventService from '@services/event.service';
 import { IEventCategoryForm } from '@servicesTypes/event.types';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Button, MainDatePicker } from '@UI/index';
+import { Button, InputTimePicker, MainDatePicker } from '@UI/index';
 import MainIMediaListUpload from '@UI/ImagesUpload/MainIMediaListUpload';
+import moment from 'moment';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -39,6 +40,7 @@ export default function EventInfoForm({
       title: eventData?.title || '',
       description: eventData?.description || '',
       capacity: eventData?.capacity || 0,
+      startTime: eventData?.startDate || '',
       startDate: eventData?.startDate || '',
       endDate: eventData?.endDate || '',
       media: eventData?.media || null,
@@ -56,11 +58,15 @@ export default function EventInfoForm({
       form.setValue('title', eventData?.title);
       form.setValue('description', eventData?.description);
       form.setValue('capacity', eventData?.capacity);
+      form.setValue(
+        'startTime',
+        eventData?.startDate ? moment(eventData.startDate).utc().format('HH:mm') : undefined
+      );
       form.setValue('startDate', eventData?.startDate);
       form.setValue('endDate', eventData?.endDate);
       form.setValue('media', eventData?.media);
     }
-  }, [eventData]);
+  }, [eventData, eventId]);
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-y-scroll px-1 pb-28 pt-5">
@@ -75,7 +81,9 @@ export default function EventInfoForm({
                 <FormItem>
                   <FormLabel>{label}</FormLabel>
                   <FormControl>
-                    {type === 'date' ? (
+                    {type === 'time' ? (
+                      <InputTimePicker field={field as any} placeholder={placeholder} />
+                    ) : type === 'date' ? (
                       <MainDatePicker field={field as any} placeholder={placeholder} />
                     ) : type === 'media' ? (
                       <MainIMediaListUpload

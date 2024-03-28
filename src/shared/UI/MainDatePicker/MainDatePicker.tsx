@@ -26,12 +26,12 @@ const MainDatePicker = ({
   return (
     <FormItem className={cn({ 'pointer-events-none w-full opacity-50': disabled })}>
       <Popover.Root>
-        <Popover.Trigger>
+        <Popover.Trigger asChild>
           <Button
             type="button"
             variant={'outline'}
             className={cn(
-              'h-[48px] w-[330px] justify-start rounded-full border-placeholder font-normal hover:bg-transparent md:w-[443px] ',
+              ' h-12 w-full flex-grow justify-start  rounded-full border-placeholder text-left font-normal hover:bg-transparent',
               !field?.value && 'text-muted-foreground'
             )}>
             {field?.value ? (
@@ -39,7 +39,7 @@ const MainDatePicker = ({
             ) : (
               <span className="text-placeholder">{placeholder}</span>
             )}
-            <CalendarIcon className="ml-auto mr-2  h-4 w-4" />
+            <CalendarIcon className="ml-auto mr-2 h-4 w-4" />
           </Button>
         </Popover.Trigger>
         <Popover.Content
@@ -47,6 +47,7 @@ const MainDatePicker = ({
           className="z-[999] flex w-auto flex-col space-y-2 bg-white p-2">
           <div className="rounded-md border">
             <Calendar
+              className="p-3"
               mode="single"
               selected={field?.value}
               onSelect={(value) => {

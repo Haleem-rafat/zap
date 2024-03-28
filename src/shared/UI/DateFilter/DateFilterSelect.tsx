@@ -1,13 +1,11 @@
+import { DatePickerWithRange } from '@UI/MainDatePicker/DatePickerWithRange';
+import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
 import { EDateRanges } from '@constants/enums';
 import classNames from 'classnames';
 import { addDays, subDays, subYears } from 'date-fns';
 import { capitalize } from 'lodash';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { DatePickerWithRange } from '@UI/MainDatePicker/DatePickerWithRange';
-import { DateRange } from 'react-day-picker';
-import moment from 'moment';
-import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
 import { Button, MainModal } from '..';
 import {
   Select,

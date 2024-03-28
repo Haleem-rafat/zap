@@ -19,6 +19,7 @@ interface MainIMediaListUploadProps {
   field?: ControllerRenderProps<FieldValues, string>;
   api: any;
   disabled?: boolean;
+  WithErrMessage?: boolean;
 }
 
 export default function MainIMediaListUpload({
@@ -27,6 +28,7 @@ export default function MainIMediaListUpload({
   textButton,
   api,
   disabled = false,
+  WithErrMessage = false,
 }: MainIMediaListUploadProps): React.ReactNode {
   const [media, setMedia] = useState<string[]>([]);
   const [fileRejections, setfileRejections] = useState<string | any[]>(null);
@@ -180,7 +182,7 @@ export default function MainIMediaListUpload({
         )}
       </div>
       <p className="text-[0.8rem] font-medium text-red-500">{fileRejections}</p>
-      <FormMessage />
+      {WithErrMessage && <FormMessage />}
     </FormItem>
   );
 }

@@ -16,6 +16,7 @@ import { Button, MainModal, MinaSelect, TostMessage } from '@UI/index';
 import { formateUtsDateToTimeStamp } from '@app/utils/formate-utc-date-to-time-stamp';
 import areaService from '@services/area.service';
 import { IArea } from '@servicesTypes/area.type';
+import moment from 'moment';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -51,6 +52,8 @@ export default function EventDetailsForm({
   const eventId = searchParams.get('eventId');
   const [isloading, setIsLoading] = useState(false);
 
+  console.log({ eventData });
+
   const form = useForm({
     resolver: yupResolver(eventService.eventDetailsFormFieldsSchemas),
     defaultValues: {
@@ -83,14 +86,14 @@ export default function EventDetailsForm({
         eventData?.placeLocation?.city?.label === undefined
           ? undefined
           : {
-              label: eventData?.placeLocation?.city?.label?.toString(), // Ensure it's a string
+              label: eventData?.placeLocation?.city?.label?.toString(),
               value: eventData?.placeLocation?.city?.value,
             },
       country:
         eventData?.placeLocation?.country?.label === undefined
           ? undefined
           : {
-              label: eventData?.placeLocation?.country?.label?.toString(), // Ensure it's a string
+              label: eventData?.placeLocation?.country?.label?.toString(),
               value: eventData?.placeLocation?.country?.value,
             },
       street: eventData?.placeLocation?.street || undefined,
@@ -219,16 +222,25 @@ export default function EventDetailsForm({
       form.setValue('onlineMeetLink', undefined);
     }
   }, [eventType, eventId]);
-
   const handelOnSubmit = (values) => {
     setIsLoading(true);
     setEventData({ ...values, ...eventData });
+    // Convert startDate string to a Date object
+    const startDateObj = new Date(eventData?.startDate);
+    // Set the time part of startDate to the specified startTime
+    // eslint-disable-next-line no-unsafe-optional-chaining
+    const [hours, minutes] = eventData?.startTime.split(':');
+    startDateObj.setHours(parseInt(hours, 10));
+    startDateObj.setMinutes(parseInt(minutes, 10));
+    // Format the modified startDate back into a string
+    const formattedStartDate = startDateObj.toString();
+
     const body = {
       presenterName: eventData?.presenterName,
       title: eventData?.title,
       description: eventData?.description,
       capacity: eventData?.capacity,
-      startDate: formateUtsDateToTimeStamp(eventData?.startDate).toString(),
+      startDate: `${new Date(formattedStartDate).getTime()}`,
       endDate: formateUtsDateToTimeStamp(eventData?.endDate).toString(),
       media: eventData?.media?.map((e) => e),
       eventCategories: values?.eventCategories?.map((e) => e?.value) || undefined,

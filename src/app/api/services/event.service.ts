@@ -34,16 +34,6 @@ class eventService {
     const { data } = await api.patch(`${EAPI.EVENT_CATEGORY}/${categoryId}`, body);
     return data;
   }
-  // public async eventSubCategory(categoryIds: string[]): Promise<ICustomResponse<any[]>> {
-  //   const params: { [key: string]: string } = {};
-  //   categoryIds.forEach((categoryId, index) => {
-  //     params[`eventCategoriesIds[${index}]`] = categoryId;
-  //   });
-  //   const { data } = await api.get(EAPI.EVENT_SUB_CATEGORY, {
-  //     params: params,
-  //   });
-  //   return data;
-  // }
 
   public async uploadEventMedia(file: File): Promise<any> {
     const { name: filename, type: fileType } = file;
@@ -79,6 +69,7 @@ class eventService {
     title: Yup.string().trim().required('Title can not be empty'),
     description: Yup.string().trim().required('description can not be empty'),
     capacity: Yup.number().required('Capacity can not be empty'),
+    startTime: Yup.string().trim().required('Start time can not be empty'),
     startDate: Yup.string().trim().required('Start date can not be empty'),
     endDate: Yup.string().trim().required('End date can not be empty'),
     media: Yup.array()
@@ -88,6 +79,7 @@ class eventService {
           url: Yup.string(),
         })
       )
+      .min(1, 'Media can not be empty')
       .required('Media can not be empty'),
   });
   public eventDetailsFormFieldsSchemas = Yup.object().shape({
@@ -250,6 +242,12 @@ class eventService {
       type: 'number',
       min: 1,
       placeholder: 'Enter capacity',
+    },
+    {
+      key: 'startTime',
+      label: 'Start time',
+      type: 'time',
+      placeholder: 'Enter start time',
     },
     {
       key: 'startDate',

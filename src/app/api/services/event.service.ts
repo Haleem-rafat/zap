@@ -72,6 +72,12 @@ class eventService {
     startTime: Yup.string().trim().required('Start time can not be empty'),
     startDate: Yup.string().trim().required('Start date can not be empty'),
     endDate: Yup.string().trim().required('End date can not be empty'),
+    regionType: Yup.object()
+      .shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+      .required('Region type can not be empty'),
     media: Yup.array()
       .of(
         Yup.object().shape({
@@ -260,6 +266,19 @@ class eventService {
       label: 'End date',
       type: 'date',
       placeholder: 'Enter end date',
+    },
+    {
+      key: 'regionType',
+      label: 'Region type',
+      type: 'select',
+      placeholder: 'Select region type',
+      options: [
+        { label: 'International', value: 'International' },
+        { label: 'Regional', value: 'Regional' },
+        { label: 'UAE', value: 'UAE' },
+        { label: 'National', value: 'National' },
+        { label: 'Global', value: 'Global' },
+      ],
     },
     {
       key: 'media',

@@ -67,6 +67,7 @@ export interface IEventCategoryForm {
   media: Medum[];
   capacity: number;
   eventType: IOptions;
+  regionType: IOptions;
   eventPricingType: IOptions;
   price: number;
   currency: IOptions;

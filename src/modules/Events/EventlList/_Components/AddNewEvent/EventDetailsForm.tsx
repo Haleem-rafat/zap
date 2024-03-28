@@ -256,6 +256,7 @@ export default function EventDetailsForm({
           }
         : undefined,
       onlineMeetLink: values?.onlineMeetLink || undefined,
+      regionType: eventData?.regionType?.value,
     };
     const api = eventId ? eventService.editEvent(eventId, body) : eventService.addEnevt(body);
     api

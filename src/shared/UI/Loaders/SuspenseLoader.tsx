@@ -7,7 +7,7 @@ const SuspenseLoader = () => {
           preserveAspectRatio="xMidYMid"
           className="animate-spin"
           viewBox="0 0 100 100">
-          <path fill="#10002E" d="M10 50A40 40 0 0 0 90 50A40 42 0 0 1 10 50"></path>
+          <path fill="#5C60D6" d="M10 50A40 40 0 0 0 90 50A40 42 0 0 1 10 50"></path>
         </svg>
       </div>
     </div>

@@ -63,13 +63,13 @@
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #5E5DEC;
+  background: #5C60D6;
   border-radius: 20px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #5E5DEC;
+  background: #6FC4D1;
 }
 
 

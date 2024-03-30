@@ -74,7 +74,7 @@ export default function TotalRevenueChart() {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Line type="monotone" dataKey="TotalRevenue" stroke="#5E5DEC" strokeWidth={3} />
+            <Line type="monotone" dataKey="TotalRevenue" stroke="#5C60D6" strokeWidth={3} />
           </LineChart>
         </ResponsiveContainer>
       )}

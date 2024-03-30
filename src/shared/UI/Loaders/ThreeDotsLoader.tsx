@@ -13,7 +13,7 @@ export default function ThreeDotsLoader() {
         <ThreeDots
           height={80}
           width={80}
-          color="#5E5DEC"
+          color="#5C60D6"
           visible={true as any}
           ariaLabel="oval-loading"
         />

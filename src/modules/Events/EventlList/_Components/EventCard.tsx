@@ -22,6 +22,7 @@ interface EventcardProps {
   eventPricingType: 'free' | 'paid';
   presenterName: string;
   capacity: number;
+  totalJoined: number;
   placeLocation: string;
   price: string;
   isOverdued: boolean;
@@ -40,6 +41,7 @@ export default function Eventcard({
   eventPricingType,
   presenterName,
   capacity,
+  totalJoined,
   placeLocation,
   price,
   isOverdued,
@@ -96,7 +98,7 @@ export default function Eventcard({
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 ">
               <PiUsersBold className="text-primary-Variant" size={15} />
-              <span className="pt-1 text-sm font-medium">{capacity}</span>
+              <span className="pt-1 text-sm font-medium">{`${totalJoined} / ${capacity}`}</span>
             </p>
           </div>
         </div>

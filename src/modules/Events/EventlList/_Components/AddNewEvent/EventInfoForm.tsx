@@ -45,7 +45,7 @@ export default function EventInfoForm({
       endDate: eventData?.endDate || '',
       regionType: eventData?.regionType
         ? {
-            label: eventData?.regionType?.label.toString(),
+            label: eventData?.regionType?.label?.toString(),
             value: eventData?.regionType?.value,
           }
         : null,
@@ -74,7 +74,7 @@ export default function EventInfoForm({
         'regionType',
         eventData?.regionType
           ? {
-              label: eventData?.regionType?.label?.toString(),
+              label: eventData?.regionType?.value?.toString(),
               value: eventData?.regionType?.value,
             }
           : undefined

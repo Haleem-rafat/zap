@@ -3,7 +3,7 @@ import { IoArrowBackCircleOutline } from 'react-icons/io5';
 
 import useSWR from 'swr';
 import eventService from '@services/event.service';
-import { EventCategory, IEvantList } from '@servicesTypes/event.types';
+import { EventCategory, IEvantById, IEvantList, media } from '@servicesTypes/event.types';
 
 import { ROUTES } from '@constants/routes';
 import moment from 'moment';
@@ -34,7 +34,7 @@ export default function EventDetails() {
     ['get-all-eventdetails', eventId],
     () =>
       eventId &&
-      eventService.eventDetails(eventId).then((data) => data?.payload?.data as IEvantList)
+      eventService.eventDetails(eventId).then((data) => data?.payload?.data as IEvantById)
   );
 
   const OPTIONS: EmblaOptionsType = { dragFree: true, containScroll: 'trimSnaps' };
@@ -73,7 +73,7 @@ export default function EventDetails() {
             className="h-[300px] w-[800px]"
             slides={SLIDES}
             options={OPTIONS}
-            images={eventdetailsdData?.media}
+            images={eventdetailsdData?.media as media[]}
           />
         </div>
         <div className="h-[300px] flex-grow overflow-y-scroll rounded-xl bg-white px-2 shadow">
@@ -113,13 +113,13 @@ export default function EventDetails() {
         </div>
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Capacity:</p>
-          <p className="  pt-2 text-lg font-normal ">{eventdetailsdData?.capacity}</p>
+          <p className="  pt-2 text-lg font-normal ">
+            {eventdetailsdData?.totalJoined} / {eventdetailsdData?.capacity}
+          </p>
         </div>
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Presenter name:</p>
-          <p className="  pt-2 text-lg font-normal ">
-            {eventdetailsdData?.presenterName}
-          </p>
+          <p className="  pt-2 text-lg font-normal ">{eventdetailsdData?.presenterName}</p>
         </div>
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Event type:</p>
@@ -172,9 +172,9 @@ export default function EventDetails() {
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Event time:</p>
           <p className=" flex flex-wrap items-center gap-2 pt-2 text-lg font-normal ">
-            {`${moment(eventdetailsdData?.startDate).format('DD MMM')} to ${moment(
+            {`From ${moment(eventdetailsdData?.startDate).format('DD MMM')} To ${moment(
               eventdetailsdData?.endDate
-            ).format('DD MMM')}`}
+            ).format('DD MMM')} At ${moment(eventdetailsdData.startDate).utc().format('h:mm:A')}`}
             {eventdetailsdData?.isOverdued && (
               <div className="rounded-full border border-red-500 bg-red-500/10 px-2 py-1 text-center text-sm text-red-500">
                 Overdued
@@ -185,6 +185,10 @@ export default function EventDetails() {
         <div className="flex flex-wrap justify-between border-b-[1px]">
           <p className="py-3 text-lg font-medium text-Grey-500">Created by:</p>
           <p className=" pt-2 text-lg font-normal ">{eventdetailsdData?.createdBy?.email}</p>
+        </div>
+        <div className="flex flex-wrap justify-between border-b-[1px]">
+          <p className="py-3 text-lg font-medium text-Grey-500">Region Type:</p>
+          <p className=" pt-2 text-lg font-normal ">{eventdetailsdData?.regionType}</p>
         </div>
       </div>
     </div>

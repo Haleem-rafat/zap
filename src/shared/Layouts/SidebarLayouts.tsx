@@ -213,7 +213,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
               'flex flex-col bg-white shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
               'fixed z-10 h-screen w-[270px] overflow-hidden px-6 py-3 lg:static lg:ml-0 lg:w-[270px] lg:translate-x-0 lg:shadow-none'
             )}>
-            <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
+            <MainZapicon className="my-6 min-h-[100px] min-w-[100px] self-center" />
             <div className="no-scrollbar overflow-y-scroll">
               <div className="flex flex-col gap-2  ">
                 {navItems.map((nav) => (
@@ -276,7 +276,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
             'shadow-[4px_0px_20px_0px_rgba(211,211,214,0.06)]',
             'fixed z-10 h-screen w-[270px] overflow-hidden px-6 py-3 '
           )}>
-          <MainZapicon className="my-10 min-h-[80px] min-w-[60px] self-center" />
+          <MainZapicon className="my-6 min-h-[100px] min-w-[100px] self-center" />
           <div className="no-scrollbar overflow-y-scroll">
             <div className="flex flex-col gap-2  ">
               {navItems.map((nav) => (

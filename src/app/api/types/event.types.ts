@@ -18,6 +18,7 @@ export interface IEvantList {
   placeLocation?: PlaceLocation;
   price?: number;
   currency?: string;
+  totalJoined?: number;
 }
 export interface PlaceLocation {
   street: string;
@@ -58,7 +59,7 @@ export interface EventCategory {
 }
 
 export interface IEventCategoryForm {
-  startTime: string;
+  startTime?: string;
   startDate: string;
   endDate: string;
   eventCategories: IOptions[];
@@ -102,7 +103,9 @@ export interface IEvantById {
   isOverdued: boolean;
   price: number;
   currency: string;
+  regionType: string;
   placeLocation: PlaceLocation;
+  totalJoined: number;
 }
 
 export interface CreatedBy {

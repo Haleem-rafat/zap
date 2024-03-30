@@ -85,6 +85,7 @@ export default function EvevntList() {
                 eventPricingType={e?.eventPricingType}
                 presenterName={e?.presenterName}
                 capacity={e?.capacity}
+                totalJoined={e?.totalJoined}
                 price={`${e?.price} ${'AED'}`}
                 placeLocation={e?.placeLocation?.street}
                 isOverdued={e?.isOverdued}

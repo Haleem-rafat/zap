@@ -5,14 +5,16 @@ export const selectStyles: any = {
   }),
   option: (defaultStyles, state): void => ({
     ...defaultStyles,
-    color: '#353535',
-    backgroundColor: state.isSelected && '#CEDDEF',
+    color: state.isSelected ? '#ffff' : '#353535',
+    backgroundColor: state.isSelected && '#5C60D6',
     cursor: 'pointer',
     ':active': {
-      backgroundColor: '#CEDDEF',
+      backgroundColor: '#5C60D6',
+      color: '#ffff',
     },
     ':hover': {
-      backgroundColor: '#CEDDEF',
+      backgroundColor: '#5C60D6',
+      color: '#ffff',
     },
     transition: 'all 250ms ease-in-out',
     borderRadius: '24px',
@@ -53,7 +55,7 @@ export const selectStyles: any = {
     backgroundPosition: 'center',
     borderRadius: '9999px',
     ':hover': {
-      backgroundColor: '#5E5DEC',
+      backgroundColor: '#6FC4D1',
       color: 'FCDFD8',
     },
   }),
@@ -67,7 +69,7 @@ export const selectStyles: any = {
   }),
   multiValue: (defaultStyles): void => ({
     ...defaultStyles,
-    backgroundColor: '#5E5DEC',
+    backgroundColor: '#6FC4D1',
     borderRadius: '9999px',
     color: '#ffff',
     padding: '0 0.5rem',

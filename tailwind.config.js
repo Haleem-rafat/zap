@@ -37,12 +37,12 @@ module.exports = {
           DEFAULT: '#FDFDFD',
         },
         primary: {
-          DEFAULT: '#10002E',
-          Variant: '#311782',
+          DEFAULT: '#181830',
+          Variant: '#5C60D6',
         },
         secondary: {
-          DEFAULT: '#5E5DEC',
-          variant: '#CEDDEF',
+          DEFAULT: '#6FC4D1',
+          variant: '#559FE0',
         },
         placeholder: {
           DEFAULT: '#ACACAC',

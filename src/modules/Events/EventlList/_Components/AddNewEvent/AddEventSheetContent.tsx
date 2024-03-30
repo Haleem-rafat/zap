@@ -70,6 +70,10 @@ export default function AddEventSheetContent({
           label: null,
           value: eventDetail?.eventType,
         },
+        regionType: {
+          label: null,
+          value: eventDetail?.regionType,
+        },
         onlineMeetLink: eventDetail?.onlineMeetLink,
         placeLocation: {
           street: eventDetail?.placeLocation.street,
@@ -108,8 +112,6 @@ export default function AddEventSheetContent({
       setOpenEventSheet={setOpenEventSheet}
     />,
   ];
-
-  console.log(eventDetail);
 
   if (eventDetailLoading && eventDetail !== null) return <AdminFormSkeleton />;
 

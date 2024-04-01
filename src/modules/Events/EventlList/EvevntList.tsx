@@ -1,6 +1,6 @@
 import eventService from '@services/event.service';
 import { useEffect, useState } from 'react';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
 import { Button } from '@UI/index';
 import { IEvantList } from '@servicesTypes/event.types';
@@ -50,6 +50,8 @@ export default function EvevntList() {
 
   useEffect(() => {
     !openEventSheet && setSearchParams({});
+    !openEventSheet && setIndexPage(1);
+    !openEventSheet && eventMutate();
   }, [openEventSheet]);
 
   return (

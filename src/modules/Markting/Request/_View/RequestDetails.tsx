@@ -47,15 +47,13 @@ export default function RequestDetails() {
         .then((data) => data?.payload?.data as IMarketingRequest)
   );
 
-  const stateValue = ['accepted', 'rejected', 'pending'];
+  const stateValue = ['received', 'open', 'inProgress', 'close'];
 
   const handelRequestsStatus = (status, id) => {
     setIsloadingValue(true);
-    const api =
-      status === 'accepted'
-        ? marktingService.MarktingRequesAccept(id)
-        : marktingService.MarktingRequestReject(id);
-    api
+
+    marktingService
+      .MarktingRequesUpdate(id, status)
       .then(() => {
         MarktingRequestByIdMutate();
         toast.success('This request has been updated status');
@@ -101,12 +99,7 @@ export default function RequestDetails() {
           onValueChange={(e) => {
             handelRequestsStatus(e, MarktingRequestByIdData?._id);
           }}>
-          <SelectTrigger
-            className={classNames('w-[150px] capitalize', {
-              '!text-success': MarktingRequestByIdData?.status === 'accepted',
-              '!text-error': MarktingRequestByIdData?.status === 'rejected',
-              '!text-black': MarktingRequestByIdData?.status === 'pending',
-            })}>
+          <SelectTrigger className={classNames('w-[150px] capitalize')}>
             <SelectValue placeholder="Select state" />
           </SelectTrigger>
           <SelectContent>
@@ -116,11 +109,7 @@ export default function RequestDetails() {
                   key={e}
                   value={e}
                   disabled={e === 'pending'}
-                  className={classNames('w-[150px] capitalize', {
-                    '!text-success': e === 'accepted',
-                    '!text-error': e === 'rejected',
-                    '!text-black': e === 'pending',
-                  })}>
+                  className={classNames('w-[150px] capitalize')}>
                   {isloadingValue ? (
                     <div className="flex items-center gap-2 text-primary-Variant">
                       <ImSpinner3 size={15} className="animate-spin" />

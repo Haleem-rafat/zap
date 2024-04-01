@@ -108,8 +108,7 @@ export enum EAPI {
 
   MARKTING_REQUESTS = '/marketingservices/admin/marketingservice-requests',
   MARKTING_REQUESTS_DETAILS = '/marketingservices/admin/marketingservice-requests/details',
-  MARKTING_REQUESTS_ACCEPT = '/marketingservices/admin/marketingservice-requests/accept',
-  MARKTING_REQUESTS_REJECT = '/marketingservices/admin/marketingservice-requests/reject',
+  MARKTING_REQUESTS_UPDATE = '/marketingservices/admin/marketingservice-requests/update',
   //----------------------------------------------------------------------------------------------------------//
 
   // areas

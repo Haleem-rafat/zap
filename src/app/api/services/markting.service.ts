@@ -112,15 +112,10 @@ class marktingService {
     );
     return data;
   }
-  public async MarktingRequesAccept(marketingServiceRequestId: string) {
+  public async MarktingRequesUpdate(marketingServiceRequestId: string, status) {
     const { data } = await api.patch(
-      `${EAPI.MARKTING_REQUESTS_ACCEPT}/${marketingServiceRequestId}`
-    );
-    return data;
-  }
-  public async MarktingRequestReject(marketingServiceRequestId: string) {
-    const { data } = await api.patch(
-      `${EAPI.MARKTING_REQUESTS_REJECT}/${marketingServiceRequestId}`
+      `${EAPI.MARKTING_REQUESTS_UPDATE}/${marketingServiceRequestId}`,
+      { status }
     );
     return data;
   }

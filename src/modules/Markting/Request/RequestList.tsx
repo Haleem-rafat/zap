@@ -1,33 +1,21 @@
 import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
-import { Button, MainAvatar, TostMessage } from '@UI/index';
-import { displaySectors } from '@app/utils/display-sectors';
-import { truncateString } from '@app/utils/truncateString';
-import emtyState from '@assets/icons/emty-state.svg';
-import marktingService from '@services/markting.service';
-import { IMarketingRequest, IMarktingService } from '@servicesTypes/markting.types';
-import { useEffect, useState } from 'react';
-import InfiniteScroll from 'react-infinite-scroll-component';
-import { ReactSVG } from 'react-svg';
-import useSWR from 'swr';
-import { FaEye } from 'react-icons/fa';
-import classNames from 'classnames';
-import { ImSpinner3 } from 'react-icons/im';
-import { toast } from 'react-toastify';
-import { AxiosError } from 'axios';
+import { TostMessage } from '@UI/index';
 import { ICustomError } from '@app/api/api-types';
 import i18n from '@app/locales/i18n';
-import { generatePath, useNavigate } from 'react-router-dom';
+import emtyState from '@assets/icons/emty-state.svg';
 import { ROUTES } from '@constants/routes';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/shadecn/components/ui/select';
-import useInfiniteScroll from '@/hooks/useInfiniteScroll';
-import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
+import marktingService from '@services/markting.service';
+import { IMarketingRequest } from '@servicesTypes/markting.types';
+import { AxiosError } from 'axios';
+import classNames from 'classnames';
+import { useState } from 'react';
+import { FaEye } from 'react-icons/fa';
+import { ImSpinner3 } from 'react-icons/im';
+import InfiniteScroll from 'react-infinite-scroll-component';
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ReactSVG } from 'react-svg';
+import { toast } from 'react-toastify';
+import useSWR from 'swr';
 import {
   Table,
   TableBody,
@@ -36,7 +24,17 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shadecn/components/ui/select';
+import CategoryListSkeleton from '@/modules/Supplies/Category/_Components/CategoryListSkeleton';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
+import useInfiniteScroll from '@/hooks/useInfiniteScroll';
 
 export default function RequestList() {
   const lang = i18n.language as 'en' | 'ar';
@@ -68,15 +66,13 @@ export default function RequestList() {
     marktingRequestloading
   );
 
-  const stateValue = ['accepted', 'rejected', 'pending'];
+  const stateValue = ['received', 'open', 'inProgress', 'close'];
 
   const handelRequestsStatus = (status, id) => {
     setIsloadingValue(true);
-    const api =
-      status === 'accepted'
-        ? marktingService.MarktingRequesAccept(id)
-        : marktingService.MarktingRequestReject(id);
-    api
+
+    marktingService
+      .MarktingRequesUpdate(id, status)
       .then(() => {
         marktingRequestMutate();
         toast.success('This request has been updated status');
@@ -151,12 +147,7 @@ export default function RequestList() {
                               onValueChange={(e) => {
                                 handelRequestsStatus(e, request?._id);
                               }}>
-                              <SelectTrigger
-                                className={classNames('w-[150px] capitalize', {
-                                  '!text-success': request?.status === 'accepted',
-                                  '!text-error': request?.status === 'rejected',
-                                  '!text-black': request?.status === 'pending',
-                                })}>
+                              <SelectTrigger className={classNames('w-[150px] capitalize')}>
                                 <SelectValue placeholder="Select state" />
                               </SelectTrigger>
                               <SelectContent>
@@ -166,11 +157,7 @@ export default function RequestList() {
                                       key={e}
                                       value={e}
                                       disabled={e === 'pending'}
-                                      className={classNames('w-[150px] capitalize', {
-                                        '!text-success': e === 'accepted',
-                                        '!text-error': e === 'rejected',
-                                        '!text-black': e === 'pending',
-                                      })}>
+                                      className={classNames('w-[150px] capitalize')}>
                                       {isloadingValue ? (
                                         <div className="flex items-center gap-2 text-primary-Variant">
                                           <ImSpinner3 size={15} className="animate-spin" />

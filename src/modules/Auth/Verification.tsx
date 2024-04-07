@@ -10,7 +10,7 @@ import { toast } from 'react-toastify';
 import AuthLayout from './_Components/AuthLayout';
 
 const LENGTH = 6;
-const TIMER_DURATION = 3; // 2 minutes in seconds
+const TIMER_DURATION = 2000; // 2 minutes in seconds
 
 export default function Verification() {
   const [isloading, setIsLoading] = useState(false);

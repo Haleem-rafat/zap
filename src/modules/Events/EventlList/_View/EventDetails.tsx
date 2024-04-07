@@ -55,8 +55,8 @@ export default function EventDetails() {
     );
 
   return (
-    <div>
-      <div className="my-10 flex items-center justify-between">
+    <div className="mb-20">
+      <div className="flex items-center justify-between pb-5">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
@@ -141,7 +141,7 @@ export default function EventDetails() {
           <>
             <div className="flex flex-wrap justify-between border-b-[1px]">
               <p className="py-3 text-lg font-medium text-Grey-500">Street:</p>
-              <p className=" pt-2 text-lg font-normal ">
+              <p className="pt-2 text-lg font-normal ">
                 {eventdetailsdData?.placeLocation?.street}
               </p>
             </div>

@@ -55,9 +55,9 @@ export default function EvevntList() {
   }, [openEventSheet]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {eventloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Event List</h1>
         <div>
           <Button disable={!canCreat} onClick={() => setOpenEventSheet(true)}>

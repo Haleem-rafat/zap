@@ -53,9 +53,9 @@ export default function EventCategoryList() {
   }, [openCategorySheet]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {eventCategoryloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Categories</h1>
         <div>
           <Button disable={!canCreat} onClick={() => setOpenCategorySheet(true)}>
@@ -87,9 +87,9 @@ export default function EventCategoryList() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Subscribed users</TableHead>
-                    <TableHead>Actions</TableHead>
+                    <TableHead className="min-w-[100px]">Name</TableHead>
+                    <TableHead className="min-w-[130px]">Subscribed users</TableHead>
+                    <TableHead className="min-w-[100px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -100,15 +100,15 @@ export default function EventCategoryList() {
                           <MainAvatar name={Category?.name} src={Category?.pictureUrl} size="lg" />
                         </a>
                       </TableCell>
-                      <TableCell>{Category?.name}</TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">{Category?.name}</TableCell>
+                      <TableCell className="min-w-[130px]">
                         {Category?.isForSubscribedUsers ? (
                           <Badge variant="secondary">Subscribed</Badge>
                         ) : (
                           <Badge variant="outline">Not subscribed</Badge>
                         )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">
                         <PopOverMenuCategory
                           categoryOldData={{
                             name: Category?.name,

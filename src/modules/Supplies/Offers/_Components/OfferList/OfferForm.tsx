@@ -66,7 +66,7 @@ export default function OfferForm({
                           />
                         </div>
                       ) : type === 'date' ? (
-                        <div className="w-[300px]">
+                        <div>
                           <MainDatePicker field={field as any} placeholder={placeholder} />
                         </div>
                       ) : (

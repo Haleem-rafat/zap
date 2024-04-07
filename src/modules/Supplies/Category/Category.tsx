@@ -131,18 +131,14 @@ export default function Category() {
     setstatus(newCategoryStatus);
   };
 
-  // useEffect(() => {
-  //   categoryMutate();
-  // }, [search]);
-
   useEffect(() => {
     !openCategorySheet && setSearchParams({});
   }, [openCategorySheet]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-10">
       {categoryloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between">
         <h1 className="text-2xl">Categories</h1>
         <div>
           <Button disable={!canCreate} onClick={() => setOpenCategorySheet(true)}>
@@ -205,10 +201,10 @@ export default function Category() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Image</TableHead>
-                      <TableHead>English name</TableHead>
-                      <TableHead>Arabic name</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Actions</TableHead>
+                      <TableHead className="min-w-[110px]">English name</TableHead>
+                      <TableHead className="min-w-[100px]">Arabic name</TableHead>
+                      <TableHead className="min-w-[10px]">Status</TableHead>
+                      <TableHead className="min-w-[100px]">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -223,9 +219,9 @@ export default function Category() {
                             />
                           </a>
                         </TableCell>
-                        <TableCell>{Category.name.en}</TableCell>
-                        <TableCell>{Category.name.ar}</TableCell>
-                        <TableCell>
+                        <TableCell className="min-w-[100px]">{Category.name.en}</TableCell>
+                        <TableCell className="min-w-[110px]">{Category.name.ar}</TableCell>
+                        <TableCell className="min-w-[100px]">
                           <Select
                             value={Category.isArchived ? stateValue[0].value : stateValue[1].value}
                             onValueChange={(e) => handelCategoryStatus(e, Category?._id)}>
@@ -260,7 +256,7 @@ export default function Category() {
                             </SelectContent>
                           </Select>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="min-w-[100px]">
                           <PopOverMenuCategory
                             Category={Category}
                             setOpenCategorySheet={setOpenCategorySheet}

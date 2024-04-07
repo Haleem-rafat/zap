@@ -66,9 +66,9 @@ export default function OffersList() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative mb-10">
       {offerloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Offers</h1>
         <div>
           <Button disable={!canCreate} onClick={() => setOpenOfferSheet(true)}>
@@ -119,24 +119,28 @@ export default function OffersList() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Discount</TableHead>
-                    <TableHead>Discount type</TableHead>
-                    <TableHead>Start date</TableHead>
-                    <TableHead>Expiry date</TableHead>
-                    <TableHead>View details</TableHead>
+                    <TableHead className="min-w-[100px]">Name</TableHead>
+                    <TableHead className="min-w-[100px]">Discount</TableHead>
+                    <TableHead className="min-w-[100px]">Discount type</TableHead>
+                    <TableHead className="min-w-[100px]">Start date</TableHead>
+                    <TableHead className="min-w-[100px]">Expiry date</TableHead>
+                    <TableHead className="min-w-[100px]">View details</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {(dataList as IOfferList[])?.map((offer) => (
                     <TableRow key={offer?._id}>
-                      <TableCell>{offer?.name}</TableCell>
-                      <TableCell>{offer?.discount}</TableCell>
-                      <TableCell>{offer?.discountType}</TableCell>
-                      <TableCell>{moment(offer?.startDate).utc().format('LL')}</TableCell>
-                      <TableCell>{moment(offer?.expiryDate).utc().format('LL')}</TableCell>
+                      <TableCell className="min-w-[100px]">{offer?.name}</TableCell>
+                      <TableCell className="min-w-[100px]">{offer?.discount}</TableCell>
+                      <TableCell className="min-w-[100px]">{offer?.discountType}</TableCell>
+                      <TableCell className="min-w-[100px]">
+                        {moment(offer?.startDate).utc().format('LL')}
+                      </TableCell>
+                      <TableCell className="min-w-[100px]">
+                        {moment(offer?.expiryDate).utc().format('LL')}
+                      </TableCell>
                       <TableCell
-                        className="cursor-pointer"
+                        className="min-w-[100px] cursor-pointer"
                         onClick={() =>
                           navigate(
                             generatePath(ROUTES.SUPPLIES_OFFERS_DETAILS, { offerId: offer?._id })

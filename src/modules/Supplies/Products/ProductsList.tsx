@@ -95,9 +95,9 @@ export default function Products() {
 
   return (
     <div>
-      <div className="my-10 flex items-center justify-between">
+      <div className="mb-10 flex items-center justify-between">
         <h1 className="text-2xl">Product Master List</h1>
-        <div>
+        <div className="">
           <Button disable={!canCreate} onClick={() => setOpenProductSheet(true)}>
             + Add new product
           </Button>

@@ -84,14 +84,14 @@ export default function ProductsListItmesTable({
               <TableHeader>
                 <TableRow>
                   <TableHead>Image</TableHead>
-                  <TableHead>Brand</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Size</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Stoke</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead className="min-w-[100px]">Brand</TableHead>
+                  <TableHead className="min-w-[100px]">Name</TableHead>
+                  <TableHead className="min-w-[100px]">Size</TableHead>
+                  <TableHead className="min-w-[100px]">Category</TableHead>
+                  <TableHead className="min-w-[100px]">Stoke</TableHead>
+                  <TableHead className="min-w-[100px]">Status</TableHead>
+                  <TableHead className="min-w-[100px]">Price</TableHead>
+                  <TableHead className="min-w-[100px]">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -106,12 +106,12 @@ export default function ProductsListItmesTable({
                         />
                       </a>
                     </TableCell>
-                    <TableCell>{product?.brand?.name?.en}</TableCell>
-                    <TableCell>{product?.title?.en}</TableCell>
-                    <TableCell>{`${product?.weight} ${product?.weightUnit}`}</TableCell>
-                    <TableCell>{product?.category?.name?.en}</TableCell>
-                    <TableCell>{product?.quantityInStock}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">{product?.brand?.name?.en}</TableCell>
+                    <TableCell className="min-w-[100px]">{product?.title?.en}</TableCell>
+                    <TableCell className="min-w-[100px]">{`${product?.weight} ${product?.weightUnit}`}</TableCell>
+                    <TableCell className="min-w-[100px]">{product?.category?.name?.en}</TableCell>
+                    <TableCell className="min-w-[100px]">{product?.quantityInStock}</TableCell>
+                    <TableCell className="min-w-[100px]">
                       <Select
                         value={product.isArchived ? stateValue[0].value : stateValue[1].value}
                         onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
@@ -146,8 +146,8 @@ export default function ProductsListItmesTable({
                         </SelectContent>
                       </Select>
                     </TableCell>
-                    <TableCell>{`${product?.price} ${product?.currency}`}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">{`${product?.price} ${product?.currency}`}</TableCell>
+                    <TableCell className="min-w-[100px]">
                       <PopOverMenuProducts
                         productId={product._id}
                         setOpenProductSheet={setOpenProductSheet}

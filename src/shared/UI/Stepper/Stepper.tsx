@@ -26,8 +26,8 @@ const Stepper: React.FC<IStepperProps> = ({ stepperDate, active }) => {
             : StepState.DEFAULT;
 
         return (
-          <div key={index} className="flex  ">
-            <div className="flex max-w-max gap-2 ">
+          <div key={index} className="flex">
+            <div className="flex max-w-max items-center gap-2 ">
               {stepState === StepState.FINISHED ? (
                 <div>
                   <ReactSVG src={checkCircle} />
@@ -44,11 +44,11 @@ const Stepper: React.FC<IStepperProps> = ({ stepperDate, active }) => {
                   {index + 1}
                 </div>
               )}
-              <div className={classNames('max-w-max')}>{e?.name}</div>
+              <div className={classNames('max-w-max text-sm sm:text-base')}>{e?.name}</div>
             </div>
             <div
               className={classNames(
-                'mx-2 my-auto border-t-2 border-t-placeholder ',
+                '1 mx-2 my-auto border-t-2 border-t-placeholder',
                 { hidden: index === stepperDate.length - 1 },
                 { 'min-w-[22px]': stepperDate.length >= 3 },
                 { 'min-w-[70px]': stepperDate.length <= 2 }

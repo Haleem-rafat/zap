@@ -88,12 +88,12 @@ export default function ProductsListBundlesTable({
               <TableHeader>
                 <TableRow>
                   <TableHead>Image</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Stoke</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Actions</TableHead>
-                  <TableHead>View details</TableHead>
+                  <TableHead className="min-w-[100px]">Name</TableHead>
+                  <TableHead className="min-w-[100px]">Stoke</TableHead>
+                  <TableHead className="min-w-[100px]">Status</TableHead>
+                  <TableHead className="min-w-[100px]">Price</TableHead>
+                  <TableHead className="min-w-[100px]">Actions</TableHead>
+                  <TableHead className="min-w-[100px]">View details</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -108,9 +108,9 @@ export default function ProductsListBundlesTable({
                         />
                       </a>
                     </TableCell>
-                    <TableCell>{product?.title?.en}</TableCell>
-                    <TableCell>{product?.quantityInStock}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">{product?.title?.en}</TableCell>
+                    <TableCell className="min-w-[100px]">{product?.quantityInStock}</TableCell>
+                    <TableCell className="min-w-[100px]">
                       <Select
                         value={product.isArchived ? stateValue[0].value : stateValue[1].value}
                         onValueChange={(e) => handelCategoryStatus(e, product?._id)}>
@@ -145,8 +145,8 @@ export default function ProductsListBundlesTable({
                         </SelectContent>
                       </Select>
                     </TableCell>
-                    <TableCell>{`${product?.price} ${product?.currency}`}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">{`${product?.price} ${product?.currency}`}</TableCell>
+                    <TableCell className="min-w-[100px]">
                       <PopOverMenuProducts
                         isBundel
                         productId={product?._id}
@@ -154,7 +154,7 @@ export default function ProductsListBundlesTable({
                       />
                     </TableCell>
                     <TableCell
-                      className="cursor-pointer"
+                      className="flex min-w-[100px] cursor-pointer items-center justify-center pt-5"
                       onClick={() =>
                         navigate(
                           generatePath(ROUTES.SUPPLIES_PRODUCT_BUNDLE_DETAILS, {

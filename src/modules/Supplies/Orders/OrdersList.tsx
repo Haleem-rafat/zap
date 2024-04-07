@@ -111,12 +111,12 @@ export default function OrdersList() {
   }, [search, dateFrom, dateTo]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-10">
       {orderloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-4">
         <h1 className="text-2xl">Orders</h1>
       </div>
-      <div className="flex  justify-between">
+      <div className="flex flex-wrap-reverse justify-between">
         <Tabs defaultValue="" className="tabs_order mb-5 overflow-x-scroll">
           <TabsList>
             {ordersStatusOptions?.map((orderTab) => (
@@ -169,24 +169,28 @@ export default function OrdersList() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Generated code</TableHead>
-                    <TableHead>User</TableHead>
-                    <TableHead>Total amount</TableHead>
-                    <TableHead>Created date</TableHead>
-                    <TableHead>payment Method</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>View details</TableHead>
+                    <TableHead className="min-w-[100px]">Generated code</TableHead>
+                    <TableHead className="min-w-[100px]">User</TableHead>
+                    <TableHead className="min-w-[100px]">Total amount</TableHead>
+                    <TableHead className="min-w-[100px]">Created date</TableHead>
+                    <TableHead className="min-w-[100px]">payment Method</TableHead>
+                    <TableHead className="min-w-[100px]">Status</TableHead>
+                    <TableHead className="min-w-[100px]">View details</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {(dataList as IOrdersList[]).map((order) => (
                     <TableRow key={order._id}>
-                      <TableCell className="text-placeholder">{`#_${order?.generatedCode}`}</TableCell>
-                      <TableCell>{order?.user?.name}</TableCell>
-                      <TableCell>{`${order?.amountTotal} ${order?.currency}`}</TableCell>
-                      <TableCell>{moment(order?.createdAt).format('DD-MM-YYYY')}</TableCell>
-                      <TableCell>{order?.paymentMethod?.name?.en}</TableCell>
-                      <TableCell>
+                      <TableCell className="man-w-[100px] text-placeholder">{`#_${order?.generatedCode}`}</TableCell>
+                      <TableCell className="min-w-[100px]">{order?.user?.name}</TableCell>
+                      <TableCell className="min-w-[100px]">{`${order?.amountTotal} ${order?.currency}`}</TableCell>
+                      <TableCell className="min-w-[100px]">
+                        {moment(order?.createdAt).format('DD-MM-YYYY')}
+                      </TableCell>
+                      <TableCell className="min-w-[100px]">
+                        {order?.paymentMethod?.name?.en}
+                      </TableCell>
+                      <TableCell className="min-w-[100px]">
                         <Select
                           disabled={!canUpdate}
                           value={order?.status}
@@ -221,7 +225,7 @@ export default function OrdersList() {
                       </TableCell>
 
                       <TableCell
-                        className=" cursor-pointer"
+                        className="flex max-w-[100px] cursor-pointer items-center justify-center pt-5"
                         onClick={() =>
                           navigate(
                             generatePath(ROUTES.SUPPLIES_ORDERS_DETAILS, { orderId: order?._id })

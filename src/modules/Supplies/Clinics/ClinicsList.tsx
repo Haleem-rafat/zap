@@ -160,10 +160,10 @@ export default function ClinicsList() {
   return (
     <div className="relative">
       {clinicsLoading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
-        <h1 className="text-2xl">Clinics</h1>
-        <div className="flex items-center gap-5">
-          <div className="flex items-center gap-2">
+      <div className="mb-10 flex flex-wrap items-center justify-between">
+        <h1 className="pb-3 text-2xl">Clinics</h1>
+        <div className="flex flex-wrap-reverse items-center gap-3">
+          <div className="flex items-center gap-3">
             Emirate:
             <Select onValueChange={(e) => setEmirateFilterState(e)}>
               <SelectTrigger className={classNames('w-[150px]')}>
@@ -212,15 +212,15 @@ export default function ClinicsList() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Number of doctors</TableHead>
-                    <TableHead>Trade license</TableHead>
-                    <TableHead>Website</TableHead>
-                    <TableHead>TRN</TableHead>
-                    <TableHead>Address</TableHead>
-                    <TableHead>Emirate</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>View details</TableHead>
+                    <TableHead className="min-w-[100px]">Name</TableHead>
+                    <TableHead className="min-w-[100px]">Number of doctors</TableHead>
+                    <TableHead className="min-w-[100px]">Trade license</TableHead>
+                    <TableHead className="min-w-[100px]">Website</TableHead>
+                    <TableHead className="min-w-[100px]">TRN</TableHead>
+                    <TableHead className="min-w-[100px]">Address</TableHead>
+                    <TableHead className="min-w-[100px]">Emirate</TableHead>
+                    <TableHead className="min-w-[100px]">Status</TableHead>
+                    <TableHead className="min-w-[100px]">View details</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -235,9 +235,9 @@ export default function ClinicsList() {
                           />
                         </a>
                       </TableCell>
-                      <TableCell>{clinic?.name}</TableCell>
-                      <TableCell>{clinic?.totalClinicDoctors}</TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">{clinic?.name}</TableCell>
+                      <TableCell className="min-w-[100px]">{clinic?.totalClinicDoctors}</TableCell>
+                      <TableCell className="min-w-[100px]">
                         <a
                           href={clinic?.license}
                           target="_blank"
@@ -246,7 +246,7 @@ export default function ClinicsList() {
                           License
                         </a>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">
                         <a
                           href={clinic?.website}
                           target="_blank"
@@ -255,7 +255,7 @@ export default function ClinicsList() {
                           Website link
                         </a>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">
                         {clinic?.trnDocuments?.map((e, index) => (
                           <li key={index} className="text-primary-Variant underline">
                             <a href={e} target="_blank" rel="noreferrer">
@@ -264,9 +264,11 @@ export default function ClinicsList() {
                           </li>
                         ))}
                       </TableCell>
-                      <TableCell>{truncateString(clinic?.address?.street, 20)}</TableCell>
-                      <TableCell>{clinic?.address?.emirate}</TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">
+                        {truncateString(clinic?.address?.street, 20)}
+                      </TableCell>
+                      <TableCell className="min-w-[100px]">{clinic?.address?.emirate}</TableCell>
+                      <TableCell className="min-w-[100px]">
                         <Select
                           disabled={!canUpdate}
                           value={clinic?.clinicAdminApproveStatus}
@@ -307,7 +309,7 @@ export default function ClinicsList() {
                         </Select>
                       </TableCell>
                       <TableCell
-                        className="cursor-pointer"
+                        className="flex max-w-[100px] cursor-pointer items-center justify-center pt-5"
                         onClick={() =>
                           navigate(
                             generatePath(ROUTES.SUPPLIES_CLINICS_DETAILS, {

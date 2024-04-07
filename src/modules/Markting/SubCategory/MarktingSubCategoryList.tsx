@@ -85,9 +85,9 @@ export default function MarktingSubCategoryList() {
   }, [marktingCategoryList]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {marktingSubCategoryloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Sub categories</h1>
         <div>
           <Button disable={!canCreat} onClick={() => setOpenSubCategorySheet(true)}>
@@ -143,8 +143,8 @@ export default function MarktingSubCategoryList() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Actions</TableHead>
+                    <TableHead className="min-w-[100px]">Name</TableHead>
+                    <TableHead className="min-w-[100px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -160,8 +160,8 @@ export default function MarktingSubCategoryList() {
                             />
                           </a>
                         </TableCell>
-                        <TableCell>{subCategory?.name}</TableCell>
-                        <TableCell>
+                        <TableCell className="min-w-[100px]">{subCategory?.name}</TableCell>
+                        <TableCell className="min-w-[100px]">
                           <PopOverMenuSubCategory
                             subcategoryOldData={{
                               name: subCategory?.name,

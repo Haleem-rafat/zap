@@ -58,9 +58,9 @@ export default function Roles() {
   }, [openRolesSheet]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {roleIsloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Roles</h1>
         <div>
           <Button disable={!canCreate} onClick={() => setOpenRolesSheet(true)}>
@@ -77,7 +77,7 @@ export default function Roles() {
         </div>
       ) : (
         <div>
-          <p className="my-4 text-sm font-medium text-placeholder">
+          <p className="mb-4 text-sm font-medium text-placeholder">
             {' '}
             Total {dataList?.length} <span className="">role</span>
           </p>

@@ -16,8 +16,8 @@ const Setting = () => {
   });
 
   return (
-    <div>
-      <div className="my-10 flex items-center justify-between">
+    <div className="mb-20">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl font-medium">Setting</h1>
       </div>
       <div className="flex flex-col gap-5 lg:flex-row">

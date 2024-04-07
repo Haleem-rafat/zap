@@ -87,9 +87,9 @@ export default function RequestList() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {marktingRequestloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between">
         <h1 className="text-2xl">Requests</h1>
       </div>
 
@@ -102,7 +102,7 @@ export default function RequestList() {
         </div>
       ) : (
         <div>
-          <p className="my-4 text-sm font-medium text-placeholder">
+          <p className="mb-4 text-sm font-medium text-placeholder">
             Total {marktingRequestDataList?.data?.length} <span className="">Requests</span>
           </p>
           <div>
@@ -122,25 +122,29 @@ export default function RequestList() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Brief</TableHead>
-                        <TableHead>Marketing service title</TableHead>
-                        <TableHead>Marketing service price</TableHead>
-                        <TableHead>Created by</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>View details</TableHead>
+                        <TableHead className="min-w-[180px]">Brief</TableHead>
+                        <TableHead className="min-w-[180px]">Marketing service title</TableHead>
+                        <TableHead className="min-w-[180px]">Marketing service price</TableHead>
+                        <TableHead className="min-w-[100px]">Created by</TableHead>
+                        <TableHead className="min-w-[100px]">Status</TableHead>
+                        <TableHead className="min-w-[100px]">View details</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {(dataList as IMarketingRequest[])?.map((request) => (
                         <TableRow key={request?._id}>
-                          <TableCell>{request?.brief}</TableCell>
-                          <TableCell>{request?.marketingService?.title}</TableCell>
-                          <TableCell>{request?.marketingService?.price} AED</TableCell>
-                          <TableCell>
+                          <TableCell className="min-w-[180px]">{request?.brief}</TableCell>
+                          <TableCell className="min-w-[180px]">
+                            {request?.marketingService?.title}
+                          </TableCell>
+                          <TableCell className="min-w-[180px]">
+                            {request?.marketingService?.price} AED
+                          </TableCell>
+                          <TableCell className="min-w-[100px]">
                             <p>{request?.user?.name}</p>
                             <p>{request?.user?.email}</p>
                           </TableCell>
-                          <TableCell>
+                          <TableCell className="min-w-[100px]">
                             <Select
                               disabled={!canCUpdate}
                               value={request?.status}
@@ -174,7 +178,7 @@ export default function RequestList() {
                           </TableCell>
                           <TableCell>
                             <TableCell
-                              className=" cursor-pointer"
+                              className=" flex min-w-[100px] cursor-pointer items-center justify-center pt-5 "
                               onClick={() =>
                                 navigate(
                                   generatePath(ROUTES.MARKETING_REQUEST_DETAILS, {

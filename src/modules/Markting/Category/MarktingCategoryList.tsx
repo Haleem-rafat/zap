@@ -54,9 +54,9 @@ export default function MarktingCategoryList() {
   }, [openCategorySheet]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {marktingCategoryloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Categories</h1>
         <div>
           <Button disable={!canCreat} onClick={() => setOpenCategorySheet(true)}>
@@ -74,7 +74,7 @@ export default function MarktingCategoryList() {
         </div>
       ) : (
         <div>
-          <p className="my-4 text-sm font-medium text-placeholder">
+          <p className="mb-4 text-sm font-medium text-placeholder">
             Total {marktingCategoryList?.length} <span className="">Categories</span>
           </p>
           <div
@@ -88,8 +88,8 @@ export default function MarktingCategoryList() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Actions</TableHead>
+                    <TableHead className="min-w-[100px]">Name</TableHead>
+                    <TableHead className="min-w-[100px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -100,8 +100,8 @@ export default function MarktingCategoryList() {
                           <MainAvatar name={Category?.name} src={Category?.pictureUrl} size="lg" />
                         </a>
                       </TableCell>
-                      <TableCell>{Category?.name}</TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">{Category?.name}</TableCell>
+                      <TableCell className="min-w-[100px]">
                         <PopOverMenuCategory
                           categoryOldData={{
                             name: Category?.name,

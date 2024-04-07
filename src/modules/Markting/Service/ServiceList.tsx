@@ -63,9 +63,9 @@ export default function ServiceList() {
   }, [openServiceSheet]);
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {marktingServiceloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Service</h1>
         <div>
           <Button disable={!canCreat} onClick={() => setOpenServiceSheet(true)}>
@@ -83,7 +83,7 @@ export default function ServiceList() {
         </div>
       ) : (
         <div>
-          <p className="my-4 text-sm font-medium text-placeholder">
+          <p className="mb-4 text-sm font-medium text-placeholder">
             Total {marktingServiceDataList?.data?.length} <span className="">Service</span>
           </p>
           <div>
@@ -104,13 +104,13 @@ export default function ServiceList() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Image</TableHead>
-                        <TableHead>Title</TableHead>
-                        <TableHead>description</TableHead>
-                        <TableHead>price</TableHead>
-                        <TableHead>Category</TableHead>
-                        <TableHead>Sub category</TableHead>
-                        <TableHead>Items offered</TableHead>
-                        <TableHead>Actions</TableHead>
+                        <TableHead className="min-w-[150px]">Title</TableHead>
+                        <TableHead className="min-w-[150px]">description</TableHead>
+                        <TableHead className="min-w-[100px]">price</TableHead>
+                        <TableHead className="min-w-[100px]">Category</TableHead>
+                        <TableHead className="min-w-[100px]">Sub category</TableHead>
+                        <TableHead className="min-w-[100px]">Items offered</TableHead>
+                        <TableHead className="min-w-[100px]">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -124,18 +124,24 @@ export default function ServiceList() {
                               <MainAvatar src={service?.images && service?.images[0]} size="lg" />
                             </a>
                           </TableCell>
-                          <TableCell>{service?.title}</TableCell>
-                          <TableCell>{truncateString(service?.description, 20)}</TableCell>
-                          <TableCell>{`${service?.price} ${service?.currency}`}</TableCell>
-                          <TableCell>{service?.marketingServiceCategory?.name}</TableCell>
-                          <TableCell>{service?.marketingServiceSubCategory?.name}</TableCell>
-                          <TableCell>
+                          <TableCell className="min-w-[150px]">{service?.title}</TableCell>
+                          <TableCell className="min-w-[150px]">
+                            {truncateString(service?.description, 20)}
+                          </TableCell>
+                          <TableCell className="min-w-[100px]">{`${service?.price} ${service?.currency}`}</TableCell>
+                          <TableCell className="min-w-[100px]">
+                            {service?.marketingServiceCategory?.name}
+                          </TableCell>
+                          <TableCell className="min-w-[100px]">
+                            {service?.marketingServiceSubCategory?.name}
+                          </TableCell>
+                          <TableCell className="min-w-[100px]">
                             {displaySectors(
                               service?.itemsOffered?.map((e) => e),
                               2
                             )}
                           </TableCell>
-                          <TableCell>
+                          <TableCell className="min-w-[100px]">
                             <PopOverMenuService
                               serviceId={service?._id}
                               setOpenServiceSheet={setOpenServiceSheet}

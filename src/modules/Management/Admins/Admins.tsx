@@ -104,9 +104,9 @@ export default function Admins() {
   ];
 
   return (
-    <div className="relative">
+    <div className="relative mb-20">
       {adminIsloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between pb-5">
         <h1 className="text-2xl">Admins</h1>
         <div>
           <Button disable={!canCreate} onClick={() => setOpenAdminsSheet(true)}>
@@ -123,7 +123,7 @@ export default function Admins() {
         </div>
       ) : (
         <div>
-          <p className="my-4 text-sm font-medium text-placeholder">
+          <p className="mb-4 text-sm font-medium text-placeholder">
             {' '}
             Total {dataList?.length} <span className="">admin</span>
           </p>
@@ -141,11 +141,11 @@ export default function Admins() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Image </TableHead>
-                    <TableHead>Name </TableHead>
-                    <TableHead>Email </TableHead>
-                    <TableHead>Role </TableHead>
-                    <TableHead>State </TableHead>
-                    <TableHead>Actions</TableHead>
+                    <TableHead className="min-w-[150px]">Name </TableHead>
+                    <TableHead className="min-w-[100px]">Email </TableHead>
+                    <TableHead className="min-w-[100px]">Role </TableHead>
+                    <TableHead className="min-w-[100px]">State </TableHead>
+                    <TableHead className="min-w-[100px]">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -160,10 +160,10 @@ export default function Admins() {
                           />
                         </a>
                       </TableCell>
-                      <TableCell>{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
-                      <TableCell>{admin?.email}</TableCell>
-                      <TableCell>{admin?.role?.name}</TableCell>
-                      <TableCell className="px-8 text-start">
+                      <TableCell className="min-w-[150px]">{`${admin?.firstName} ${admin?.lastName}`}</TableCell>
+                      <TableCell className="min-w-[100px]">{admin?.email}</TableCell>
+                      <TableCell className="min-w-[100px]">{admin?.role?.name}</TableCell>
+                      <TableCell className="min-w-[100px] px-8 text-start">
                         <Select
                           disabled={!canUpdate}
                           defaultValue={admin?.status}
@@ -199,7 +199,7 @@ export default function Admins() {
                           </SelectContent>
                         </Select>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[100px]">
                         <PopOverMenuAdmins
                           setOpenAdminsSheet={setOpenAdminsSheet}
                           admin={admin}

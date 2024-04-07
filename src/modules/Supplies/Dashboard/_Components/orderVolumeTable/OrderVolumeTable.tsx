@@ -49,9 +49,9 @@ export default function OrderVolumeTable() {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
-      <div className="flex items-center justify-between gap-x-32 px-2 py-4">
-        <h1 className="text-2xl font-semibold text-primary">Order volume</h1>
-        <div>
+      <div className="flex items-center !justify-between px-2 py-4">
+        <h1 className="min-w-fit text-xl font-semibold text-primary sm:text-2xl">Order volume</h1>
+        <div className="flex items-center">
           <DateFilterSelect />
         </div>
       </div>

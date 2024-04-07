@@ -154,7 +154,7 @@ export default function UsersListTable({
         </div>
       ) : (
         <div
-          className=" rounded-xl bg-white p-4 shadow "
+          className="rounded-xl bg-white p-4 shadow "
           id="scrollableDiv"
           style={{ height: 'calc(100vh - 350px)', overflow: 'auto' }}>
           <InfiniteScroll
@@ -167,84 +167,36 @@ export default function UsersListTable({
               <TableHeader>
                 <TableRow>
                   <TableHead>Image</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Joining date</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Emirate</TableHead>
-                  {/* <TableHead>Assigned Clinic</TableHead>
-                  <TableHead>Actions</TableHead> */}
-                  <TableHead>View details</TableHead>
+                  <TableHead className="min-w-[120px]">Name</TableHead>
+                  <TableHead className="min-w-[120px]">Email</TableHead>
+                  <TableHead className="min-w-[100px]">Joining date</TableHead>
+                  <TableHead className="min-w-[100px]">Type</TableHead>
+                  <TableHead className="min-w-[100px]">Emirate</TableHead>
+                  <TableHead className="min-w-[100px]">View details</TableHead>
                 </TableRow>
               </TableHeader>
 
               <TableBody>
                 {(dataList as IUeserDoctor[])?.map((user) => (
                   <TableRow key={user?._id}>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">
                       <a href={user?.profilePictureUrl} target="_blank" rel="noreferrer">
                         <MainAvatar name={user?.name} src={user?.profilePictureUrl} size="lg" />
                       </a>
                     </TableCell>
-                    <TableCell>{user?.name}</TableCell>
-                    <TableCell>{user?.email}</TableCell>
-                    <TableCell>{moment(user?.createdAt).format('DD-MM-YYYY')}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">{user?.name}</TableCell>
+                    <TableCell className="min-w-[120px]">{user?.email}</TableCell>
+                    <TableCell className="min-w-[100px]">
+                      {moment(user?.createdAt).format('DD-MM-YYYY')}
+                    </TableCell>
+                    <TableCell className="min-w-[120px]">
                       <Badge variant="secondary">
                         {formatEnumsText(user?.doctorType || user?.userType)}
                       </Badge>
                     </TableCell>
-                    <TableCell>{user?.address?.emirate}</TableCell>
-
-                    {/* <TableCell>
-                      {user?.assignedClinic?.name || (
-                        <p className="text-sm text-placeholder">Type not allowed</p>
-                      )}
-                    </TableCell>
-
-                    <TableCell>
-                      {user?.doctorType === 'private' ? (
-                        <Select
-                          disabled={!canUpdate}
-                          value={user.isApproved ? stateValue[0].value : stateValue[1].value}
-                          onValueChange={(e) => handelClinicsStatus(e, user?._id)}>
-                          <SelectTrigger
-                            className={classNames('w-[150px]', {
-                              '!text-success': user.isApproved === true,
-                              '!text-error': user.isApproved === false,
-                            })}>
-                            <SelectValue placeholder="Select state" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectGroup>
-                              {stateValue?.map((e) => (
-                                <SelectItem
-                                  key={e?.value}
-                                  value={e?.value}
-                                  className={classNames('w-[150px]', {
-                                    '!text-success': e?.value === stateValue[0].value,
-                                    '!text-error': e?.value === stateValue[1].value,
-                                  })}>
-                                  {isloadingValue ? (
-                                    <div className="flex items-center gap-2 text-primary-Variant">
-                                      <ImSpinner3 size={15} className="animate-spin " />
-                                      <p>loading...</p>
-                                    </div>
-                                  ) : (
-                                    e?.label
-                                  )}
-                                </SelectItem>
-                              ))}
-                            </SelectGroup>
-                          </SelectContent>
-                        </Select>
-                      ) : (
-                        <p className="text-sm text-placeholder">Type not allowed</p>
-                      )}
-                    </TableCell> */}
-
+                    <TableCell className="min-w-[100px]">{user?.address?.emirate}</TableCell>
                     <TableCell
-                      className="cursor-pointer"
+                      className="mx-auto flex min-w-[100px] cursor-pointer justify-center pt-5 text-center"
                       onClick={() =>
                         navigate(generatePath(ROUTES.SUPPLIES_USER_DETAILS, { userId: user?._id }))
                       }>

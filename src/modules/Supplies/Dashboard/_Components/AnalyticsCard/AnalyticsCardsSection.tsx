@@ -87,7 +87,7 @@ export default function AnalyticsCardsSection() {
 
   if (productGrowthloading || orderGrowthloading || doctorGrowthloading || clinicGrowthloading)
     return (
-      <div className="flex justify-between gap-10">
+      <div className="flex flex-wrap gap-10 sm:flex-nowrap">
         <Skeleton className="h-16 w-full" />
         <Skeleton className="h-16 w-full" />
         <Skeleton className="h-16 w-full" />

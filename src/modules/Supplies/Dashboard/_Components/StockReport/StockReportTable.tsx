@@ -55,10 +55,10 @@ export default function StockReportTable() {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
-      <div className="flex items-center justify-between gap-x-32 px-2 py-4">
+      <div className="flex items-center justify-between  px-2 py-4">
         <div>
-          <h1 className="text-2xl font-semibold text-primary">Stock report</h1>
-          <p className="mt-4 text-sm font-medium text-placeholder">
+          <h1 className="text-xl font-semibold text-primary sm:text-2xl">Stock report</h1>
+          <p className="mt-1 text-xs font-medium text-placeholder sm:mt-4 sm:text-sm">
             Total {dataList?.length} Items in the Stock
           </p>
         </div>
@@ -90,23 +90,23 @@ export default function StockReportTable() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="text-primary">Item </TableHead>
-                  <TableHead className="text-primary">Product ID </TableHead>
-                  <TableHead className="text-primary">Price </TableHead>
-                  <TableHead className="text-primary">Qty </TableHead>
+                  <TableHead className="min-w-[100px] text-primary">Item </TableHead>
+                  <TableHead className="min-w-[100px] text-primary">Product ID </TableHead>
+                  <TableHead className="min-w-[100px] text-primary">Price </TableHead>
+                  <TableHead className="min-w-[100px] text-primary">Qty </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {(dataList as IProductStock[])?.map((product) => (
                   <TableRow key={product?._id}>
-                    <TableCell className="font-semibold text-primary">
+                    <TableCell className="min-w-[100px] font-semibold text-primary">
                       {truncateString(product?.title?.en, 20)}
                     </TableCell>
-                    <TableCell className="text-placeholder">
+                    <TableCell className="min-w-[100px] text-placeholder">
                       {`#_${truncateString(product?._id, 5)}`}
                     </TableCell>
-                    <TableCell className="text-placeholder">{`${product?.price} ${product?.currency}`}</TableCell>
-                    <TableCell className="font-semibold text-primary">{`${product?.quantityInStock} PCS`}</TableCell>
+                    <TableCell className="min-w-[100px] text-placeholder">{`${product?.price} ${product?.currency}`}</TableCell>
+                    <TableCell className="min-w-[100px] font-semibold text-primary">{`${product?.quantityInStock} PCS`}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

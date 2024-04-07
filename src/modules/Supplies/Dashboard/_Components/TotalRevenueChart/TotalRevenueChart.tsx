@@ -53,8 +53,8 @@ export default function TotalRevenueChart() {
       )}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02) ' }}>
       <div className="flex items-center justify-between px-2 py-4">
-        <h1 className="text-2xl font-semibold text-primary">Total revenue</h1>
-        <div>
+        <h1 className="min-w-fit text-xl font-semibold text-primary sm:text-2xl">Total revenue</h1>
+        <div className="flex items-center justify-center">
           <DateFilterSelect />
         </div>
       </div>

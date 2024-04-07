@@ -202,7 +202,7 @@ export default function SidebarLayouts({ isSidebarOpen, setSidebarOpen }: ISideb
     <AnimatePresence>
       {isSidebarOpen ? (
         <>
-          <div onClick={closeSidebar} className="z-9 fixed inset-0 bg-black opacity-50"></div>
+          <div onClick={closeSidebar} className="fixed inset-0 z-10 bg-black opacity-50"></div>
           <motion.aside
             key="sidebar"
             initial={{ x: '-100%' }}

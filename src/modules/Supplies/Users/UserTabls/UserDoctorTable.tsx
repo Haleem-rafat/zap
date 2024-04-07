@@ -193,15 +193,19 @@ export default function UserDoctorTable({
                 <TableHeader>
                   <TableRow>
                     <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead>Payment method</TableHead>
-                    <TableHead>Joining date</TableHead>
-                    <TableHead>Type</TableHead>
-                    {tabChange === 'linkedToClinic' && <TableHead>Assigned Clinic</TableHead>}
-                    {tabChange === 'private' && <TableHead>Actions</TableHead>}
-                    <TableHead>Emirate</TableHead>
-                    <TableHead>View details</TableHead>
+                    <TableHead className="min-w-[120px]">Name</TableHead>
+                    <TableHead className="min-w-[100px]">Email</TableHead>
+                    <TableHead className="min-w-[130px]">Payment method</TableHead>
+                    <TableHead className="min-w-[100px]">Joining date</TableHead>
+                    <TableHead className="min-w-[120px]">Type</TableHead>
+                    {tabChange === 'linkedToClinic' && (
+                      <TableHead className="min-w-[120px]">Assigned Clinic</TableHead>
+                    )}
+                    {tabChange === 'private' && (
+                      <TableHead className="min-w-[100px]">Actions</TableHead>
+                    )}
+                    <TableHead className="min-w-[100px]">Emirate</TableHead>
+                    <TableHead className="min-w-[100px]">View details</TableHead>
                   </TableRow>
                 </TableHeader>
 
@@ -213,18 +217,22 @@ export default function UserDoctorTable({
                           <MainAvatar name={user?.name} src={user?.profilePictureUrl} size="lg" />
                         </a>
                       </TableCell>
-                      <TableCell>{user?.name}</TableCell>
-                      <TableCell>{user?.email}</TableCell>
-                      <TableCell>{user?.paymentMethod?.name?.en}</TableCell>
-                      <TableCell>{moment(user?.createdAt).format('DD-MM-YYYY')}</TableCell>
-                      <TableCell>
+                      <TableCell className="min-w-[120px]">{user?.name}</TableCell>
+                      <TableCell className="min-w-[100px]">{user?.email}</TableCell>
+                      <TableCell className="min-w-[130px]">
+                        {user?.paymentMethod?.name?.en}
+                      </TableCell>
+                      <TableCell className="min-w-[100px]">
+                        {moment(user?.createdAt).format('DD-MM-YYYY')}
+                      </TableCell>
+                      <TableCell className="min-w-[120px]">
                         <Badge variant="secondary">{formatEnumsText(user?.doctorType)}</Badge>
                       </TableCell>
                       {tabChange === 'linkedToClinic' && (
                         <TableCell>{user?.assignedClinic?.name}</TableCell>
                       )}
                       {tabChange === 'private' && (
-                        <TableCell>
+                        <TableCell className="min-w-[100px]">
                           <Select
                             disabled={!canUpdate}
                             value={user.isApproved ? stateValue[0].value : stateValue[1].value}
@@ -261,10 +269,10 @@ export default function UserDoctorTable({
                           </Select>
                         </TableCell>
                       )}
-                      <TableCell>{user?.address?.emirate}</TableCell>
+                      <TableCell className="min-w-[100px]">{user?.address?.emirate}</TableCell>
 
                       <TableCell
-                        className="cursor-pointer"
+                        className="flex cursor-pointer items-center justify-center pt-5"
                         onClick={() =>
                           navigate(
                             generatePath(ROUTES.SUPPLIES_USER_DETAILS, { userId: user?._id })

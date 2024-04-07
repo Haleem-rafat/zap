@@ -81,11 +81,11 @@ export default function Users() {
 
   return (
     <div>
-      <div className="my-10 flex items-center justify-between ">
-        <h1 className="text-2xl">Users</h1>
+      <div className="mb-10 flex flex-wrap items-center justify-between ">
+        <h1 className="pb-3 text-2xl">Users</h1>
 
-        <div className="flex items-center gap-5">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap-reverse items-center gap-3">
+          <div className="flex items-center gap-3">
             Emirate:
             <Select onValueChange={(e) => setEmirateFilterState(e)}>
               <SelectTrigger className={classNames('w-[150px]')}>

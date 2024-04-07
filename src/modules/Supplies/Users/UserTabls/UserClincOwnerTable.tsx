@@ -62,28 +62,30 @@ export default function UserClincOwnerTable({
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Joining date</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Number of clinic</TableHead>
-                  <TableHead>Emirate</TableHead>
-                  <TableHead>View details</TableHead>
+                  <TableHead className="min-w-[100px]">Name</TableHead>
+                  <TableHead className="min-w-[100px]">Email</TableHead>
+                  <TableHead className="min-w-[100px]">Joining date</TableHead>
+                  <TableHead className="min-w-[100px]">Type</TableHead>
+                  <TableHead className="min-w-[100px]">Number of clinic</TableHead>
+                  <TableHead className="min-w-[100px]">Emirate</TableHead>
+                  <TableHead className="min-w-[100px]">View details</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {(dataList as IUeserClinicOwner[])?.map((user) => (
                   <TableRow key={user?._id}>
-                    <TableCell>{user?.name}</TableCell>
-                    <TableCell>{user?.email}</TableCell>
-                    <TableCell>{moment(user?.createdAt).format('DD-MM-YYYY')}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">{user?.name}</TableCell>
+                    <TableCell className="min-w-[100px]">{user?.email}</TableCell>
+                    <TableCell className="min-w-[100px]">
+                      {moment(user?.createdAt).format('DD-MM-YYYY')}
+                    </TableCell>
+                    <TableCell className="min-w-[100px]">
                       <Badge variant="secondary">{formatEnumsText(user?.userType)}</Badge>
                     </TableCell>
-                    <TableCell>{user?.clinicsCount}</TableCell>
-                    <TableCell>{user?.address?.emirate}</TableCell>
+                    <TableCell className="min-w-[100px]">{user?.clinicsCount}</TableCell>
+                    <TableCell className="min-w-[100px]">{user?.address?.emirate}</TableCell>
                     <TableCell
-                      className="cursor-pointer"
+                      className="flex cursor-pointer items-center justify-center pt-5"
                       onClick={() =>
                         navigate(generatePath(ROUTES.SUPPLIES_USER_DETAILS, { userId: user?._id }))
                       }>

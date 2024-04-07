@@ -46,9 +46,9 @@ export default function TopProductsTable() {
         hidden: !canRead,
       })}
       style={{ boxShadow: '0px 1.915px 16.759px 0px rgba(165, 165, 165, 0.02)' }}>
-      <div className="flex items-center justify-between gap-x-32 px-2 py-4">
-        <h1 className="text-2xl font-semibold text-primary">Top roducts</h1>
-        <div>
+      <div className="flex items-center justify-between px-2 py-4">
+        <h1 className="text-xl font-semibold text-primary sm:text-2xl">Top roducts</h1>
+        <div className="flex items-center justify-center">
           <DateFilterSelect />
         </div>
       </div>
@@ -66,18 +66,18 @@ export default function TopProductsTable() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name </TableHead>
-                <TableHead>Revenue </TableHead>
-                <TableHead>Sales </TableHead>
+                <TableHead className="min-w-[100px]">Name </TableHead>
+                <TableHead className="min-w-[100px]">Revenue </TableHead>
+                <TableHead className="min-w-[80px]">Sales </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {topOrderproductData?.map((topOrderproduct) => (
                 <TableRow key={topOrderproduct?._id}>
-                  <TableCell>{topOrderproduct?.title?.en}</TableCell>
-                  <TableCell>{`${topOrderproduct?.totalRevenue} ${topOrderproduct?.currency}`}</TableCell>
+                  <TableCell className="min-w-[100px]">{topOrderproduct?.title?.en}</TableCell>
+                  <TableCell className="min-w-[100px]">{`${topOrderproduct?.totalRevenue} ${topOrderproduct?.currency}`}</TableCell>
                   <TableCell>
-                    <div className="rounded-lg border border-primary-Variant bg-primary-Variant/10 py-1 text-center text-primary-Variant">
+                    <div className="min-w-[80px] rounded-lg border border-primary-Variant bg-primary-Variant/10 py-1 text-center text-primary-Variant">
                       {topOrderproduct?.totalSales}
                     </div>
                   </TableCell>

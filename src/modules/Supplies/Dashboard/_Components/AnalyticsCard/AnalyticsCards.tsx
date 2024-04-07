@@ -7,7 +7,7 @@ export default function AnalyticsCards({ name, icon, number, isUp, total, canAcc
   return (
     <div
       className={classNames(
-        'flex flex-grow items-center  justify-between rounded-lg bg-white px-4 py-6',
+        'flex flex-grow items-center justify-between rounded-lg bg-white px-4 py-6',
         { hidden: !canAccess }
       )}>
       <div className="flex gap-4">

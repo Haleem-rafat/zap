@@ -52,7 +52,7 @@ const App = (): React.ReactElement => {
           <div className="px-4 md:hidden">
             <button
               type="button"
-              className="mt-10 flex h-10 w-10 items-center justify-center rounded-md bg-primary-Variant text-white sm:mt-0"
+              className=" flex h-10 w-10 items-center justify-center rounded-md bg-primary-Variant text-white sm:mt-0"
               onClick={() => setSidebarOpen(true)}>
               <GoSidebarCollapse size={25} />
             </button>
@@ -66,7 +66,7 @@ const App = (): React.ReactElement => {
                 className="flex-grow border-none bg-transparent outline-0 ring-0 focus-within:ring-0"
               />
             </div>
-            <div>
+            <div className="hidden sm:block">
               <UserLoginDropDowen
                 name={`${auth?.firstName} ${auth?.lastName}`}
                 imag={adminInfo?.profilePictureUrl || auth?.profilePictureUrl}

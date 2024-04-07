@@ -77,20 +77,20 @@ export default function OrderDetails() {
   if (orderIsloading) return <OrderDetailsSkeketon />;
 
   return (
-    <div className="relative mb-10">
+    <div className="relative mb-20">
       {orderIsloading && <ThreeDotsLoader />}
-      <div className="my-10 flex items-center justify-between">
+      <div className="flex items-center justify-between ">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
             onClick={() => navigate(ROUTES.SUPPLIES_ORDERS)}
             size={30}
           />
-          <h1 className="text-2xl">Order details</h1>
+          <h1 className="py-2 text-2xl">Order details</h1>
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="flex items-center">
             <p className="text-xl font-medium text-red-950">Generated code:</p>
@@ -146,9 +146,7 @@ export default function OrderDetails() {
         {/* row two */}
         <div className=" flex justify-between border-b-[1px]">
           <p className="py-3  font-medium text-Grey-500">Discount:</p>
-          <p className="  py-3 pb-4  font-normal">
-            {`${orderData?.paymentMethod?.discount} %`}
-          </p>
+          <p className="  py-3 pb-4  font-normal">{`${orderData?.paymentMethod?.discount} %`}</p>
         </div>
 
         {/* row three */}
@@ -174,11 +172,11 @@ export default function OrderDetails() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Images</TableHead>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Product type</TableHead>
-                  <TableHead>Quantity</TableHead>
-                  <TableHead>Quantity in stock</TableHead>
-                  <TableHead>Price</TableHead>
+                  <TableHead className="min-w-[100px]">Title</TableHead>
+                  <TableHead className="min-w-[100px]">Product type</TableHead>
+                  <TableHead className="min-w-[100px]">Quantity</TableHead>
+                  <TableHead className="min-w-[100px]">Quantity in stock</TableHead>
+                  <TableHead className="min-w-[100px]">Price</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -189,15 +187,19 @@ export default function OrderDetails() {
                         <MainAvatar src={orderedProduct?.product?.images[0]} size="lg" />
                       </a>
                     </TableCell>
-                    <TableCell>{orderedProduct?.product?.title?.en}</TableCell>
-                    <TableCell>
+                    <TableCell className="min-w-[100px]">
+                      {orderedProduct?.product?.title?.en}
+                    </TableCell>
+                    <TableCell className="min-w-[100px]">
                       <Badge variant="secondary" className="capitalize">
                         {orderedProduct?.product?.productType}
                       </Badge>
                     </TableCell>
-                    <TableCell>{orderedProduct?.quantity}</TableCell>
-                    <TableCell>{orderedProduct?.product?.quantityInStock}</TableCell>
-                    <TableCell>{`${orderedProduct?.product?.price} ${orderedProduct?.product?.currency}`}</TableCell>
+                    <TableCell className="min-w-[100px]">{orderedProduct?.quantity}</TableCell>
+                    <TableCell className="min-w-[100px]">
+                      {orderedProduct?.product?.quantityInStock}
+                    </TableCell>
+                    <TableCell className="min-w-[100px]">{`${orderedProduct?.product?.price} ${orderedProduct?.product?.currency}`}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -206,7 +208,7 @@ export default function OrderDetails() {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-10 lg:flex-row">
+      <div className="mt-5 flex flex-col gap-x-10 gap-y-5 lg:flex-row">
         <div className=" h-fit  w-full rounded-xl bg-white px-6 shadow-md">
           <h1 className="  pt-6 text-lg font-bold">User info</h1>
 
@@ -242,9 +244,7 @@ export default function OrderDetails() {
           {/* row foure */}
           <div className=" flex justify-between">
             <p className="py-3 text-lg font-medium text-Grey-500">Payment Method:</p>
-            <p className="  py-3 pb-4 text-lg font-normal">
-              {orderData?.paymentMethod.name.en}
-            </p>
+            <p className="  py-3 pb-4 text-lg font-normal">{orderData?.paymentMethod.name.en}</p>
           </div>
         </div>
 

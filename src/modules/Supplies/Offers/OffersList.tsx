@@ -140,7 +140,7 @@ export default function OffersList() {
                         {moment(offer?.expiryDate).utc().format('LL')}
                       </TableCell>
                       <TableCell
-                        className="min-w-[100px] cursor-pointer"
+                        className="flex min-w-[100px] cursor-pointer items-center justify-center pt-5"
                         onClick={() =>
                           navigate(
                             generatePath(ROUTES.SUPPLIES_OFFERS_DETAILS, { offerId: offer?._id })

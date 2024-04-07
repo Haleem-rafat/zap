@@ -42,8 +42,8 @@ export default function ProductDetailsBundle() {
   if (productByIdloading) return <MainSkeleton />;
 
   return (
-    <div>
-      <div className="my-10 flex items-center justify-between">
+    <div className="mb-20">
+      <div className="flex items-center justify-between pb-5">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
@@ -64,10 +64,10 @@ export default function ProductDetailsBundle() {
       </div>
       <div>
         <p className="font-semibold text-black">Images</p>
-        <div className="flex gap-5 pt-2">
+        <div className="w-full md:w-[200px]">
           {productByIdData?.images?.map((e) => (
             <a key={e} target="_blank" href={e} rel="noreferrer">
-              <div className="h-[100px] w-[200px] rounded-2xl object-cover">
+              <div className="h-[100px] w-[200px] rounded-2xl object-cover md:w-full">
                 <img className="h-full w-full rounded-2xl  object-cover " src={e} />
               </div>
             </a>
@@ -75,7 +75,7 @@ export default function ProductDetailsBundle() {
         </div>
       </div>
       <div className="mt-5 rounded-xl bg-white p-8 shadow">
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between">
           {productItems?.map((offer, index) => (
             <RowDetailsItems key={index} label={offer?.label} value={offer?.value} />
           ))}

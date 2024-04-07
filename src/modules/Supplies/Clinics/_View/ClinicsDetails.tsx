@@ -132,8 +132,8 @@ export default function ClinicsDetails() {
     );
 
   return (
-    <>
-      <div className="my-10 flex items-center justify-between">
+    <div className="mb-20">
+      <div className="flex items-center justify-between py-2">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
@@ -145,10 +145,10 @@ export default function ClinicsDetails() {
       </div>
       <div className="flex flex-wrap items-center justify-between">
         <div className="flex items-center">
-          <p className="text-xl font-medium text-red-950">User ID:</p>
+          <p className="py-2 text-xl font-medium text-red-950">User ID:</p>
           <p className="px-2">{clinicByIdData?._id}</p>
         </div>
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-2 pb-2">
           <p>Actions</p>
           <Select
             disabled={!canUpdate}
@@ -190,7 +190,7 @@ export default function ClinicsDetails() {
           </Select>
         </div>
       </div>
-      <div className="flex flex-col gap-10 lg:flex-row">
+      <div className="flex  flex-col gap-x-10 lg:flex-row">
         <div className="w-full">
           <div className="mb-5 h-fit w-full rounded-xl bg-white px-6 shadow-md">
             <h1 className="  pt-6 text-lg font-bold">User info</h1>
@@ -294,6 +294,6 @@ export default function ClinicsDetails() {
           </Button>
         </div>
       </MainModal>
-    </>
+    </div>
   );
 }

@@ -122,25 +122,26 @@ export default function UsersDetails() {
       userByIdMutate();
     }
   }, [openRejectReasonModel === false]);
-
   if (userByIdloading)
     return (
       <div className="relative">
         <ThreeDotsLoader />
-        <div className="flex items-center justify-between gap-5">
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-10 w-full" />
-        </div>
-        <div className="mt-5 flex items-center justify-between gap-5">
-          <Skeleton className="h-[400px] w-full" />
-          <Skeleton className="h-[400px] w-full" />
+        <div className="flex flex-wrap">
+          <div className="flex w-full items-center justify-between gap-5">
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+          <div className="mt-5 flex w-full items-center justify-between gap-5">
+            <Skeleton className="h-[400px] w-full" />
+            <Skeleton className="h-[400px] w-full" />
+          </div>
         </div>
       </div>
     );
 
   return (
-    <>
-      <div className="my-10 flex items-center justify-between">
+    <div className="mb-20">
+      <div className="flex items-center justify-between pb-2">
         <div className="flex items-center gap-4">
           <IoArrowBackCircleOutline
             className="cursor-pointer"
@@ -152,11 +153,11 @@ export default function UsersDetails() {
       </div>
       <div className="flex flex-wrap items-center justify-between">
         <div className="flex items-center">
-          <p className="text-xl font-medium text-red-950">User ID:</p>
+          <p className="py-2 text-xl font-medium text-red-950">User ID:</p>
           <p className="px-2">{userByIdData?._id}</p>
         </div>
         {userByIdData?.doctorType === 'private' && (
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-center gap-2 pb-3">
             <Select
               value={userByIdData?.isApproved ? stateValue[0].value : stateValue[1].value}
               onValueChange={(e) => handelClinicsStatus(e, userByIdData?._id)}>
@@ -193,7 +194,7 @@ export default function UsersDetails() {
           </div>
         )}
       </div>
-      <div className="flex flex-col gap-10 lg:flex-row">
+      <div className="flex flex-col gap-x-10 lg:flex-row">
         <div className="dark:bg-darkMood-whitBlack h-fit  w-full rounded-xl bg-white px-6 shadow-md">
           <h1 className=" pt-6 text-lg font-bold">User info</h1>
           {/* row one */}
@@ -398,6 +399,6 @@ export default function UsersDetails() {
           </Button>
         </div>
       </MainModal>
-    </>
+    </div>
   );
 }

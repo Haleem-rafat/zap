@@ -17,6 +17,18 @@ import './index.css';
 
 document.querySelector('#loader.ZAP-loader')?.remove();
 
+document.addEventListener('orientationchange', () => {
+  document.documentElement.style.height = `initial`;
+  setTimeout(() => {
+    document.documentElement.style.height = `100%`;
+    setTimeout(() => {
+      // this line prevents the content
+      // from hiding behind the address bar
+      window.scrollTo(0, 1);
+    }, 500);
+  }, 500);
+});
+
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
 async function main() {

@@ -66,7 +66,7 @@ export default function Eventcard({
         />
       </div>
       <div className="px-2">
-        <div className="pt-2 font-medium">{truncateString(title, 44)}</div>
+        <div className="pt-2 font-medium">{truncateString(title, 40)}</div>
         <div className="text-clip pt-1 text-sm">{truncateString(description, 80)}</div>
         <div className="flex items-center justify-between pt-1">
           <p className="flex items-center gap-2 ">
@@ -111,7 +111,7 @@ export default function Eventcard({
           ) : (
             <p className="flex items-center gap-2 ">
               <IoLocationOutline className="text-primary-Variant" size={15} />
-              <span className="pt-1 text-sm font-medium">{placeLocation}</span>
+              <span className="pt-1 text-sm font-medium">{truncateString(placeLocation, 40)}</span>
             </p>
           )}
         </div>

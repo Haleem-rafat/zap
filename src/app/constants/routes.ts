@@ -47,4 +47,8 @@ export enum ROUTES {
   // mobile paymnet screen
   MOBILE_SUCCESS = '/mobile/7amo7naka/payment-success',
   MOBILE_FAILD = '/mobile/7amo7naka/payment-faild',
+  //--------------------------------------//
+
+  // landing page
+  HOME_LANDINGPAGE = '/landing-page',
 }

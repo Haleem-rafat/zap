@@ -41,6 +41,7 @@ import MarktingSubCategoryList from '@/modules/Markting/SubCategory/MarktingSubC
 import Users from '@/modules/Supplies/Users/Users';
 import RequestDetails from '@/modules/Markting/Request/_View/RequestDetails';
 import PlansList from '@/modules/Management/Setting/_Components/PlansList';
+import LandingPage from '@/modules/LandingPage/LandingPage';
 
 type TLoginLoader = Promise<{
   isLoggedIn: boolean;
@@ -157,7 +158,6 @@ export const router = createBrowserRouter([
         path: ROUTES.MARKETING_REQUEST_DETAILS,
         element: <RequestDetails />,
       },
-
       {
         path: ROUTES.ROLES,
         element: <Roles />,
@@ -179,5 +179,9 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.MOBILE_FAILD,
     element: <MobileFaild />,
+  },
+  {
+    path: ROUTES.HOME_LANDINGPAGE,
+    element: <LandingPage />,
   },
 ]);

@@ -4,10 +4,10 @@ import NavBare from './_components/NavBare';
 
 export default function LandingPage() {
   return (
-    <div className="mx-auto max-w-[1440px]">
+    <>
       <NavBare />
       <Hero />
       <AboutUs />
-    </div>
+    </>
   );
 }

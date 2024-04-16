@@ -5,7 +5,7 @@ import main_landing_page_zap_logo from '@assets/icons/main_landing_page_zap_logo
 export default function NavBare() {
   const navItems = ['About us', 'Services', 'Pricing'];
   return (
-    <div className="fixed left-0 right-0 top-0 z-50 mx-auto flex w-full max-w-[1440px] items-center justify-between bg-white/30 px-[6.5rem] pb-4 pt-6 backdrop-blur-md ">
+    <div className="fixed left-0 right-0 top-0 z-50 flex w-full items-center justify-between bg-white/30 px-[6.5rem] pb-4 pt-6 backdrop-blur-md  ">
       <ReactSVG src={main_landing_page_zap_logo} />
       <ul className="flex items-center gap-4 whitespace-nowrap">
         {navItems?.map((e) => (

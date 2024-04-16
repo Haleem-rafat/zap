@@ -134,7 +134,9 @@ export default function AddPrductItems({
 
   return (
     <div className="h-[calc(100vh] overflow-hidden">
-      <Stepper active={step} stepperDate={stepperDate} />
+      <div className="overflow-x-scroll scrollbar-hide">
+        <Stepper active={step} stepperDate={stepperDate} />
+      </div>
       <div className="h-[calc(100vh-200px)]">
         {(productsData && !productId) ||
         (!productsData && !productId) ||

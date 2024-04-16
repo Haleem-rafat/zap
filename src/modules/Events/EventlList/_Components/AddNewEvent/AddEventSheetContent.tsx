@@ -117,7 +117,9 @@ export default function AddEventSheetContent({
 
   return (
     <div className="h-[calc(100vh] mt-6 overflow-hidden">
-      <Stepper active={step} stepperDate={stepperDate} />
+      <div className="overflow-x-scroll scrollbar-hide">
+        <Stepper active={step} stepperDate={stepperDate} />
+      </div>
       <div className="h-[calc(100vh-100px)]">{componentsSteps[step] ?? componentsSteps[0]}</div>
     </div>
   );

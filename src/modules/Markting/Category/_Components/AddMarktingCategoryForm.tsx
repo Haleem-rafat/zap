@@ -82,7 +82,7 @@ export default function AddMarktingCategoryForm({
   }, [categoryId]);
 
   return (
-    <div className={isModal ? 'my-5' : 'relative h-[calc(100vh-100px)] pt-5'}>
+    <div className={isModal ? 'my-5' : 'h-[calc(100vh-100px)] pt-5'}>
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
           <FormField
@@ -114,7 +114,12 @@ export default function AddMarktingCategoryForm({
             )}
           />
 
-          <div className={isModal ? 'mt-5' : 'absolute bottom-0 w-full'}>
+          <div
+            className={
+              isModal
+                ? 'mt-5'
+                : 'absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4'
+            }>
             <Button type="submit" className="h-[48px]" loading={isloading}>
               {categoryId ? 'Update' : '+ Add'}
             </Button>

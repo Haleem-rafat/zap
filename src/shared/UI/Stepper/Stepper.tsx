@@ -26,7 +26,7 @@ const Stepper: React.FC<IStepperProps> = ({ stepperDate, active }) => {
             : StepState.DEFAULT;
 
         return (
-          <div key={index} className="flex">
+          <div key={index} className="flex ">
             <div className="flex max-w-max items-center gap-2 ">
               {stepState === StepState.FINISHED ? (
                 <div>
@@ -44,7 +44,9 @@ const Stepper: React.FC<IStepperProps> = ({ stepperDate, active }) => {
                   {index + 1}
                 </div>
               )}
-              <div className={classNames('max-w-max text-sm sm:text-base')}>{e?.name}</div>
+              <div className={classNames('max-w-max whitespace-nowrap text-sm sm:text-base')}>
+                {e?.name}
+              </div>
             </div>
             <div
               className={classNames(

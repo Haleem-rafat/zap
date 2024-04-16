@@ -112,7 +112,7 @@ export default function CategoryForm({
     );
 
   return (
-    <div className="relative h-[calc(100vh-100px)] pt-5">
+    <div className="h-[calc(100vh-100px)] pt-5">
       <Form {...form}>
         <form className="flex flex-col gap-4" onSubmit={form.handleSubmit(handelOnSubmit)}>
           <FormField
@@ -157,7 +157,7 @@ export default function CategoryForm({
               </FormItem>
             )}
           />
-          <div className="absolute bottom-0 w-full  ">
+          <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
             <Button type="submit" className="h-[48px]" loading={isloading}>
               {categoryId ? 'Update' : '+ Add'}
             </Button>

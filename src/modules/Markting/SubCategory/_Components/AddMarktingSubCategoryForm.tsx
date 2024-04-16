@@ -10,15 +10,10 @@ import { ICustomError, IResponsePayload } from '@app/api/api-types';
 import { AxiosError } from 'axios';
 import useSWR, { KeyedMutator } from 'swr';
 
-import { yupResolver } from '@hookform/resolvers/yup';
-import categoryService from '@services/category.service';
-import { ICategoryList } from '@servicesTypes/category.types';
-import { useSearchParams } from 'react-router-dom';
-import ThreeDotsLoader from '@UI/Loaders/ThreeDotsLoader';
-import eventService from '@services/event.service';
-import marktingService from '@services/markting.service';
 import { IOption } from '@UI/MainSelect/MinaSelect';
-import { Skeleton } from '@/shadecn/components/ui/skeleton';
+import { yupResolver } from '@hookform/resolvers/yup';
+import marktingService from '@services/markting.service';
+import { useSearchParams } from 'react-router-dom';
 import { Input } from '@/shadecn/components/ui/input';
 import {
   Form,
@@ -157,7 +152,7 @@ export default function AddMarktingSubCategoryForm({
             )}
           />
 
-          <div className="mt-5">
+          <div className="absolute bottom-0 left-0 flex w-full justify-between border-t bg-white px-6 py-4">
             <Button type="submit" className="h-[48px]" loading={isloading}>
               {subCategoryId ? 'Update' : '+ Add'}
             </Button>

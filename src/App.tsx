@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GoSidebarCollapse } from 'react-icons/go';
 import { HiOutlineMagnifyingGlass } from 'react-icons/hi2';
-import { Navigate, Outlet, useLoaderData, useSearchParams } from 'react-router-dom';
+import { Navigate, Outlet, useLoaderData, useLocation, useSearchParams } from 'react-router-dom';
 import { UserLoginDropDowen } from '@UI/index';
 
 import { ROUTES } from '@constants/routes';
@@ -23,6 +23,7 @@ const App = (): React.ReactElement => {
   const { isLoggedIn } = useLoaderData() as { isLoggedIn: boolean };
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [_, setSearchParams] = useSearchParams();
+  const location = useLocation();
 
   const canRead = usePermission({
     role: EPermissionRole.ADMINS,

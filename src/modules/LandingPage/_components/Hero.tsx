@@ -45,7 +45,7 @@ export default function Hero() {
           bottom: '14%',
           right: '47%',
         }}></div>
-      <div className="flex h-[53.313rem] items-center justify-between gap-4 ">
+      <div className="mx-auto flex h-[53.313rem] max-w-[1440px] items-center justify-between gap-4 px-[104px]">
         <div className="text-white">
           <h1 className=" text-6xl font-semibold">Discover Your Glow</h1>
           <p className="mt-7 whitespace-nowrap text-[40px] font-normal">

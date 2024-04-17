@@ -1,13 +1,23 @@
+import { Helmet } from 'react-helmet-async';
 import AboutUs from './_components/AboutUs';
+import Effortless from './_components/Effortless';
 import Hero from './_components/Hero';
 import NavBare from './_components/NavBare';
+import Services from './_components/Services';
+import GetStarted from './_components/GetStarted';
 
 export default function LandingPage() {
   return (
     <>
+      <Helmet>
+        <title>Zedze Aethetics Platform</title>
+      </Helmet>
       <NavBare />
       <Hero />
       <AboutUs />
+      <Services />
+      <Effortless />
+      <GetStarted />
     </>
   );
 }

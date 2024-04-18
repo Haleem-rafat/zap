@@ -8,11 +8,9 @@ import { ROUTES } from '@constants/routes';
 import usersService from '@services/users.service';
 import { IUeserClinicOwner, IUeserDoctor } from '@servicesTypes/users.types';
 import { AxiosError } from 'axios';
-import classNames from 'classnames';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { FaEye } from 'react-icons/fa';
-import { ImSpinner3 } from 'react-icons/im';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { generatePath, useNavigate } from 'react-router-dom';
 import { ReactSVG } from 'react-svg';
@@ -28,14 +26,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/shadecn/components/ui/table';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/shadecn/components/ui/select';
 import { Badge } from '@/shadecn/components/ui/badge';
 import { EPermissionAction, EPermissionRole, usePermission } from '@/hooks/usePermission';
 

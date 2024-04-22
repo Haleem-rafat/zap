@@ -6,6 +6,8 @@ import NavBare from './_components/NavBare';
 import Services from './_components/Services';
 import GetStarted from './_components/GetStarted';
 import HowDoesWork from './_components/HowDoesWork';
+import PricingPlans from './_components/PricingPlans';
+import ContactUs from './_components/ContactUs';
 
 export default function LandingPage() {
   return (
@@ -20,6 +22,8 @@ export default function LandingPage() {
       <Effortless />
       <GetStarted />
       <HowDoesWork />
+      <PricingPlans />
+      <ContactUs />
     </>
   );
 }

@@ -22,7 +22,7 @@ export default function HowDoesWork() {
         <p className="pt-4 text-lg text-[#161C2D]/70">Effortless Steps to Navigate Our Platform</p>
       </div>
       <>
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex items-start justify-center">
           {steps?.map((step, i) => (
             <div key={i} className="step-item">
               <div
@@ -34,9 +34,11 @@ export default function HowDoesWork() {
                 )}>
                 {i + 1}
               </div>
-              <div className="text-center">
+              <div className="text-center ">
                 <p className="mt-12 text-xl text-[#161C2D]">{step.title}</p>
-                <p className="text- mt-4 h-[116px] w-[318px] text-[#161C2D]/70">{step.body}</p>
+                <p className="mt-4 h-[116px] w-[318px] text-[17px] text-[#161C2D]/70">
+                  {step.body}
+                </p>
               </div>
             </div>
           ))}

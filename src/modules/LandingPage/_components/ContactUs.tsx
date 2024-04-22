@@ -32,7 +32,9 @@ export default function ContactUs() {
     <div className="mx-auto mb-14 max-w-[1280px] rounded-2xl bg-[#FCFCFF] px-[55px] py-[60px]">
       <div className="rounded-[20px] border bg-white p-[60px]">
         <div>
-          <h1 className="text-[38px] font-bold">Let’s get in touch!</h1>
+          <h1 style={{ fontFamily: 'Poppins' }} className="text-[38px] font-bold">
+            Let’s get in touch!
+          </h1>
           <p className="pt-1">
             Our team is here to help. Contact us for quick and friendly support.
           </p>

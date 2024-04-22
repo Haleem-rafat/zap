@@ -1,0 +1,49 @@
+.content {
+  font-family: Roboto;
+  font-size: 84px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: normal;
+  letter-spacing: 0.84px;
+  text-align: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #6D85EB, #5C61D6, #5C61D6, #8887E3, #5C60D6 , #65C7D6);
+  background-size: 800% 800%; /* Increased size for smoother transition */
+  animation: animate 15s ease infinite;
+}
+
+.content h1 {
+  font-size: 80px;
+}
+
+/* @keyframes animate {
+  0% {
+    background-position: 0 0;
+  }
+  12.5% {
+    background-position: 100% 0;
+  }
+  25% {
+    background-position: 100% 100%;
+  }
+  37.5% {
+    background-position: 0 100%;
+  }
+  50% {
+    background-position: 0 0;
+  }
+  62.5% {
+    background-position: 100% 0;
+  }
+  75% {
+    background-position: 100% 100%;
+  }
+  87.5% {
+    background-position: 0 100%;
+  }
+  100% {
+    background-position: 0 0;
+  }
+} */

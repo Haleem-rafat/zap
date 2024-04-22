@@ -1,43 +1,37 @@
 import classNames from 'classnames';
 import medical_iphone_img from '@assets/img/medical_iphone_img.svg';
+import medical_iphone_img_hover from '@assets/img/medical_iphone_img_hover.svg';
 import events_iphone_img from '@assets/img/events_iphone_img.svg';
+import events_iphone_img_hover from '@assets/img/events_iphone_img_hover.svg';
 import marketing_iphone_img from '@assets/img/marketing_iphone_img.svg';
+import marketing_iphone_img_hover from '@assets/img/marketing_iphone_img_hover.svg';
+import { useState } from 'react';
 
 export default function Services() {
   const cardData = [
     {
-      color: '#E4E4FC',
       img: medical_iphone_img,
+      img_hover: medical_iphone_img_hover,
       title: 'Medical supplies',
       paragraph:
         'Whether you`re a professional clinic or a private doctor seeking supplies , our comprehensive inventory guarantees reliability and convenience.',
     },
     {
-      color: 'rgba(111, 196, 209, 0.25)',
       img: events_iphone_img,
+      img_hover: events_iphone_img_hover,
       title: 'Events',
       paragraph:
         'Engage with Our Healthcare. You can anticipate finding information about upcoming medical conferences, seminars, webinars, and other events relevant to the healthcare industry. ',
     },
     {
-      color: 'rgba(85, 159, 224, 0.25)',
       img: marketing_iphone_img,
+      img_hover: marketing_iphone_img_hover,
       title: 'Marketing',
       paragraph:
         'In our marketing section dedicated to clinics and doctors, you`ll discover a suite of specialized tools and strategies crafted to boost your practice`s visibility and patient engagement.',
     },
   ];
-  const Card = ({ color, img, title, paragraph }) => (
-    <div
-      style={{ background: color }}
-      className={
-        'h-[517px] rounded-[20px] px-8 py-10 text-center shadow-[0px_10px_15px_0px_rgba(118,118,118,0.05)]'
-      }>
-      <img className="mx-auto" src={img} />
-      <h1 className="mb-6 mt-[30px] text-2xl font-bold text-[#2D2D2D]">{title}</h1>
-      <p className="w-[326px] text-[#2D2D2D]">{paragraph}</p>
-    </div>
-  );
+
   return (
     <div className="my-14 bg-[#F8F9FF] py-16">
       <div className="mx-auto max-w-[1440px] px-[104px]">
@@ -48,17 +42,51 @@ export default function Services() {
           </p>
         </div>
         <div className="mt-12 flex items-center justify-between gap-8">
-          {cardData?.map((e) => (
+          {cardData?.map((e, index) => (
             <Card
+              index={index}
               key={e?.title}
-              color={e?.color}
               img={e?.img}
+              img_hover={e?.img_hover}
               title={e?.title}
               paragraph={e?.paragraph}
             />
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+export function Card({ img, img_hover, title, paragraph, index }) {
+  const [isHover, setHover] = useState(false);
+
+  return (
+    <div
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      className={classNames(
+        {
+          'bg-[#E4E4FC]/70 transition-all duration-100 ease-in-out hover:bg-[#E4E4FC]': index === 0,
+        },
+        {
+          'bg-[#6FC4D1]/25 transition-all duration-100 ease-in-out hover:bg-[#6FC4D1]/40  ':
+            index === 1,
+        },
+        {
+          'bg-[#559FE040]/25 transition-all duration-100 ease-in-out hover:bg-[#559FE040]/40':
+            index === 2,
+        },
+        ' group h-[517px] rounded-[20px] border border-transparent px-8 py-10 text-center shadow-[0px_10px_15px_0px_rgba(118,118,118,0.05)] transition-all ease-in-out hover:border-[#E5F4F2] '
+      )}>
+      <img
+        className="mx-auto transition-opacity duration-300 animate-in"
+        src={isHover ? img_hover : img}
+        alt={title}
+        style={{ transitionDelay: isHover ? '4s' : '0s' }}
+      />
+      <h1 className="mb-6 mt-[30px] text-2xl font-bold text-[#2D2D2D]">{title}</h1>
+      <p className="w-[326px] text-[#2D2D2D]">{paragraph}</p>
     </div>
   );
 }

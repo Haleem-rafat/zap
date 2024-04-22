@@ -40,7 +40,7 @@ export default function AboutUs() {
             src={about_us_img_three}
           />
         </div>
-        <p className="inline-block bg-[#C2C2C2] from-[9.66%] via-[61.56%] bg-clip-text pt-11 text-4xl font-light text-transparent transition-all duration-100 ease-in-out group-hover:bg-gradient-to-b group-hover:from-[#6FC4D1] group-hover:via-[#559FE0] group-hover:to-[#767AF0]">
+        <p className="inline-block bg-[#C2C2C2] from-[9.66%] via-[61.56%] bg-clip-text pt-11 text-4xl font-light text-transparent transition-all delay-75 duration-300 ease-in-out group-hover:bg-gradient-to-b group-hover:from-[#6FC4D1] group-hover:via-[#559FE0] group-hover:to-[#767AF0]">
           Your premium aesthetics partner
         </p>
       </div>

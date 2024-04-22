@@ -1,0 +1,9 @@
+/* Define the gradient colors */
+.bg-gradient-to-t {
+  background-image: linear-gradient(to top, var(--tw-gradient-stops));
+}
+
+/* Handle hover effect */
+.group:hover .bg-gradient-to-t {
+  background-image: linear-gradient(to top, #6FC4D1, #559FE0, #767AF0);
+}

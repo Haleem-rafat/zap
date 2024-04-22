@@ -1,5 +1,7 @@
-import { ReactSVG } from 'react-svg';
-import about_us_img from '@assets/img/about_us_img.svg';
+import about_us_img_one from '@assets/img/about_us_img_one.svg';
+import about_us_img_two from '@assets/img/about_us_img_two.svg';
+import about_us_img_three from '@assets/img/about_us_img_three.svg';
+import './AbouteUs.css';
 
 export default function AboutUs() {
   return (
@@ -12,7 +14,36 @@ export default function AboutUs() {
           Taking aesthetics to the Z dimension
         </p>
       </div>
-      <ReactSVG src={about_us_img} />
+
+      {/* .img-hover {
+  transition: transform 0.3s ease-in-out;
+}
+
+.img-hover:hover {
+  transform: translateY(-10px);
+}
+
+.hover-color:hover {
+  color: /* Your hover color here */}
+      <div className="group">
+        <div className="relative flex gap-4 duration-300 ">
+          <img
+            className="translate-y-8 delay-75 duration-300 ease-in-out group-hover:-translate-y-8"
+            src={about_us_img_one}
+          />
+          <img
+            className="-translate-y-8 delay-75 duration-300 ease-in-out group-hover:translate-y-8"
+            src={about_us_img_two}
+          />
+          <img
+            className="translate-y-8 delay-75 duration-300 ease-in-out group-hover:-translate-y-8"
+            src={about_us_img_three}
+          />
+        </div>
+        <p className="inline-block bg-[#C2C2C2] from-[9.66%] via-[61.56%] bg-clip-text pt-11 text-4xl font-light text-transparent transition-all duration-100 ease-in-out group-hover:bg-gradient-to-b group-hover:from-[#6FC4D1] group-hover:via-[#559FE0] group-hover:to-[#767AF0]">
+          Your premium aesthetics partner
+        </p>
+      </div>
     </div>
   );
 }

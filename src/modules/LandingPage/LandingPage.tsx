@@ -9,7 +9,7 @@ import HowDoesWork from './_components/HowDoesWork';
 import PricingPlans from './_components/PricingPlans';
 import ContactUs from './_components/ContactUs';
 import TextAnimations from './_components/TextAnimations';
-import Footer from './Footer';
+import Footer from './_components/Footer';
 
 export default function LandingPage() {
   return (

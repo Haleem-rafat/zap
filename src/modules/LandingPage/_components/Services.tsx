@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import classNames from 'classnames';
 import medical_iphone_img from '@assets/img/medical_iphone_img.svg';
 import medical_iphone_img_hover from '@assets/img/medical_iphone_img_hover.svg';
@@ -5,7 +6,6 @@ import events_iphone_img from '@assets/img/events_iphone_img.svg';
 import events_iphone_img_hover from '@assets/img/events_iphone_img_hover.svg';
 import marketing_iphone_img from '@assets/img/marketing_iphone_img.svg';
 import marketing_iphone_img_hover from '@assets/img/marketing_iphone_img_hover.svg';
-import { useState } from 'react';
 
 export default function Services() {
   const cardData = [
@@ -60,6 +60,19 @@ export default function Services() {
 
 export function Card({ img, img_hover, title, paragraph, index }) {
   const [isHover, setHover] = useState(false);
+  const [delayedHover, setDelayedHover] = useState(false);
+
+  useEffect(() => {
+    let timer;
+    if (isHover) {
+      timer = setTimeout(() => {
+        setDelayedHover(true);
+      }, 90);
+    } else {
+      setDelayedHover(false);
+    }
+    return () => clearTimeout(timer);
+  }, [isHover]);
 
   return (
     <div
@@ -67,24 +80,31 @@ export function Card({ img, img_hover, title, paragraph, index }) {
       onMouseLeave={() => setHover(false)}
       className={classNames(
         {
-          'bg-[#E4E4FC]/70 transition-all duration-100 ease-in-out hover:bg-[#E4E4FC]': index === 0,
+          'bg-[#E4E4FC]/70 transition-all duration-300 ease-in-out hover:bg-[#E4E4FC]': index === 0,
         },
         {
-          'bg-[#6FC4D1]/25 transition-all duration-100 ease-in-out hover:bg-[#6FC4D1]/40  ':
+          'bg-[#6FC4D1]/25 transition-all duration-300 ease-in-out hover:bg-[#6FC4D1]/40  ':
             index === 1,
         },
         {
-          'bg-[#559FE040]/25 transition-all duration-100 ease-in-out hover:bg-[#559FE040]/40':
+          'bg-[#559FE040]/25 transition-all duration-300 ease-in-out hover:bg-[#559FE040]/40':
             index === 2,
         },
         ' group h-[517px] rounded-[20px] border border-transparent px-8 py-10 text-center shadow-[0px_10px_15px_0px_rgba(118,118,118,0.05)] transition-all ease-in-out hover:border-[#E5F4F2] '
       )}>
-      <img
-        className="mx-auto transition-opacity duration-300 animate-in"
-        src={isHover ? img_hover : img}
-        alt={title}
-        style={{ transitionDelay: isHover ? '4s' : '0s' }}
-      />
+      {delayedHover ? (
+        <img
+          className="mx-auto opacity-0 transition-opacity delay-75 duration-75 ease-in-out group-hover:opacity-100"
+          src={img_hover}
+          alt={title}
+        />
+      ) : (
+        <img
+          className="mx-auto opacity-100 transition-opacity delay-75 duration-75 ease-in-out group-hover:opacity-0"
+          src={img}
+          alt={title}
+        />
+      )}
       <h1 className="mb-6 mt-[30px] text-2xl font-bold text-[#2D2D2D]">{title}</h1>
       <p className="w-[326px] text-[#2D2D2D]">{paragraph}</p>
     </div>

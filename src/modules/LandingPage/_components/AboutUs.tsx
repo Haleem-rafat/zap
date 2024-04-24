@@ -21,15 +21,15 @@ export default function AboutUs() {
       <div className="group">
         <div className="relative flex gap-4 duration-300 ">
           <img
-            className="w-28 translate-y-8 delay-75 duration-300 ease-in-out group-hover:-translate-y-8 md:w-auto"
+            className="w-24 translate-y-8 delay-75 duration-300 ease-in-out group-hover:-translate-y-8 md:w-auto"
             src={about_us_img_one}
           />
           <img
-            className="w-28 -translate-y-8 delay-75 duration-300 ease-in-out group-hover:translate-y-8 md:w-auto"
+            className="w-24 -translate-y-8 delay-75 duration-300 ease-in-out group-hover:translate-y-8 md:w-auto"
             src={about_us_img_two}
           />
           <img
-            className="w-28 translate-y-8 delay-75 duration-300 ease-in-out group-hover:-translate-y-8 md:w-auto"
+            className="w-24 translate-y-8 delay-75 duration-300 ease-in-out group-hover:-translate-y-8 md:w-auto"
             src={about_us_img_three}
           />
         </div>

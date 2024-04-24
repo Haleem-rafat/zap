@@ -16,8 +16,8 @@ export default function GetStarted() {
             Seize the Future at Your Fingertips <br></br>Download Our App Today!
           </p>
           <div className="mt-10 flex gap-6">
-            <img className="w-36 sm:w-auto" src={app_store} />
-            <img className="w-36 sm:w-auto" src={play_store} />
+            <img className="w-[130px] sm:w-auto" src={app_store} />
+            <img className="w-[130px] sm:w-auto" src={play_store} />
           </div>
         </div>
       </div>

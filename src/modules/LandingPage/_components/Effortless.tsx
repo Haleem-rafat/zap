@@ -7,14 +7,14 @@ export default function Effortless() {
   return (
     <div className="group relative mb-8 flex h-[693px] justify-between md:mb-14">
       <img
-        className="absolute left-0 w-40 opacity-40 duration-300 ease-in-out lg:w-auto lg:group-hover:opacity-100 "
+        className="absolute left-0 hidden w-40 opacity-40 duration-300 ease-in-out sm:block lg:w-auto lg:group-hover:opacity-100 "
         src={Effortless_img_left}
       />
       <img
-        className="absolute bottom-0 right-0 w-40 opacity-40 duration-300 ease-in-out lg:bottom-auto lg:w-auto lg:group-hover:opacity-100"
+        className="absolute bottom-0 right-0 hidden w-40 opacity-40 duration-300 ease-in-out sm:block lg:bottom-auto lg:w-auto lg:group-hover:opacity-100"
         src={Effortless_img_right}
       />
-      <div className="mx-auto flex max-w-[1440px] items-center py-24 text-center">
+      <div className="mx-auto flex max-w-[1440px] items-center px-4 py-10 text-center sm:py-24">
         <div className="max-w-[560px]">
           <h1 className="text-5xl text-[#181830] sm:text-[56px]">
             Effortless<br></br> procurement with

@@ -44,42 +44,40 @@ export default function PricingPlans() {
   ];
 
   return (
-    <div id="Pricing" className="relative mb-8 h-auto min-h-[1050px] md:mb-14 xl:min-h-[605px]">
-      <div className="absolute inset-0">
-        <img
-          className="absolute inset-0 h-full w-full object-cover"
-          src={Pricing_img}
-          alt="Pricing"
-        />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center text-white">
-            <h1 style={{ fontFamily: 'Lato' }} className="text-6xl font-black sm:text-[88px]">
-              Pricing & Plans
-            </h1>
-            <div className="my-10 flex flex-wrap items-start justify-between gap-6 px-2 ">
-              {bodyData?.map((e) => (
-                <div className="max-w-[189px]" key={e?.title}>
-                  <h1 className="mb-auto text-lg font-extrabold">{e?.title}</h1>
-                  <p className="pt-2.5 text-base font-normal">{e?.body}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-6 px-4 ">
-              {dataPrice?.map((e) => (
-                <div
-                  key={e?.plan}
-                  className="flex min-w-[300px] flex-grow flex-col items-start px-9 py-5"
-                  style={{
-                    borderRadius: '16px',
-                    background:
-                      'linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.13) 68.53%)',
-                    backdropFilter: 'blur(16px)',
-                  }}>
-                  <p className="pb-2 text-4xl font-bold">{e?.price}</p>
-                  <p className="text-white/75">{e.plan}</p>
-                </div>
-              ))}
-            </div>
+    <div id="Pricing" className="relative mb-8 h-auto  md:mb-14 ">
+      <img
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+        src={Pricing_img}
+        alt="Pricing"
+      />
+      <div className="mt-auto flex items-center justify-center py-8 md:py-20 ">
+        <div className="text-center text-white">
+          <h1 style={{ fontFamily: 'Lato' }} className="text-6xl font-black sm:text-[88px]">
+            Pricing & Plans
+          </h1>
+          <div className=" my-10 flex flex-wrap items-start justify-between gap-6 px-2">
+            {bodyData?.map((e) => (
+              <div className="mx-auto max-w-[189px]" key={e?.title}>
+                <h1 className="mb-auto text-lg font-extrabold">{e?.title}</h1>
+                <p className="pt-2.5 text-base font-normal">{e?.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-6 px-4 ">
+            {dataPrice?.map((e) => (
+              <div
+                key={e?.plan}
+                className="flex min-w-[300px] flex-grow flex-col items-start px-9 py-5"
+                style={{
+                  borderRadius: '16px',
+                  background:
+                    'linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.13) 68.53%)',
+                  backdropFilter: 'blur(16px)',
+                }}>
+                <p className="pb-2 text-4xl font-bold">{e?.price}</p>
+                <p className="text-white/75">{e.plan}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

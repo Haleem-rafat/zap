@@ -31,8 +31,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-grow flex-row gap-4 pt-4 sm:flex-col">
-          <ReactSVG src={app_store} />
-          <ReactSVG src={play_store} />
+          <img className="w-[140px] sm:w-auto" src={app_store} />
+          <img className="w-[140px] sm:w-auto" src={play_store} />
         </div>
       </div>
     </footer>

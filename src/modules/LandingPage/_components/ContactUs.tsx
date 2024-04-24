@@ -29,8 +29,10 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="mx-auto mb-14 max-w-[1280px] rounded-2xl bg-[#FCFCFF] px-[55px] py-[60px]">
-      <div className="rounded-[20px] border bg-white p-[60px]">
+    <div
+      id="contact us"
+      className="mx-auto mb-8 max-w-[1280px] rounded-2xl bg-[#FCFCFF] px-8 py-[60px] sm:px-[55px] md:mb-14">
+      <div className="rounded-[20px] border bg-white p-5 sm:p-[60px]">
         <div>
           <h1 style={{ fontFamily: 'Poppins' }} className="text-[38px] font-bold">
             Let’s get in touch!
@@ -40,7 +42,7 @@ export default function ContactUs() {
           </p>
         </div>
         {/* contact */}
-        <div className="mt-20 flex items-center justify-between">
+        <div className="mt-10 flex flex-wrap items-center justify-between sm:mt-20 md:flex-nowrap">
           <div className="flex h-full w-full flex-col justify-between">
             <div className="flex flex-grow gap-4">
               <ReactSVG src={PhoneCall} />

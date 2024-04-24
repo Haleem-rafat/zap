@@ -33,15 +33,17 @@ export default function Services() {
   ];
 
   return (
-    <div className="my-14 bg-[#F8F9FF] py-16">
-      <div className="mx-auto max-w-[1440px] px-[104px]">
+    <div id="Services" className="my-8 bg-[#F8F9FF] py-8 sm:my-14 sm:py-16">
+      <div className="mx-auto max-w-[1440px] px-4 md:px-[104px]">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-[#10002E]">Services we offer for you</h1>
+          <h1 className="text-2xl font-bold text-[#10002E] md:text-3xl lg:text-4xl">
+            Services we offer for you
+          </h1>
           <p className="mt-6 text-[#2D2D2D]">
             Explore Our Comprehensive Services. Unlock Solutions Tailored to You.
           </p>
         </div>
-        <div className="mt-12 flex items-center justify-between gap-8">
+        <div className="wra mt-12 flex flex-wrap items-center gap-8 ">
           {cardData?.map((e, index) => (
             <Card
               index={index}
@@ -90,23 +92,25 @@ export function Card({ img, img_hover, title, paragraph, index }) {
           'bg-[#559FE040]/25 transition-all duration-300 ease-in-out hover:bg-[#559FE040]/40':
             index === 2,
         },
-        ' group h-[517px] rounded-[20px] border border-transparent px-8 py-10 text-center shadow-[0px_10px_15px_0px_rgba(118,118,118,0.05)] transition-all ease-in-out hover:border-[#E5F4F2] '
+        ' group flex h-[517px] min-w-[326px] flex-grow items-center justify-center rounded-[20px] border border-transparent  text-center shadow-[0px_10px_15px_0px_rgba(118,118,118,0.05)] transition-all ease-in-out hover:border-[#E5F4F2] '
       )}>
-      {delayedHover ? (
-        <img
-          className="mx-auto opacity-0 transition-opacity delay-75 duration-75 ease-in-out group-hover:opacity-100"
-          src={img_hover}
-          alt={title}
-        />
-      ) : (
-        <img
-          className="mx-auto opacity-100 transition-opacity delay-75 duration-75 ease-in-out group-hover:opacity-0"
-          src={img}
-          alt={title}
-        />
-      )}
-      <h1 className="mb-6 mt-[30px] text-2xl font-bold text-[#2D2D2D]">{title}</h1>
-      <p className="w-[326px] text-[#2D2D2D]">{paragraph}</p>
+      <div>
+        {delayedHover ? (
+          <img
+            className="mx-auto opacity-0 transition-opacity delay-75 duration-75 ease-in-out group-hover:opacity-100"
+            src={img_hover}
+            alt={title}
+          />
+        ) : (
+          <img
+            className="mx-auto opacity-100 transition-opacity delay-75 duration-75 ease-in-out group-hover:opacity-0"
+            src={img}
+            alt={title}
+          />
+        )}
+        <h1 className="mb-6 mt-[30px] text-2xl font-bold text-[#2D2D2D]">{title}</h1>
+        <p className="w-[326px] text-[#2D2D2D]">{paragraph}</p>
+      </div>
     </div>
   );
 }

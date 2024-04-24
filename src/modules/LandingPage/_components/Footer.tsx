@@ -7,30 +7,30 @@ import play_store from '@assets/img/play_store.svg';
 
 export default function Footer() {
   return (
-    <footer className="mx-auto max-w-[1440px] px-[104px] py-16 text-[#10002E]">
-      <div className="flex justify-between">
-        <ReactSVG src={logo_footer} />
-        <div>
+    <footer className="mx-auto max-w-[1440px] px-4 py-8 text-[#10002E] sm:py-16 md:px-[104px]">
+      <div className=" flex flex-wrap justify-between gap-3 ">
+        <img className="hidden flex-grow sm:block" src={logo_footer} />
+        <div className="flex-grow">
           <p className="text-lg font-bold">Company</p>
           <p>About us</p>
           <p>Features</p>
           <p>Pricing</p>
         </div>
-        <div>
+        <div className="flex-grow">
           <p className="text-lg font-bold">Contact us</p>
-          <div className="pt-4">+96004999000</div>
-          <div className="pt-4"> Name23@gmail.com</div>
+          <div className=" pt-4">+96004999000</div>
+          <div className="pt-1 sm:pt-4"> Name@gmail.com</div>
         </div>
-        <div>
+        <div className="flex-grow">
           <p className="text-lg font-bold">Follow us</p>
-          <div className="flex items-center gap-4 pt-4 ">
+          <div className="flex flex-wrap items-center gap-4 pt-4 ">
             <FaFacebookF size={24} />
             <FaInstagram size={24} />
             <FaXTwitter size={24} />
             <FaYoutube size={24} />
           </div>
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-grow flex-row gap-4 pt-4 sm:flex-col">
           <ReactSVG src={app_store} />
           <ReactSVG src={play_store} />
         </div>

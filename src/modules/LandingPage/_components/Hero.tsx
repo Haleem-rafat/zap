@@ -45,20 +45,20 @@ export default function Hero() {
           bottom: '14%',
           right: '47%',
         }}></div>
-      <div className="mx-auto flex h-[53.313rem] max-w-[1440px] items-center justify-between gap-4 px-[104px]">
+      <div className="mx-auto flex h-auto max-w-[1440px] items-center justify-center gap-4 px-4 py-24 md:h-[53.313rem] md:px-[104px] md:py-0">
         <div className="text-white">
-          <h1 className=" text-6xl font-semibold">Discover Your Glow</h1>
-          <p className="mt-7 whitespace-nowrap text-[40px] font-normal">
+          <h1 className="text-3xl font-semibold md:text-4xl lg:text-6xl">Discover Your Glow</h1>
+          <p className="mt-7 whitespace-nowrap text-xl font-normal md:text-3xl lg:text-[40px]">
             Shop Premium Medical Cosmetics with<br></br> ZAP - Where Beauty Meets Science!
           </p>
           <p className="mt-8 text-sm font-bold">Download our app</p>
           <div className="mt-6 flex gap-3.5">
-            <ReactSVG src={app_store} />
-            <ReactSVG src={play_store} />
+            <img className="w-40 sm:w-auto" src={app_store} />
+            <img className="w-40 sm:w-auto" src={play_store} />
           </div>
         </div>
         <div>
-          <img src={hero_iphone_img} />
+          <img className="hidden min-w-[300px] lg:block" src={hero_iphone_img} />
         </div>
       </div>
     </div>

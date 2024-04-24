@@ -16,13 +16,13 @@ export default function HowDoesWork() {
     },
   ];
   return (
-    <div className="relative mx-auto mb-14 max-w-[1440px] px-[104px] py-14">
+    <div className="relative mx-auto mb-8 max-w-[1440px] px-4 py-8 sm:py-14 md:mb-14 md:px-[104px]">
       <div className="text-center">
-        <h1 className="text-5xl font-semibold text-[#161C2D]">How does it work?</h1>
+        <h1 className="text-4xl font-semibold text-[#161C2D] sm:text-5xl">How does it work?</h1>
         <p className="pt-4 text-lg text-[#161C2D]/70">Effortless Steps to Navigate Our Platform</p>
       </div>
       <>
-        <div className="mt-8 flex items-start justify-center">
+        <div className="mt-8 flex flex-wrap items-start justify-center gap-y-5">
           {steps?.map((step, i) => (
             <div key={i} className="step-item">
               <div
@@ -30,7 +30,7 @@ export default function HowDoesWork() {
                   { 'bg-[#D1D3FA]': i === 0 },
                   { 'bg-[#5C60D6]': i === 1 },
                   { 'bg-[#30326D]': i === 2 },
-                  'step'
+                  'step '
                 )}>
                 {i + 1}
               </div>

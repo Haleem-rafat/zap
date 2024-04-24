@@ -13,7 +13,7 @@ import Footer from './_components/Footer';
 
 export default function LandingPage() {
   return (
-    <>
+    <div className="overflow-hidden">
       <Helmet>
         <title>Zedze Aethetics Platform</title>
       </Helmet>
@@ -28,6 +28,6 @@ export default function LandingPage() {
       <ContactUs />
       <TextAnimations />
       <Footer />
-    </>
+    </div>
   );
 }

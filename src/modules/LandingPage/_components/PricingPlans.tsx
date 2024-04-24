@@ -42,16 +42,21 @@ export default function PricingPlans() {
       plan: '12 month , 150 / month',
     },
   ];
+
   return (
-    <div className="relative mb-14 min-h-[650px] w-full">
-      <div className="absolute h-full w-full">
-        <img className="absolute h-full w-full object-cover" src={Pricing_img} alt="Pricing" />
-        <div className="absolute left-0 top-0 flex h-full w-full justify-center py-20">
-          <div className=" text-center text-white">
-            <h1 style={{ fontFamily: 'Lato' }} className="text-[88px] font-black">
+    <div id="Pricing" className="relative mb-8 h-auto min-h-[1050px] md:mb-14 xl:min-h-[605px]">
+      <div className="absolute inset-0">
+        <img
+          className="absolute inset-0 h-full w-full object-cover"
+          src={Pricing_img}
+          alt="Pricing"
+        />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center text-white">
+            <h1 style={{ fontFamily: 'Lato' }} className="text-6xl font-black sm:text-[88px]">
               Pricing & Plans
             </h1>
-            <div className="my-10 flex items-start justify-between gap-6">
+            <div className="my-10 flex flex-wrap items-start justify-between gap-6 px-2 ">
               {bodyData?.map((e) => (
                 <div className="max-w-[189px]" key={e?.title}>
                   <h1 className="mb-auto text-lg font-extrabold">{e?.title}</h1>
@@ -59,11 +64,11 @@ export default function PricingPlans() {
                 </div>
               ))}
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-6 px-4 ">
               {dataPrice?.map((e) => (
                 <div
                   key={e?.plan}
-                  className="flex flex-grow flex-col items-start px-9 py-5"
+                  className="flex min-w-[300px] flex-grow flex-col items-start px-9 py-5"
                   style={{
                     borderRadius: '16px',
                     background:

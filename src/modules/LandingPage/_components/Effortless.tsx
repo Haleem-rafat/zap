@@ -5,18 +5,18 @@ import ZAP_name_style from '@assets/img/ZAP_name_style.svg';
 
 export default function Effortless() {
   return (
-    <div className="group relative mb-14 flex h-[693px] justify-between">
-      <ReactSVG
-        className="absolute left-0 opacity-40 duration-300 ease-in-out group-hover:opacity-100"
+    <div className="group relative mb-8 flex h-[693px] justify-between md:mb-14">
+      <img
+        className="absolute left-0 w-40 opacity-40 duration-300 ease-in-out lg:w-auto lg:group-hover:opacity-100 "
         src={Effortless_img_left}
       />
-      <ReactSVG
-        className="absolute right-0 opacity-40 duration-300 ease-in-out group-hover:opacity-100"
+      <img
+        className="absolute bottom-0 right-0 w-40 opacity-40 duration-300 ease-in-out lg:bottom-auto lg:w-auto lg:group-hover:opacity-100"
         src={Effortless_img_right}
       />
       <div className="mx-auto flex max-w-[1440px] items-center py-24 text-center">
         <div className="max-w-[560px]">
-          <h1 className="text-[#181830]">
+          <h1 className="text-5xl text-[#181830] sm:text-[56px]">
             Effortless<br></br> procurement with
             <ReactSVG className="flex justify-center pt-2" src={ZAP_name_style} />
           </h1>

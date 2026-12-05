@@ -4,6 +4,8 @@ import { motion, useCycle, AnimatePresence } from 'framer-motion';
 import main_landing_page_zap_logo from '@assets/icons/main_landing_page_zap_logo.svg';
 import { RxHamburgerMenu } from 'react-icons/rx';
 import { IoMdClose } from 'react-icons/io';
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@constants/routes';
 
 export default function NavBare() {
   const navItems = ['About us', 'Services', 'Pricing'];
@@ -31,6 +33,11 @@ export default function NavBare() {
           <a href="#contact us" onClick={onRouteClick as any}>
             <Button className="ml-4 h-[48px] w-[157px]">Contact us </Button>
           </a>
+          <Link to={ROUTES.SUPPLIES_DASHBOARD}>
+            <Button variant="secondary" className="h-[48px] w-[157px]">
+              Dashboard
+            </Button>
+          </Link>
         </ul>
       </div>
       <div>
@@ -78,6 +85,11 @@ export default function NavBare() {
               <a href="#contact us" onClick={onRouteClick as any}>
                 <Button className=" h-[48px] w-[157px]">Contact us </Button>
               </a>
+              <Link to={ROUTES.SUPPLIES_DASHBOARD}>
+                <Button variant="secondary" className="h-[48px] w-[157px]">
+                  Dashboard
+                </Button>
+              </Link>
             </ul>
           </div>
         </motion.div>

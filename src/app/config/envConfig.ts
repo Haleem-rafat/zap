@@ -1,5 +1,7 @@
 const envConfigKeys = {
-  base_url: import.meta.env.VITE_API_BASE,
+  // the demo build answers every request from src/mocks, so it needs no server
+  base_url:
+    import.meta.env.VITE_API_BASE || (import.meta.env.VITE_USE_MOCKS === 'true' ? '/api' : ''),
   enable_rhf: import.meta.env.VITE_RHF_DEV ? JSON.parse(import.meta.env.VITE_RHF_DEV) : false, // react hook form dev tool
 };
 

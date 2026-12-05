@@ -1,6 +1,6 @@
 import { ROUTES } from '@constants/routes';
 import authService from '@services/auth.service';
-import { createBrowserRouter } from 'react-router-dom';
+import { Navigate, createBrowserRouter } from 'react-router-dom';
 
 import { ProtectedRoute } from './protected-route';
 import App from '@/App';
@@ -66,6 +66,11 @@ export const router = createBrowserRouter([
   },
   {
     path: ROUTES.MAIN,
+    element: <LandingPage />,
+  },
+  {
+    // dashboard pages: their paths are absolute, this layout only guards them
+    id: 'dashboard',
     errorElement: <ErrorBoundary isRoot />,
     loader: async (): TLoginLoader => ({ isLoggedIn: await authService.isLoggedIn() }),
     element: (
@@ -182,6 +187,10 @@ export const router = createBrowserRouter([
   },
   {
     path: ROUTES.HOME_LANDINGPAGE,
-    element: <LandingPage />,
+    element: <Navigate to={ROUTES.MAIN} replace />,
+  },
+  {
+    path: '*',
+    element: <Navigate to={ROUTES.MAIN} replace />,
   },
 ]);

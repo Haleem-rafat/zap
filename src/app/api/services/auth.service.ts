@@ -6,8 +6,8 @@ import axios, { AxiosResponse } from 'axios';
 import jwt_decode from 'jwt-decode';
 import moment from 'moment';
 import * as Yup from 'yup';
-
 import { ICustomResponse, IFormField } from '../api-types';
+import { withMocks } from '@/mocks';
 
 let accessToken = localStorage.getItem(ELocalStorageKeys.ACCESS_TOKEN) ?? '';
 let refreshToken = localStorage.getItem(ELocalStorageKeys.REFRESH_TOKEN) ?? '';
@@ -19,12 +19,14 @@ type TTokensObject = {
   newRefreshToken: string;
 };
 class AuthService {
-  private _guestAxios = axios.create({
-    baseURL: envConfig.base_url,
-    headers: {
-      'x-api-version': '1',
-    },
-  });
+  private _guestAxios = withMocks(
+    axios.create({
+      baseURL: envConfig.base_url,
+      headers: {
+        'x-api-version': '1',
+      },
+    })
+  );
   private _decodeToken(token: string): ILoginData | null {
     try {
       const decoded = jwt_decode<ILoginData>(token);

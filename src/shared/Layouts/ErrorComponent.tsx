@@ -1,3 +1,4 @@
+import { ROUTES } from '@constants/routes';
 import { Button } from '@UI/index';
 import { IoCodeWorkingSharp } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
@@ -60,7 +61,7 @@ const ErrorComponent: React.FC<IErrorComponent> = ({ error }) => {
             Go back
           </Button>
         )}
-        <Button onClick={() => navigate('/')}>Go home</Button>
+        <Button onClick={() => navigate(ROUTES.SUPPLIES_DASHBOARD)}>Go home</Button>
       </div>
     </div>
   );

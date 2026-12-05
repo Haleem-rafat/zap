@@ -11,7 +11,6 @@ const ErrorBoundary = ({ isRoot }: ErrorBoundaryProps) => {
   const error = useRouteError() as { status: number };
   const navigate = useNavigate();
 
-
   let errorText: JSX.Element;
 
   switch (error.status) {
@@ -56,7 +55,7 @@ const ErrorBoundary = ({ isRoot }: ErrorBoundaryProps) => {
         <Button variant="secondary" onClick={() => navigate(-1)}>
           Go back
         </Button>
-        <Button onClick={() => navigate(ROUTES.MAIN)}>Go home</Button>
+        <Button onClick={() => navigate(ROUTES.SUPPLIES_DASHBOARD)}>Go home</Button>
       </div>
     </div>
   );

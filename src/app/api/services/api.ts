@@ -4,6 +4,7 @@ import { envConfig } from '@app/config';
 import { router } from '@app/router';
 import { ROUTES } from '@constants/routes';
 import authService from './auth.service';
+import { withMocks } from '@/mocks';
 
 interface AxiosRequestConfigWithRetry extends AxiosRequestConfig {
   _retry?: number;
@@ -12,14 +13,16 @@ interface AxiosRequestConfigWithRetry extends AxiosRequestConfig {
 const getLocalAccessToken = (): string | null =>
   localStorage.getItem(ELocalStorageKeys.ACCESS_TOKEN);
 
-const instance: AxiosInstance = axios.create({
-  baseURL: envConfig.base_url,
-  headers: {
-    Authorization: `Bearer ${getLocalAccessToken()}`,
-    'x-api-version': '1',
-    'Content-Type': 'application/json',
-  },
-});
+const instance: AxiosInstance = withMocks(
+  axios.create({
+    baseURL: envConfig.base_url,
+    headers: {
+      Authorization: `Bearer ${getLocalAccessToken()}`,
+      'x-api-version': '1',
+      'Content-Type': 'application/json',
+    },
+  })
+);
 
 instance.interceptors.request.use(
   async (config) => {

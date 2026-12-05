@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { loginAction } from '@store/slices/auth.slice';
 import { useAppDispatch } from '@hooks';
 import AuthLayout from './_Components/AuthLayout';
+import { DEMO_CREDENTIALS, useMocks } from '@/mocks';
 
 import {
   Form,
@@ -37,7 +38,10 @@ export default function SignIn() {
   const { i18n } = useTranslation();
   const lang = i18n.language as 'en' | 'ar';
 
-  const form = useForm({ resolver: yupResolver(authService.loginSchema) });
+  const form = useForm({
+    resolver: yupResolver(authService.loginSchema),
+    defaultValues: useMocks ? { ...DEMO_CREDENTIALS, rememberMe: false } : undefined,
+  });
 
   const handelOnSubmit = (values) => {
     setIsLoading(true);
@@ -73,6 +77,11 @@ export default function SignIn() {
             <div className="flex flex-col gap-4 text-center text-primary">
               <p className="text-3xl">Welcome to ZAP ✨</p>
               <p className="text-lg">Kindly fill in your details to sign in to your dashboard</p>
+              {useMocks && (
+                <p className="rounded-lg bg-primary-Variant/10 px-4 py-2 text-sm text-primary-Variant">
+                  Demo mode: the dashboard runs on sample data, just press <b>Sign in</b>.
+                </p>
+              )}
             </div>
             {/* form */}
             <div className="w-full">
